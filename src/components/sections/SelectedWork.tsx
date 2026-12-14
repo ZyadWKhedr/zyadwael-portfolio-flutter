@@ -489,21 +489,15 @@ export const SelectedWork: React.FC = () => {
 
                 {/* Screenshots Gallery Column (6 cols) */}
                 <div
-                  className={`lg:col-span-6 flex justify-center ${
+                  className={`lg:col-span-6 min-w-0 w-full ${
                     isReversed ? 'order-2 lg:order-1' : 'order-2'
                   }`}
                 >
-                  <div
-                    className={`relative w-full max-w-[520px] grid gap-4 ${
-                      project.screenshots.length === 3
-                        ? 'grid-cols-2 sm:grid-cols-3'
-                        : 'grid-cols-2'
-                    }`}
-                  >
+                  <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 scrollbar-thin">
                     {project.screenshots.map((shot, sIndex) => (
                       <div
                         key={sIndex}
-                        className="relative rounded-[28px] sm:rounded-[34px] p-2 bg-surface border border-border-strong shadow-card group overflow-hidden"
+                        className="shrink-0 w-[210px] sm:w-[235px] snap-start relative rounded-[28px] sm:rounded-[34px] p-2 bg-surface border border-border-strong shadow-card group overflow-hidden"
                       >
                         <div className="relative aspect-[525/1136] rounded-[22px] sm:rounded-[26px] overflow-hidden bg-black/90">
                           <img
