@@ -272,6 +272,44 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       productPage: '/ufuq/',
     },
   },
+  {
+    id: 'tashkeel',
+    number: '07',
+    title: 'Tashkeel',
+    arabicTitle: 'تَشْكِيل',
+    categoryEn: 'Arabic diacritization · iOS & iPadOS',
+    categoryAr: 'تشكيل النصوص العربية · iOS و iPadOS',
+    descEn:
+      'An iOS app that adds Arabic diacritics (Harakat) to unvocalized text completely offline. Runs the pretrained Shakkala v3 model locally via ONNX Runtime so your text never leaves your device.',
+    descAr:
+      'تطبيق iOS لتشكيل النصوص العربية تلقائياً دون اتصال بالإنترنت. يعتمد على نموذج Shakkala v3 عبر ONNX Runtime محلياً على جهازك دون رفع أي نصوص إلى خوادم خارجية.',
+    contributionEn: [
+      'On-device Arabic diacritization powered by the pretrained Shakkala v3 ONNX model',
+      '100% offline processing with zero user accounts or server uploads',
+      'Local history archive to revisit past vocalized passages anytime',
+      'Import .txt files and copy or share vocalized text with one tap',
+    ],
+    contributionAr: [
+      'تشكيل تلقائي للنصوص العربية محلياً على الجهاز عبر نموذج Shakkala v3 ONNX',
+      'معالجة كاملة دون إنترنت ودون حسابات أو رفع بيانات للخوادم',
+      'سجل محفوظات محلي لاسترجاع النصوص المشكولة السابقة في أي وقت',
+      'استيراد ملفات نصية (.txt) ونسخ أو مشاركة النتيجة بضغطة واحدة',
+    ],
+    scopeEn: 'Role: Creator & sole developer — Flutter UI, on-device ONNX Runtime integration, .txt export, and App Store release.',
+    scopeAr: 'الدور: المؤسس والمطوّر بالكامل — واجهات فلاتر، دمج ONNX Runtime محلياً، التصدير، والنشر على App Store.',
+    technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
+    icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
+    screenshots: [
+      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
+      productPage: '/tashkeel/',
+    },
+  },
 ];
 
 export const SelectedWork: React.FC = () => {

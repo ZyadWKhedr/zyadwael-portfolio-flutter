@@ -51,8 +51,8 @@ export const HeroSection: React.FC = () => {
               className="text-base sm:text-lg text-ink-secondary leading-relaxed mb-8 max-w-xl"
             >
               {isRtl
-                ? 'نشرت ستة تطبيقات على App Store وGoogle Play، من تطبيق للبحث عن محطات الوقود وأسعارها، إلى منصة للنقل الثقيل، وتطبيق لولاء العملاء والتجار.'
-                : "I've published six apps on the App Store and Google Play, from a fuel-price finder to a trucking marketplace and a merchant loyalty app."}
+                ? 'نشرت سبعة تطبيقات على App Store وGoogle Play، من تطبيق للبحث عن محطات الوقود وأسعارها، إلى منصة للنقل الثقيل، وتطبيق لولاء العملاء والتجار.'
+                : "I've published seven apps on the App Store and Google Play, from a fuel-price finder to a trucking marketplace and a merchant loyalty app."}
             </motion.p>
 
             {/* Primary & Secondary Action CTAs */}
