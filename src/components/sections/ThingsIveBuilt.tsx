@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   Terminal,
-  Copy,
-  Check,
   ExternalLink,
   Cpu,
   ArrowUpRight,
@@ -21,14 +19,7 @@ export const ThingsIveBuilt: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const isRtl = i18n.language === 'ar';
 
-  const [copiedBoa, setCopiedBoa] = useState(false);
   const [isTashkeelVocalized, setIsTashkeelVocalized] = useState(true);
-
-  const copyBoaInstall = () => {
-    navigator.clipboard.writeText('go install github.com/ZyadWKhedr/Boa@latest');
-    setCopiedBoa(true);
-    setTimeout(() => setCopiedBoa(false), 2000);
-  };
 
   return (
     <section id="projects" className="scroll-mt-20 py-16 md:py-24 border-b border-border-subtle bg-surface/30">
@@ -321,15 +312,6 @@ export const ThingsIveBuilt: React.FC = () => {
                     : 'An open-source Go command-line tool for compressing and inspecting archives (Zstandard and DEFLATE) without extracting them, with built-in Zip-Slip path protection.'}
                 </p>
 
-                <div className="p-3.5 rounded-xl bg-elevated border border-border-subtle font-mono text-xs text-ink-secondary space-y-2" dir="ltr">
-                  <div className="text-[11px] text-ink-muted">
-                    {isRtl ? 'أمر التثبيت' : 'Install via Go'}
-                  </div>
-                  <code className="block text-ink break-all text-[11px]">
-                    go install github.com/ZyadWKhedr/Boa@latest
-                  </code>
-                </div>
-
                 <div className="flex flex-wrap items-center gap-1.5">
                   {['Go', 'Zstandard', 'DEFLATE', 'CLI'].map((tech) => (
                     <span
@@ -352,24 +334,6 @@ export const ThingsIveBuilt: React.FC = () => {
                   <Code2 className="w-3.5 h-3.5" />
                   <span>{isRtl ? 'الكود على GitHub' : 'GitHub'}</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={copyBoaInstall}
-                  className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono rounded-lg border border-border bg-surface text-ink hover:border-accent transition-all"
-                >
-                  {copiedBoa ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-emerald-400">{isRtl ? 'تم النسخ' : 'Copied'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-ink-muted" />
-                      <span>{isRtl ? 'نسخ أمر التثبيت' : 'Copy install'}</span>
-                    </>
-                  )}
-                </button>
               </div>
             </motion.div>
           </div>
