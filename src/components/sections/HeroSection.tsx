@@ -9,22 +9,25 @@ const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMg
 const GITHUB_URL = 'https://github.com/ZyadWKhedr';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/zyad-wael-a9035a275/';
 
-// Live Alexandria / Cairo 24-hour time formatter
+// Live Alexandria / Cairo 12-hour time formatter
 const getCairoTime = (): string => {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat('en-US', {
       timeZone: 'Africa/Cairo',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
+      hour12: true,
     }).format(new Date());
   } catch {
     const d = new Date();
     const utc = d.getTime() + d.getTimezoneOffset() * 60000;
     const cairo = new Date(utc + 2 * 3600000);
     const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${pad(cairo.getHours())}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())}`;
+    const rawHours = cairo.getHours();
+    const period = rawHours >= 12 ? 'PM' : 'AM';
+    const hours12 = rawHours % 12 || 12;
+    return `${pad(hours12)}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())} ${period}`;
   }
 };
 

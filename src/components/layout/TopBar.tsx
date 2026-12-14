@@ -4,19 +4,22 @@ import { useTranslation } from 'react-i18next';
 
 const getCairoTime = (): string => {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat('en-US', {
       timeZone: 'Africa/Cairo',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
+      hour12: true,
     }).format(new Date());
   } catch {
     const d = new Date();
     const utc = d.getTime() + d.getTimezoneOffset() * 60000;
     const cairo = new Date(utc + 2 * 3600000);
     const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${pad(cairo.getHours())}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())}`;
+    const rawHours = cairo.getHours();
+    const period = rawHours >= 12 ? 'PM' : 'AM';
+    const hours12 = rawHours % 12 || 12;
+    return `${pad(hours12)}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())} ${period}`;
   }
 };
 
@@ -51,7 +54,7 @@ export const TopBar: React.FC = () => {
           <div
             className="flex items-center gap-1.5 text-accent font-semibold"
             aria-live="off"
-            aria-label={t('topBar.localTimeLabel', 'Local Alexandria 24-hour time')}
+            aria-label={t('topBar.localTimeLabel', 'Local Alexandria 12-hour time')}
           >
             <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span dir="ltr" className="tabular-nums tracking-wider">
