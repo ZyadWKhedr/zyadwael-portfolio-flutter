@@ -1,14 +1,14 @@
 import React from 'react';
-import { Smartphone, Layers, Cpu, Terminal } from 'lucide-react';
+import { Smartphone, Layers, Cpu, Database } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SKILL_GROUPS } from '@/data/skills';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   'mobile-dev': Smartphone,
+  'backend-db': Database,
   'software-eng': Layers,
   'machine-learning': Cpu,
-  'tools-systems': Terminal,
 };
 
 export const SkillsSection: React.FC = () => {
@@ -17,31 +17,32 @@ export const SkillsSection: React.FC = () => {
   const isArabic = i18n.language === 'ar';
 
   const getGroupTitle = (id: string, defaultTitle: string) => {
-    switch (id) {
-      case 'mobile-dev':
-        return t('skills.groups.mobileDev', defaultTitle);
-      case 'software-eng':
-        return t('skills.groups.softwareEng', defaultTitle);
-      case 'machine-learning':
-        return t('skills.groups.machineLearning', defaultTitle);
-      case 'tools-systems':
-        return t('skills.groups.toolsSystems', defaultTitle);
-      default:
-        return defaultTitle;
+    if (isArabic) {
+      switch (id) {
+        case 'mobile-dev':
+          return 'تطوير تطبيقات الموبايل';
+        case 'backend-db':
+          return 'الربط الخلفي وقواعد البيانات';
+        case 'software-eng':
+          return 'المعمارية وإدارة الحالة';
+        case 'machine-learning':
+          return 'الذكاء الاصطناعي والأدوات';
+        default:
+          return defaultTitle;
+      }
     }
+    return defaultTitle;
   };
 
   const getSkillLabel = (skill: string) => {
     if (isArabic) {
       switch (skill) {
-        case 'Offline-first development':
-          return 'تطوير يعمل بدون إنترنت';
+        case 'Offline Caching':
+          return 'التخزين المحلي والعمل دون إنترنت';
+        case 'App Store & Play Release':
+          return 'النشر على App Store وGoogle Play';
         case 'Testing':
-          return 'اختبارات البرمجيات (Unit & Integration)';
-        case 'Computer vision':
-          return 'الرؤية الحاسوبية';
-        case 'On-device inference':
-          return 'استدلال على الأجهزة (Edge ML)';
+          return 'اختبارات البرمجيات';
         default:
           return skill;
       }
@@ -61,13 +62,15 @@ export const SkillsSection: React.FC = () => {
           {/* Section Header */}
           <div className="max-w-reading mb-10 md:mb-12 text-start">
             <div className="type-overline text-accent font-mono mb-2.5">
-              {t('skills.eyebrow', 'TECHNICAL TOOLBOX')}
+              {isArabic ? 'الأدوات والتقنيات' : t('skills.eyebrow', 'TECHNICAL STACK')}
             </div>
             <h2 className="type-h2 font-display text-ink mb-3 tracking-tight">
-              {t('skills.title', 'What I work with')}
+              {isArabic ? 'التقنيات التي أعمل بها' : t('skills.title', 'What I work with')}
             </h2>
             <p className="type-body text-ink-secondary leading-relaxed">
-              {t('skills.subtitle', 'Technologies, libraries, and engineering methods I work with regularly across mobile development, software architecture, and machine learning experiments.')}
+              {isArabic
+                ? 'التقنيات الأساسية التي أستخدمها في بناء التطبيقات، وربط الخوادم، والتشغيل المحلي على الأجهزة.'
+                : 'Core technologies I use for shipping Flutter apps, integrating backends, and running models on-device.'}
             </p>
           </div>
 
@@ -84,30 +87,24 @@ export const SkillsSection: React.FC = () => {
                   whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
-                  className="spec-card p-5 sm:p-6 rounded-lg bg-surface border border-border flex flex-col justify-between hover:border-border-strong transition-colors"
+                  className="p-5 sm:p-6 rounded-lg bg-surface border border-border flex flex-col hover:border-border-strong transition-colors"
                 >
-                  <div>
-                    <div className="w-9 h-9 rounded-md bg-elevated text-accent flex items-center justify-center mb-3.5 border border-border-subtle">
-                      <Icon className="w-4 h-4" />
-                    </div>
-
-                    <h3 className="font-display font-semibold text-sm sm:text-base text-ink mb-3.5">
-                      {title}
-                    </h3>
-
-                    <ul className="space-y-2">
-                      {group.skills.map((skill) => (
-                        <li key={skill} className="flex items-center gap-2 text-xs text-ink-secondary font-mono">
-                          <span className="w-1.5 h-1.5 rounded-full bg-accent/80 shrink-0" />
-                          <span>{getSkillLabel(skill)}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="w-9 h-9 rounded-md bg-elevated text-accent flex items-center justify-center mb-3.5 border border-border-subtle">
+                    <Icon className="w-4 h-4" />
                   </div>
 
-                  <div className="pt-4 mt-5 border-t border-border-subtle text-[11px] font-mono text-ink-muted">
-                    {t('skills.demonstrated', 'Demonstrated in project work')}
-                  </div>
+                  <h3 className="font-display font-semibold text-sm sm:text-base text-ink mb-3.5">
+                    {title}
+                  </h3>
+
+                  <ul className="space-y-2">
+                    {group.skills.map((skill) => (
+                      <li key={skill} className="flex items-center gap-2 text-xs text-ink-secondary font-mono">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent/80 shrink-0" />
+                        <span>{getSkillLabel(skill)}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </motion.div>
               );
             })}

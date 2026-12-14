@@ -125,7 +125,7 @@ export const COMMERCIAL_PROJECTS: CommercialProject[] = [
     icon: amoomyIcon,
     links: {
       appStore: 'https://apps.apple.com/us/app/amoomy-%D8%B9%D9%85%D9%88%D9%85%D9%8A-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D9%8A%D9%84/id6753125564',
-      playStore: 'https://play.google.com/store/apps/details?id=com.zeroonez.amoomy',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zeroonez.amoomy&hl=en_GB',
     },
   },
   {
@@ -198,19 +198,6 @@ export const INDEPENDENT_PROJECTS: IndependentProject[] = [
       github: 'https://github.com/ZyadWKhedr/Boa',
     },
     interactiveType: 'boa',
-  },
-  {
-    id: 'offline-quran-recognition',
-    title: 'Offline Quran Recognition',
-    category: 'Independent Applied AI Research',
-    subtitle: 'Independent experiment in offline audio/text recognition',
-    description:
-      'An independent experiment exploring offline Quran audio/text recognition. Evaluates acoustic Mel spectrogram features and phonetic alignment against standardized Uthmani script text under mobile memory constraints.',
-    stack: ['Python', 'CTC Acoustic Model', 'Mel Spectrogram', 'Uthmani Script DB'],
-    links: {
-      github: 'https://github.com/ZyadWKhedr',
-    },
-    interactiveType: 'quran_rec',
   },
   {
     id: 'asl-detection',

@@ -118,11 +118,11 @@ export const ContactSection: React.FC = () => {
           whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start text-start"
+          className="max-w-3xl space-y-8 text-start"
         >
-          {/* Left Column: Direct Outreach & Direct Channels (5 cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="type-overline text-accent font-mono mb-2">
+          {/* Header */}
+          <div className="space-y-3 max-w-reading">
+            <div className="type-overline text-accent font-mono">
               {t('contact.eyebrow', 'GET IN TOUCH')}
             </div>
 
@@ -133,102 +133,15 @@ export const ContactSection: React.FC = () => {
             <p className="type-body text-ink-secondary leading-relaxed">
               {t('contact.subtitle', "I'm always open to discussing new Flutter products, contract roles, mobile architecture, on-device machine learning experiments, or interesting software challenges.")}
             </p>
-
-            {/* Direct Email Action Box */}
-            <div className="p-4 sm:p-5 rounded-lg bg-surface border border-border space-y-3">
-              <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider block">
-                {t('contact.directEmail', 'Direct Email')}
-              </span>
-              <a
-                href={`mailto:${EMAIL}`}
-                dir="ltr"
-                className="font-mono text-sm sm:text-base text-ink hover:text-accent transition-colors font-medium block truncate text-start"
-              >
-                {EMAIL}
-              </a>
-
-              <div className="flex items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-border-subtle bg-elevated text-ink hover:border-accent hover:text-accent transition-colors"
-                  aria-label={t('contact.copyEmail', 'Copy email address')}
-                  title={t('contact.copyEmail', 'Copy email address')}
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-accent" />
-                      <span className="text-accent font-semibold">{t('contact.copied', 'Copied')}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-ink-muted" />
-                      <span>{t('contact.copyEmail', 'Copy email')}</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={`mailto:${EMAIL}?subject=Hello%20Zyad`}
-                  className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-accent text-accent-fg hover:bg-accent-hover transition-colors shadow-subtle"
-                >
-                  <Mail className="w-3.5 h-3.5" />
-                  <span>{t('contact.sendMail', 'Send mail')}</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Social Channels & CV Links */}
-            <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center gap-2.5 text-xs font-medium text-ink-muted">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted me-1">
-                {t('contact.channels', 'Channels:')}
-              </span>
-
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>{t('contact.github', 'GitHub')}</span>
-                <ArrowUpRight className="w-3 h-3 text-ink-muted" />
-              </a>
-
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-                <span>{t('contact.linkedin', 'LinkedIn')}</span>
-                <ArrowUpRight className="w-3 h-3 text-ink-muted" />
-              </a>
-
-              <a
-                href={CV_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-accent" />
-                <span>{t('contact.cv', 'Curriculum Vitae')}</span>
-                <ArrowUpRight className="w-3 h-3 text-ink-muted" />
-              </a>
-            </div>
           </div>
 
-          {/* Right Column: Interactive Contact Form (7 cols) */}
-          <div className="lg:col-span-7">
+          {/* Interactive Contact Form */}
+          <div>
             <div className="spec-card p-6 sm:p-8 rounded-xl bg-surface border border-border shadow-subtle">
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-5">
+              <div className="flex items-center border-b border-border-subtle pb-3 mb-5">
                 <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold flex items-center gap-2">
                   <Send className="w-3.5 h-3.5" />
                   <span>{t('contact.directMessage', 'Send a direct message')}</span>
-                </span>
-                <span className="text-[11px] font-mono text-ink-muted">
-                  {t('contact.viaResend', 'Delivered via Resend')}
                 </span>
               </div>
 
@@ -370,6 +283,75 @@ export const ContactSection: React.FC = () => {
                 </form>
               )}
             </div>
+          </div>
+
+          {/* Bottom Channels: Email, Copy, GitHub, LinkedIn, CV */}
+          <div className="pt-4 border-t border-border-subtle flex flex-wrap items-center gap-2.5 text-xs font-medium text-ink-muted">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted me-1">
+              {t('contact.channels', 'Channels:')}
+            </span>
+
+            <a
+              href={`mailto:${EMAIL}?subject=Hello%20Zyad`}
+              dir="ltr"
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors font-mono"
+            >
+              <Mail className="w-3.5 h-3.5 text-accent" />
+              <span>{EMAIL}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:border-accent hover:text-accent transition-colors"
+              aria-label={t('contact.copyEmail', 'Copy email address')}
+              title={t('contact.copyEmail', 'Copy email address')}
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-accent" />
+                  <span className="text-accent font-semibold">{t('contact.copied', 'Copied')}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-ink-muted" />
+                  <span>{t('contact.copyEmail', 'Copy email')}</span>
+                </>
+              )}
+            </button>
+
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>{t('contact.github', 'GitHub')}</span>
+              <ArrowUpRight className="w-3 h-3 text-ink-muted" />
+            </a>
+
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
+            >
+              <Linkedin className="w-3.5 h-3.5" />
+              <span>{t('contact.linkedin', 'LinkedIn')}</span>
+              <ArrowUpRight className="w-3 h-3 text-ink-muted" />
+            </a>
+
+            <a
+              href={CV_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border-subtle bg-surface text-ink hover:text-accent hover:border-accent transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-accent" />
+              <span>{t('contact.cv', 'Curriculum Vitae')}</span>
+              <ArrowUpRight className="w-3 h-3 text-ink-muted" />
+            </a>
           </div>
         </motion.div>
       </div>

@@ -30,10 +30,9 @@ export const UfuqShowcase: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
             {/* Left Column: Product Identity & Store CTAs (7 cols) */}
             <div className="lg:col-span-7 space-y-6 text-start">
-              {/* Product Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#164A3A]/15 border border-[#164A3A]/40 text-xs font-mono text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{isRtl ? 'تطبيق إسلامي منشور ومستقل' : 'PUBLISHED PRODUCT SHOWCASE'}</span>
+              {/* Product Eyebrow */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#164A3A]/15 border border-[#164A3A]/40 text-xs font-mono text-emerald-400">
+                <span>{isRtl ? 'تطبيق إسلامي منشور' : 'PUBLISHED APP'}</span>
               </div>
 
               {/* Logo & Dual Title */}
@@ -52,7 +51,7 @@ export const UfuqShowcase: React.FC = () => {
                     {isRtl ? 'أُفُق — رفيق المسلم اليومي' : 'Ufuq — Islamic Companion'}
                   </h2>
                   <span className="text-xs sm:text-sm font-mono text-emerald-400 block mt-1">
-                    iOS · Android · 100% Free · No Ads
+                    {isRtl ? 'مجاني بالكامل · iOS و Android' : 'iOS · Android · Free'}
                   </span>
                 </div>
               </div>

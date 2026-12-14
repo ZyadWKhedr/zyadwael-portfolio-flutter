@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, FileText, MapPin, Clock, Cpu, Sparkles } from 'lucide-react';
+import React from 'react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, FileText, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import profileWebp from '@/assets/zyad-profile.webp';
@@ -9,71 +9,40 @@ const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMg
 const GITHUB_URL = 'https://github.com/ZyadWKhedr';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/zyad-wael-a9035a275/';
 
-// Live Alexandria / Cairo 12-hour time formatter
-const getCairoTime = (): string => {
-  try {
-    return new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Africa/Cairo',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-    }).format(new Date());
-  } catch {
-    const d = new Date();
-    const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-    const cairo = new Date(utc + 2 * 3600000);
-    const pad = (n: number) => n.toString().padStart(2, '0');
-    const rawHours = cairo.getHours();
-    const period = rawHours >= 12 ? 'PM' : 'AM';
-    const hours12 = rawHours % 12 || 12;
-    return `${pad(hours12)}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())} ${period}`;
-  }
-};
-
 export const HeroSection: React.FC = () => {
   const { t, i18n } = useTranslation();
   const shouldReduceMotion = useReducedMotion();
-  const [timeString, setTimeString] = useState<string>(getCairoTime);
-
-  useEffect(() => {
-    const update = () => setTimeString(getCairoTime());
-    update();
-    const interval = setInterval(update, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
   const isRtl = i18n.language === 'ar';
 
   return (
     <section
       id="hero"
-      className="scroll-mt-20 pt-10 pb-12 md:pt-14 md:pb-16 border-b border-border-subtle overflow-hidden"
+      className="scroll-mt-20 pt-10 pb-12 md:pt-16 md:pb-20 border-b border-border-subtle overflow-hidden"
     >
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
         <motion.div
           variants={staggerContainer}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
         >
-          {/* Left Column: Editorial Copy & CTAs (7-8 cols) */}
+          {/* Left Column: Direct Copy & CTAs (7 cols) */}
           <div className="lg:col-span-7 flex flex-col items-start text-start max-w-reading">
-            {/* Introductory Eyebrow Pill */}
-            <motion.div variants={staggerItem} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border text-xs font-mono text-accent mb-4 tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span>{t('hero.eyebrow', 'SOFTWARE DEVELOPER · DATA SCIENCE STUDENT')}</span>
-            </motion.div>
+            <motion.p
+              variants={staggerItem}
+              className="text-xs font-mono uppercase tracking-wider text-accent mb-3"
+            >
+              {isRtl ? 'زياد وائل · مطوّر تطبيقات موبايل' : 'ZYAD WAEL · MOBILE ENGINEER'}
+            </motion.p>
 
             {/* Main Headline */}
             <motion.h1
               variants={staggerItem}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-ink leading-[1.18] tracking-tight mb-5"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-ink leading-[1.15] tracking-tight mb-5"
             >
-              {t(
-                'hero.headline',
-                'I build software, explore ideas, and turn interesting problems into working products.'
-              )}
+              {isRtl
+                ? 'مطوّر تطبيقات فلاتر في الإسكندرية.'
+                : 'Flutter developer in Alexandria.'}
             </motion.h1>
 
             {/* Supporting Paragraph */}
@@ -81,10 +50,9 @@ export const HeroSection: React.FC = () => {
               variants={staggerItem}
               className="text-base sm:text-lg text-ink-secondary leading-relaxed mb-8 max-w-xl"
             >
-              {t(
-                'hero.bio',
-                "I'm Zyad, a software developer focused on Flutter and mobile engineering. Alongside building applications, I explore machine learning, algorithms, and the engineering behind the tools we use."
-              )}
+              {isRtl
+                ? 'نشرت سبعة تطبيقات على App Store وGoogle Play، من تطبيق للبحث عن محطات الوقود وأسعارها، إلى منصة للنقل الثقيل، وتطبيق لولاء العملاء والتجار.'
+                : "I've published seven apps on the App Store and Google Play, from a fuel-price finder to a trucking marketplace and a merchant loyalty app."}
             </motion.p>
 
             {/* Primary & Secondary Action CTAs */}
@@ -93,7 +61,7 @@ export const HeroSection: React.FC = () => {
                 href="#work"
                 className="btn-tactile touch-target inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold rounded-lg bg-accent text-accent-fg hover:bg-accent-hover transition-all shadow-subtle"
               >
-                <span>{t('hero.ctaWork', 'Explore selected work')}</span>
+                <span>{t('hero.ctaWork', isRtl ? 'استعرض أعمالي' : 'Explore selected work')}</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
 
@@ -101,7 +69,7 @@ export const HeroSection: React.FC = () => {
                 href="#contact"
                 className="btn-tactile touch-target inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold rounded-lg border border-border-strong bg-surface hover:bg-surface-hover text-ink transition-all"
               >
-                <span>{t('hero.ctaContact', "Let's talk")}</span>
+                <span>{t('hero.ctaContact', isRtl ? 'تواصل معي' : "Let's talk")}</span>
                 <ArrowUpRight className="w-4 h-4 text-ink-muted" />
               </a>
             </motion.div>
@@ -139,7 +107,7 @@ export const HeroSection: React.FC = () => {
                   className="hover:text-ink hover:underline transition-colors inline-flex items-center gap-1.5"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>{t('hero.cv', 'Download CV')}</span>
+                  <span>{t('hero.cv', isRtl ? 'السيرة الذاتية' : 'Download CV')}</span>
                 </a>
               </div>
 
@@ -147,63 +115,38 @@ export const HeroSection: React.FC = () => {
 
               <div className="flex items-center gap-1.5 text-ink-muted font-mono text-[11px]">
                 <MapPin className="w-3 h-3 text-accent shrink-0" />
-                <span>{t('topBar.location', 'Alexandria, Egypt')}</span>
+                <span>{t('topBar.location', isRtl ? 'الإسكندرية، مصر' : 'Alexandria, Egypt')}</span>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Intentional Visual Composition (5 cols) */}
+          {/* Right Column: Clean Portrait Card (5 cols) */}
           <motion.div
             variants={staggerItem}
             className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center"
           >
-            <div className="relative w-full max-w-[300px] sm:max-w-[310px] space-y-3">
-              {/* Profile Portrait Card */}
+            <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
               <div className="relative rounded-2xl p-2 bg-surface border border-border shadow-card overflow-hidden group">
                 <div className="aspect-square rounded-xl overflow-hidden bg-elevated relative">
                   <img
                     src={profileWebp}
-                    alt="Zyad Wael portrait"
-                    width={310}
-                    height={310}
+                    alt={isRtl ? 'صورة زياد وائل' : 'Zyad Wael portrait'}
+                    width={320}
+                    height={320}
                     className="w-full h-full object-cover object-top filter contrast-[1.02] group-hover:scale-102 transition-transform duration-500"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
                     <div className="text-start">
                       <span className="text-white font-semibold text-sm block">
-                        Zyad Wael
+                        {isRtl ? 'زياد وائل' : 'Zyad Wael'}
                       </span>
                       <span className="text-white/80 text-xs font-mono">
-                        Alexandria, Egypt
+                        {isRtl ? 'الإسكندرية، مصر' : 'Alexandria, Egypt'}
                       </span>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Real-time Alexandria Clock Widget */}
-              <div className="p-3.5 rounded-xl bg-surface border border-border flex items-center justify-between text-xs font-mono">
-                <div className="flex items-center gap-2 text-ink-muted">
-                  <Clock className="w-4 h-4 text-accent" />
-                  <span>Alexandria (UTC+2)</span>
-                </div>
-                <span dir="ltr" className="font-bold text-ink tabular-nums tracking-wider text-sm">
-                  {timeString}
-                </span>
-              </div>
-
-              {/* Technical Areas Pill Strip */}
-              <div className="p-3 rounded-xl bg-surface/60 border border-border-subtle flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-ink-muted">
-                <span className="px-2 py-0.5 rounded bg-surface border border-border text-ink">
-                  Flutter & Dart
-                </span>
-                <span className="px-2 py-0.5 rounded bg-surface border border-border text-ink">
-                  On-Device ML
-                </span>
-                <span className="px-2 py-0.5 rounded bg-surface border border-border text-ink">
-                  Go CLI
-                </span>
               </div>
             </div>
           </motion.div>
