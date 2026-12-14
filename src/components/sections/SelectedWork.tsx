@@ -70,7 +70,7 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       outcomeAr: 'منشور ويعمل حالياً على متجري App Store وGoogle Play مع دعم كامل للعربية (RTL) والإنجليزية.',
     },
     technologies: ['Flutter', 'Dart', 'Google Maps SDK', 'SQLite', 'REST APIs'],
-    icon: 'assets/wofoodi-icon.png',
+    icon: 'assets/images/projects/wofoodi/wofoodi-icon.png',
     screenshots: [
       'assets/images/projects/wofoodi/wofoodi-screen-1.webp',
       'assets/images/projects/wofoodi/wofoodi-screen-2.webp',
@@ -106,10 +106,12 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
     scopeEn: 'Role: Flutter engineer — multi-role booking flows, quotation negotiation, and Firebase Auth integration.',
     scopeAr: 'الدور: مطوّر فلاتر — مسارات الحجز متعددة الأدوار، التفاوض على الأسعار، وربط Firebase Auth.',
     technologies: ['Flutter', 'Dart', 'Clean Architecture', 'Provider', 'Firebase Auth'],
-    icon: 'assets/amoomy-icon.png',
+    icon: 'assets/images/projects/amoomy/amoomy-icon.png',
     screenshots: [
       'assets/images/projects/amoomy/amoomy-screen-1.webp',
       'assets/images/projects/amoomy/amoomy-screen-2.webp',
+      'assets/images/projects/amoomy/amoomy-screen-3.webp',
+      'assets/images/projects/amoomy/amoomy-screen-4.webp',
     ],
     links: {
       appStore: 'https://apps.apple.com/us/app/amoomy-%D8%B9%D9%85%D9%88%D9%85%D9%8A-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D9%8A%D9%84/id6753125564',
@@ -142,10 +144,11 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
     scopeEn: 'Role: Flutter engineer — product catalog, reactive cart state, checkout validation, and order tracking.',
     scopeAr: 'الدور: مطوّر فلاتر — كتالوج المنتجات، سلة المشتريات التفاعلية، التحقق من الدفع، وتتبع الطلبات.',
     technologies: ['Flutter', 'Dart', 'Clean Architecture', 'Provider', 'REST APIs'],
-    icon: 'assets/raval-icon.png',
+    icon: 'assets/images/projects/raval/raval-icon.png',
     screenshots: [
       'assets/images/projects/raval/raval-screen-1.webp',
       'assets/images/projects/raval/raval-screen-2.webp',
+      'assets/images/projects/raval/raval-screen-3.webp',
     ],
     links: {
       appStore: 'https://apps.apple.com/us/app/raval/id6756228964',
@@ -176,7 +179,7 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
     scopeEn: 'Role: Flutter engineer — camera QR verification, loyalty points redemption, and merchant ledger UI.',
     scopeAr: 'الدور: مطوّر فلاتر — مسح رموز QR بالكاميرا، استبدال نقاط الولاء، وواجهة سجل التاجر.',
     technologies: ['Flutter', 'Dart', 'Camera / QR', 'REST APIs', 'Local Cache'],
-    icon: 'assets/payss-icon.png',
+    icon: 'assets/images/projects/payss/payss-icon.png',
     screenshots: [
       'assets/images/projects/payss/payss-screen-1.webp',
       'assets/images/projects/payss/payss-screen-2.webp',
@@ -218,6 +221,8 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
     screenshots: [
       'assets/images/projects/chess/chess-play-1.webp',
       'assets/images/projects/chess/chess-play-2.webp',
+      'assets/images/projects/chess/chess-play-3.webp',
+      'assets/images/projects/chess/chess-play-4.webp',
     ],
     links: {
       appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
@@ -302,11 +307,6 @@ export const SelectedWork: React.FC = () => {
                       <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink">
                         {isRtl ? project.arabicTitle : project.title}
                       </h3>
-                      {project.arabicTitle && (
-                        <span className="text-xs text-ink-muted block mt-0.5" dir={isRtl ? 'ltr' : 'rtl'}>
-                          {isRtl ? project.title : project.arabicTitle}
-                        </span>
-                      )}
                     </div>
                   </div>
 
@@ -403,7 +403,13 @@ export const SelectedWork: React.FC = () => {
                     isReversed ? 'order-2 lg:order-1' : 'order-2'
                   }`}
                 >
-                  <div className="relative w-full max-w-[480px] grid grid-cols-2 gap-4">
+                  <div
+                    className={`relative w-full max-w-[520px] grid gap-4 ${
+                      project.screenshots.length === 3
+                        ? 'grid-cols-2 sm:grid-cols-3'
+                        : 'grid-cols-2'
+                    }`}
+                  >
                     {project.screenshots.map((shot, sIndex) => (
                       <div
                         key={sIndex}
