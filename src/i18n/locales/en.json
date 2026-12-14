@@ -146,25 +146,6 @@
       "h3": "Bubble Tea interactive keyboard-driven TUI",
       "h4": "Built-in compression ratio & throughput benchmarks"
     },
-    "offlineQuran": {
-      "title": "Offline Quran Recognition",
-      "category": "Independent Applied AI Research",
-      "summary": "An independent research prototype exploring edge-device offline speech recognition for Quranic recitations without server reliance.",
-      "contribution": "Independent researcher. Evaluated acoustic Mel spectrogram feature extraction and lightweight CTC acoustic models aligned against standardized Uthmani script text under mobile memory constraints.",
-      "h1": "Edge Mel spectrogram & MFCC feature extraction",
-      "h2": "Lightweight CTC acoustic classification",
-      "h3": "Uthmani text alignment with phoneme matching",
-      "h4": "100% Offline execution without cloud APIs",
-      "pipelineLabel": "Offline Recognition Pipeline",
-      "step1Title": "Acoustic Signal Preprocessing",
-      "step1Desc": "16kHz sampling, noise reduction, and Mel spectrogram / MFCC feature extraction.",
-      "step2Title": "Lightweight CTC Acoustic Classifier",
-      "step2Desc": "Character probability matrices evaluated across temporal speech frames.",
-      "step3Title": "Uthmani Phonetic Alignment",
-      "step3Desc": "Phoneme matching against standardized Quranic verse indices in local SQLite cache.",
-      "researchFocus": "Research Focus:",
-      "researchFocusText": "Overcoming Tajweed recitation acoustic variations (Ghunnah, Madd elongation) within strict mobile RAM constraints."
-    },
     "aslDetection": {
       "title": "Real-Time ASL Alphabet Recognition",
       "category": "Computer Vision & Applied AI",

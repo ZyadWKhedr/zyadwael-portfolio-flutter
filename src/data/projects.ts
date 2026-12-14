@@ -200,19 +200,6 @@ export const INDEPENDENT_PROJECTS: IndependentProject[] = [
     interactiveType: 'boa',
   },
   {
-    id: 'offline-quran-recognition',
-    title: 'Offline Quran Recognition',
-    category: 'Independent Applied AI Research',
-    subtitle: 'Independent experiment in offline audio/text recognition',
-    description:
-      'An independent experiment exploring offline Quran audio/text recognition. Evaluates acoustic Mel spectrogram features and phonetic alignment against standardized Uthmani script text under mobile memory constraints.',
-    stack: ['Python', 'CTC Acoustic Model', 'Mel Spectrogram', 'Uthmani Script DB'],
-    links: {
-      github: 'https://github.com/ZyadWKhedr',
-    },
-    interactiveType: 'quran_rec',
-  },
-  {
     id: 'asl-detection',
     title: 'Real-Time ASL Alphabet Recognition',
     category: 'Computer Vision & Applied AI',
