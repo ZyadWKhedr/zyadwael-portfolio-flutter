@@ -1,7 +1,8 @@
 import React from 'react';
-import { Apple, Play, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Apple, Play, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { getAssetUrl } from '@/lib/utils';
 import { scrollReveal } from '@/lib/animations';
 
@@ -32,6 +33,7 @@ interface CommercialProjectItem {
   links: {
     appStore?: string;
     playStore?: string;
+    productPage?: string;
   };
 }
 
@@ -229,6 +231,47 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
     },
   },
+  {
+    id: 'ufuq',
+    number: '06',
+    title: 'Ufuq',
+    arabicTitle: 'أُفُق',
+    categoryEn: 'Islamic companion · iOS & Android',
+    categoryAr: 'رفيق المسلم اليومي · iOS و Android',
+    descEn:
+      'An Arabic-first Islamic companion featuring offline Uthmani Quran reading, GPS solar prayer times, Hijri calendar, daily Athkar with tactile Subha, home screen widgets, and live Cairo Quran Radio.',
+    descAr:
+      'رفيق إسلامي هادئ يجمع قراءة القرآن الكريم بالرسم العثماني دون إنترنت، ومواقيت الصلاة الفلكية، والتقويم الهجري، والأذكار اليومية بمسبحة لمسية، وودجات الشاشة الرئيسية، وبث إذاعة القرآن الكريم من القاهرة.',
+    contributionEn: [
+      'Full offline Uthmani Quran reading with surah navigation and bookmarking',
+      'Astronomical GPS prayer times, Hijri calendar, and fasting reminders',
+      'Home screen widgets for upcoming prayer times and daily Athkar',
+      'Live 24/7 background audio streaming for Cairo Quran Radio',
+      'Tactile Subha counter with haptic feedback and Names of Allah',
+    ],
+    contributionAr: [
+      'قراءة القرآن الكريم كاملاً بالرسم العثماني دون اتصال بالإنترنت',
+      'مواقيت الصلاة الفلكية بدقة GPS والتقويم الهجري وتنبيهات صيام الأيام البيض',
+      'ودجات الشاشة الرئيسية لمواقيت الصلاة والأذكار اليومية',
+      'بث صوتي مباشر في الخلفية لإذاعة القرآن الكريم من القاهرة على مدار الساعة',
+      'مسبحة رقمية بنبضات لمسية وقسم لأسماء الله الحسنى',
+    ],
+    scopeEn: 'Role: Creator & sole developer — Flutter UI, offline Quran database, home widgets, audio streaming, and store releases.',
+    scopeAr: 'الدور: المؤسس والمطوّر بالكامل — واجهات فلاتر، قاعدة بيانات المصحف، الودجات، البث الصوتي، والنشر على المتاجر.',
+    technologies: ['Flutter', 'Dart', 'SQLite', 'Home Widgets', 'Background Audio', 'GPS'],
+    icon: 'assets/images/projects/ufuq/ufuq-icon.png',
+    screenshots: [
+      'assets/images/projects/ufuq/ufuq-screen-home.webp',
+      'assets/images/projects/ufuq/ufuq-screen-quran.webp',
+      'assets/images/projects/ufuq/ufuq-screen-prayer.webp',
+      'assets/images/projects/ufuq/ufuq-screen-athkar.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/id/app/ufuq/id6821979552',
+      playStore: 'https://play.google.com/store/apps/details?id=com.ziad.ufuq',
+      productPage: '/ufuq/',
+    },
+  },
 ];
 
 export const SelectedWork: React.FC = () => {
@@ -248,7 +291,7 @@ export const SelectedWork: React.FC = () => {
           className="max-w-reading mb-14 md:mb-20 text-start"
         >
           <div className="type-overline text-accent font-mono mb-2.5">
-            {t('work.eyebrow', 'COMMERCIAL APPLICATIONS')}
+            {isRtl ? 'تطبيقات منشورة' : 'PUBLISHED APPLICATIONS'}
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-display text-ink mb-3 tracking-tight">
             {t('work.title', 'Selected work')}
@@ -393,6 +436,15 @@ export const SelectedWork: React.FC = () => {
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Google Play</span>
                       </a>
+                    )}
+                    {project.links.productPage && (
+                      <Link
+                        to={project.links.productPage}
+                        className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-accent text-accent-fg hover:bg-accent-hover transition-all"
+                      >
+                        <span>{isRtl ? 'صفحة التطبيق' : 'Product Page'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
                     )}
                   </div>
                 </div>
