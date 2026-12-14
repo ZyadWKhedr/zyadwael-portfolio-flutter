@@ -160,6 +160,42 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.payss.app',
     },
   },
+  {
+    id: 'grandmaster-chess',
+    number: '05',
+    title: 'Grandmaster Chess',
+    arabicTitle: 'شطرنج الجراند ماستر',
+    categoryEn: 'Chess & strategy game · iOS & Android',
+    categoryAr: 'لعبة شطرنج واستراتيجية · iOS و Android',
+    descEn:
+      'A cross-platform chess app featuring online multiplayer via Firebase Realtime Database, offline Hotspot/Wi-Fi local multiplayer, 12 adaptive AI opponents (200 to 2800 ELO), daily tactical puzzles, and 20 interactive opening studies.',
+    descAr:
+      'تطبيق شطرنج متكامل يدعم اللعب الجماعي عبر الإنترنت باستخدام Firebase Realtime Database، واللعب المحلي عبر شبكة Wi-Fi أو نقطة الاتصال، و12 مستوى للذكاء الاصطناعي (من 200 إلى 2800 ELO)، وألغازاً تكتيكية يومية، و20 دراسة تفاعلية للافتتاحيات.',
+    contributionEn: [
+      'Online multiplayer matchmaking and real-time move sync via Firebase Realtime Database',
+      'Offline Hotspot / Wi-Fi local multiplayer with QR scanning, mDNS discovery, and Pass & Play',
+      '12 adaptive AI bot tiers (200–2800 ELO) with optional localized move commentary',
+      'Daily tactical puzzles, streak tracker, tactical drills, and post-game mistake review',
+      '20 interactive opening walkthroughs, custom board themes, SVG piece sets, and 14 languages with RTL support',
+    ],
+    contributionAr: [
+      'مباريات جماعية عبر الإنترنت ومزامنة لحظية للنقلات عبر Firebase Realtime Database',
+      'لعب محلي دون إنترنت عبر نقطة الاتصال أو Wi-Fi باستخدام مسح QR والاكتشاف التلقائي، ووضع Pass & Play',
+      '12 مستوى متدرجاً لخصوم الذكاء الاصطناعي (200–2800 ELO) مع تعليقات اختيارية على النقلات',
+      'ألغاز تكتيكية يومية، ومتتبع للسلاسل، وتمارين تكتيكية، ومراجعة الأخطاء بعد المباريات',
+      '20 شرحاً تفاعلياً للافتتاحيات، وثيمات مخصصة للرقعة والقطع، ودعم 14 لغة من بينها العربية بالكامل',
+    ],
+    technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
+    icon: 'assets/images/projects/chess/chess-play-icon.webp',
+    screenshots: [
+      'assets/images/projects/chess/chess-play-1.webp',
+      'assets/images/projects/chess/chess-play-2.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
+    },
+  },
 ];
 
 export const SelectedWork: React.FC = () => {

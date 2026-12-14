@@ -9,22 +9,25 @@ const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMg
 const GITHUB_URL = 'https://github.com/ZyadWKhedr';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/zyad-wael-a9035a275/';
 
-// Live Alexandria / Cairo 24-hour time formatter
+// Live Alexandria / Cairo 12-hour time formatter
 const getCairoTime = (): string => {
   try {
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat('en-US', {
       timeZone: 'Africa/Cairo',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
+      hour12: true,
     }).format(new Date());
   } catch {
     const d = new Date();
     const utc = d.getTime() + d.getTimezoneOffset() * 60000;
     const cairo = new Date(utc + 2 * 3600000);
     const pad = (n: number) => n.toString().padStart(2, '0');
-    return `${pad(cairo.getHours())}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())}`;
+    const rawHours = cairo.getHours();
+    const period = rawHours >= 12 ? 'PM' : 'AM';
+    const hours12 = rawHours % 12 || 12;
+    return `${pad(hours12)}:${pad(cairo.getMinutes())}:${pad(cairo.getSeconds())} ${period}`;
   }
 };
 
@@ -45,14 +48,14 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="hero"
-      className="scroll-mt-20 pt-14 pb-16 md:pt-20 md:pb-24 border-b border-border-subtle overflow-hidden"
+      className="scroll-mt-20 pt-10 pb-12 md:pt-14 md:pb-16 border-b border-border-subtle overflow-hidden"
     >
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
         <motion.div
           variants={staggerContainer}
           initial={shouldReduceMotion ? 'visible' : 'hidden'}
           animate="visible"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
         >
           {/* Left Column: Editorial Copy & CTAs (7-8 cols) */}
           <div className="lg:col-span-7 flex flex-col items-start text-start max-w-reading">
@@ -152,18 +155,18 @@ export const HeroSection: React.FC = () => {
           {/* Right Column: Intentional Visual Composition (5 cols) */}
           <motion.div
             variants={staggerItem}
-            className="lg:col-span-5 flex flex-col items-center sm:items-end justify-center"
+            className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center"
           >
-            <div className="relative w-full max-w-[340px] sm:max-w-[360px] space-y-4">
+            <div className="relative w-full max-w-[300px] sm:max-w-[310px] space-y-3">
               {/* Profile Portrait Card */}
-              <div className="relative rounded-2xl p-2.5 bg-surface border border-border shadow-card overflow-hidden group">
-                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-elevated relative">
+              <div className="relative rounded-2xl p-2 bg-surface border border-border shadow-card overflow-hidden group">
+                <div className="aspect-square rounded-xl overflow-hidden bg-elevated relative">
                   <img
                     src={profileWebp}
                     alt="Zyad Wael portrait"
-                    width={360}
-                    height={450}
-                    className="w-full h-full object-cover object-center filter contrast-[1.02] group-hover:scale-102 transition-transform duration-500"
+                    width={310}
+                    height={310}
+                    className="w-full h-full object-cover object-top filter contrast-[1.02] group-hover:scale-102 transition-transform duration-500"
                     loading="eager"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
