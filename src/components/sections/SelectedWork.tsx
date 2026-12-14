@@ -115,7 +115,7 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
     ],
     links: {
       appStore: 'https://apps.apple.com/us/app/amoomy-%D8%B9%D9%85%D9%88%D9%85%D9%8A-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D9%8A%D9%84/id6753125564',
-      playStore: 'https://play.google.com/store/apps/details?id=com.zeroonez.amoomy',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zeroonez.amoomy&hl=en_GB',
     },
   },
   {
