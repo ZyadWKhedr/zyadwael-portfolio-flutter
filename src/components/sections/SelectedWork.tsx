@@ -16,6 +16,16 @@ interface CommercialProjectItem {
   descAr: string;
   contributionEn: string[];
   contributionAr: string[];
+  scopeEn: string;
+  scopeAr: string;
+  caseStudy?: {
+    problemEn: string;
+    problemAr: string;
+    solutionEn: string;
+    solutionAr: string;
+    outcomeEn: string;
+    outcomeAr: string;
+  };
   technologies: string[];
   icon: string;
   screenshots: string[];
@@ -49,6 +59,16 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       'تخزين محلي عبر SQLite للمناطق ضعيفة الاتصال',
       'ربط برمجيات REST API مع خوادم الأسعار اللحظية',
     ],
+    scopeEn: 'Role: Sole mobile developer — Flutter UI, Google Maps clustering, SQLite offline cache, and store release.',
+    scopeAr: 'الدور: مطوّر التطبيق بالكامل — واجهات فلاتر، تجميع الخرائط، التخزين المحلي، والنشر على المتاجر.',
+    caseStudy: {
+      problemEn: 'Drivers on long Saudi highway stretches needed a fast way to locate nearby fuel stations and compare 91, 95, and Diesel prices even when mobile coverage drops.',
+      problemAr: 'احتاج السائقون على الطرق السريعة في السعودية إلى طريقة سريعة للعثور على أقرب محطة وقود ومقارنة أسعار بنزين ٩١ و٩٥ والديزل حتى مع ضعف الشبكة.',
+      solutionEn: 'Built the cross-platform Flutter client with clustered Google Maps markers, fuel-grade filters, and local SQLite station caching that falls back smoothly offline.',
+      solutionAr: 'طوّرت التطبيق بـ Flutter مع تجميع نقاط الخرائط عبر Google Maps، وتصفية أنواع الوقود، وتخزين بيانات المحطات محلياً عبر SQLite للعمل عند ضعف الاتصال.',
+      outcomeEn: 'Published and live on both the Apple App Store and Google Play with full Arabic RTL and English support.',
+      outcomeAr: 'منشور ويعمل حالياً على متجري App Store وGoogle Play مع دعم كامل للعربية (RTL) والإنجليزية.',
+    },
     technologies: ['Flutter', 'Dart', 'Google Maps SDK', 'SQLite', 'REST APIs'],
     icon: 'assets/wofoodi-icon.png',
     screenshots: [
@@ -83,6 +103,8 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       'معالجة حالات انقطاع الاتصال في الطرق البرية البعيدة',
       'تطبيق Clean Architecture مع إدارة الحالة عبر Provider',
     ],
+    scopeEn: 'Role: Flutter engineer — multi-role booking flows, quotation negotiation, and Firebase Auth integration.',
+    scopeAr: 'الدور: مطوّر فلاتر — مسارات الحجز متعددة الأدوار، التفاوض على الأسعار، وربط Firebase Auth.',
     technologies: ['Flutter', 'Dart', 'Clean Architecture', 'Provider', 'Firebase Auth'],
     icon: 'assets/amoomy-icon.png',
     screenshots: [
@@ -117,6 +139,8 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       'التحقق من بيانات الدفع وإدارة العناوين بدقة',
       'تخزين ذكي للصور في الذاكرة المؤقتة لتقليل استهلاك الموارد',
     ],
+    scopeEn: 'Role: Flutter engineer — product catalog, reactive cart state, checkout validation, and order tracking.',
+    scopeAr: 'الدور: مطوّر فلاتر — كتالوج المنتجات، سلة المشتريات التفاعلية، التحقق من الدفع، وتتبع الطلبات.',
     technologies: ['Flutter', 'Dart', 'Clean Architecture', 'Provider', 'REST APIs'],
     icon: 'assets/raval-icon.png',
     screenshots: [
@@ -149,6 +173,8 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       'سجل مالي منظم لعمليات اليوم وملخص مبيعات الكاونتر',
       'تخزين محلي آمن للعمل على مدار اليوم دون انقطاع',
     ],
+    scopeEn: 'Role: Flutter engineer — camera QR verification, loyalty points redemption, and merchant ledger UI.',
+    scopeAr: 'الدور: مطوّر فلاتر — مسح رموز QR بالكاميرا، استبدال نقاط الولاء، وواجهة سجل التاجر.',
     technologies: ['Flutter', 'Dart', 'Camera / QR', 'REST APIs', 'Local Cache'],
     icon: 'assets/payss-icon.png',
     screenshots: [
@@ -185,6 +211,8 @@ const COMMERCIAL_PROJECTS_LIST: CommercialProjectItem[] = [
       'ألغاز تكتيكية يومية، ومتتبع للسلاسل، وتمارين تكتيكية، ومراجعة الأخطاء بعد المباريات',
       '20 شرحاً تفاعلياً للافتتاحيات، وثيمات مخصصة للرقعة والقطع، ودعم 14 لغة من بينها العربية بالكامل',
     ],
+    scopeEn: 'Role: Creator & sole developer — game rules, AI tiers, Firebase online multiplayer, local hotspot sync, and store releases.',
+    scopeAr: 'الدور: المؤسس والمطوّر بالكامل — محرك القواعد، مستويات الذكاء الاصطناعي، اللعب عبر Firebase والشبكة المحلية، والنشر.',
     technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
     icon: 'assets/images/projects/chess/chess-play-icon.webp',
     screenshots: [
@@ -282,10 +310,36 @@ export const SelectedWork: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Short Description */}
-                  <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-                    {isRtl ? project.descAr : project.descEn}
-                  </p>
+                  {/* Short Description & Ownership Line */}
+                  <div className="space-y-2">
+                    <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                      {isRtl ? project.descAr : project.descEn}
+                    </p>
+                    <p className="text-xs font-mono text-accent">
+                      {isRtl ? project.scopeAr : project.scopeEn}
+                    </p>
+                  </div>
+
+                  {/* Case Study Breakdown (Featured for Wofoodi) */}
+                  {project.caseStudy && (
+                    <div className="p-4 rounded-xl bg-elevated/60 border border-border-subtle space-y-2 text-xs">
+                      <div className="font-mono font-semibold text-ink uppercase tracking-wider">
+                        {isRtl ? 'دراسة حالة موجزة' : 'Case Study'}
+                      </div>
+                      <p className="text-ink-secondary leading-relaxed">
+                        <strong className="text-ink">{isRtl ? 'المشكلة: ' : 'Problem: '}</strong>
+                        {isRtl ? project.caseStudy.problemAr : project.caseStudy.problemEn}
+                      </p>
+                      <p className="text-ink-secondary leading-relaxed">
+                        <strong className="text-ink">{isRtl ? 'ما بنيته: ' : 'Built: '}</strong>
+                        {isRtl ? project.caseStudy.solutionAr : project.caseStudy.solutionEn}
+                      </p>
+                      <p className="text-ink-secondary leading-relaxed">
+                        <strong className="text-ink">{isRtl ? 'النتيجة: ' : 'Outcome: '}</strong>
+                        {isRtl ? project.caseStudy.outcomeAr : project.caseStudy.outcomeEn}
+                      </p>
+                    </div>
+                  )}
 
                   {/* Actual Contribution Highlights */}
                   <div className="p-4 rounded-xl bg-surface border border-border space-y-2.5">

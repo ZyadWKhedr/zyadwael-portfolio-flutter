@@ -222,13 +222,10 @@ export const ContactSection: React.FC = () => {
           {/* Right Column: Interactive Contact Form (7 cols) */}
           <div className="lg:col-span-7">
             <div className="spec-card p-6 sm:p-8 rounded-xl bg-surface border border-border shadow-subtle">
-              <div className="flex items-center justify-between border-b border-border-subtle pb-3 mb-5">
+              <div className="flex items-center border-b border-border-subtle pb-3 mb-5">
                 <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold flex items-center gap-2">
                   <Send className="w-3.5 h-3.5" />
                   <span>{t('contact.directMessage', 'Send a direct message')}</span>
-                </span>
-                <span className="text-[11px] font-mono text-ink-muted">
-                  {t('contact.viaResend', 'Delivered via Resend')}
                 </span>
               </div>
 

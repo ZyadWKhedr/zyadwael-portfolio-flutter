@@ -29,13 +29,13 @@ export const AboutSection: React.FC = () => {
 
             <div className="space-y-3.5 type-body text-ink-secondary leading-relaxed">
               <p>
-                {t('about.p1', "I'm a Data Science student who started building Flutter applications and gradually became interested in the engineering behind them.")}
+                {t('about.p1', "I'm a Data Science student and Flutter developer based in Alexandria, Egypt.")}
               </p>
               <p>
-                {t('about.p2', 'Outside mobile development, I enjoy exploring machine learning, algorithms, computer vision, and building tools that solve problems I encounter.')}
+                {t('about.p2', 'I build cross-platform mobile apps for clients and publish independent tools like Ufuq, Tashkeel, and Grandmaster Chess.')}
               </p>
               <p>
-                {t('about.p3', 'I like understanding how things work, experimenting with unfamiliar technologies, and sharing what I learn along the way.')}
+                {t('about.p3', 'Alongside mobile work, I write technical articles on Flutter architecture and experiment with on-device ML and CLI tools in Go.')}
               </p>
             </div>
 
@@ -111,10 +111,10 @@ export const AboutSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-semibold text-ink block text-sm mb-0.5">
-                      {t('about.focus3Title', 'Knowledge Sharing')}
+                      {t('about.focus3Title', 'Technical Writing')}
                     </span>
                     <span className="text-ink-secondary leading-relaxed">
-                      {t('about.focus3Desc', 'Writing clear technical breakdowns of real engineering patterns rather than buzzword tutorials.')}
+                      {t('about.focus3Desc', 'Writing practical notes on Flutter state management, Socket.IO, and design patterns on Medium.')}
                     </span>
                   </div>
                 </div>

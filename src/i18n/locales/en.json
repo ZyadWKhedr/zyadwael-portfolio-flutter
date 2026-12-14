@@ -188,9 +188,9 @@
   "about": {
     "eyebrow": "BACKGROUND & INTERESTS",
     "title": "A little about me",
-    "p1": "I'm a Data Science student who started building Flutter applications and gradually became interested in the engineering behind them.",
-    "p2": "Outside mobile development, I enjoy exploring machine learning, algorithms, computer vision, and building tools that solve problems I encounter.",
-    "p3": "I like understanding how things work, experimenting with unfamiliar technologies, and sharing what I learn along the way.",
+    "p1": "I'm a Data Science student and Flutter developer based in Alexandria, Egypt.",
+    "p2": "I build cross-platform mobile apps for clients and publish independent products like Ufuq, Tashkeel, and Grandmaster Chess.",
+    "p3": "Alongside mobile work, I write technical articles on Flutter architecture and build CLI tools in Go and on-device ML integrations.",
     "educationTitle": "Education",
     "educationDegree": "Data Science Student",
     "educationDesc": "Focusing on statistical modeling, algorithms, and practical machine learning applications.",
@@ -202,8 +202,8 @@
     "focus1Desc": "Building production Flutter applications with Clean Architecture, dependable state handling, and offline caching.",
     "focus2Title": "On-Device Machine Learning",
     "focus2Desc": "Exploring lightweight model deployment with ONNX Runtime, OpenCV pipelines, and edge inference.",
-    "focus3Title": "Knowledge Sharing",
-    "focus3Desc": "Writing clear technical breakdowns of real engineering patterns rather than buzzword tutorials."
+    "focus3Title": "Technical Writing",
+    "focus3Desc": "Writing practical notes on Flutter state management, Socket.IO, and design patterns on Medium."
   },
   "skills": {
     "eyebrow": "TECHNICAL TOOLBOX",
