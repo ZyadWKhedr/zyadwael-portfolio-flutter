@@ -30,10 +30,11 @@
     "linkedin": "LinkedIn",
     "cv": "CV",
     "basedIn": "Based in Egypt.",
-    "profileRole": "Software Developer"
+    "profileRole": "Software Developer",
+    "visitorPrefix": "You're visitor"
   },
   "work": {
-    "eyebrow": "PRODUCTION APPLICATIONS",
+    "eyebrow": "APP STORE & GOOGLE PLAY",
     "title": "Selected work",
     "subtitle": "A selection of production mobile applications I've engineered — spanning offline-first Islamic tools, on-device neural inference, enterprise logistics dispatch, and reactive commerce.",
     "myContribution": "My contribution:",
@@ -160,15 +161,15 @@
     }
   },
   "writing": {
-    "eyebrow": "TECHNICAL WRITING & PUBLICATIONS",
+    "eyebrow": "WRITING",
     "title": "Notes from building things",
-    "subtitle": "I occasionally write about algorithms, machine learning, mobile development, and the engineering details behind projects.",
+    "subtitle": "Articles on algorithms, machine learning, mobile architecture, and engineering tradeoffs.",
     "allArticles": "All articles on Medium",
     "readPiece": "Read publication"
   },
   "about": {
-    "eyebrow": "BACKGROUND & INTERESTS",
-    "title": "A little about me",
+    "eyebrow": "ABOUT",
+    "title": "About me",
     "p1": "I'm a Data Science student and Flutter developer based in Alexandria, Egypt.",
     "p2": "I build cross-platform mobile apps for clients and publish independent products like Ufuq, Tashkeel, and Grandmaster Chess.",
     "p3": "Alongside mobile work, I write technical articles on Flutter architecture and build CLI tools in Go and on-device ML integrations.",
@@ -178,7 +179,7 @@
     "communityTitle": "Community Mentorship",
     "communityRole": "HackerRank Campus Club",
     "communityDesc": "Flutter Committee mentor, sharing Clean Architecture patterns and state management practices.",
-    "focusTitle": "Technical Focus & Curiosity",
+    "focusTitle": "Current Focus",
     "focus1Title": "Mobile Engineering",
     "focus1Desc": "Building production Flutter applications with Clean Architecture, dependable state handling, and offline caching.",
     "focus2Title": "On-Device Machine Learning",
@@ -187,9 +188,9 @@
     "focus3Desc": "Writing practical notes on Flutter state management, Socket.IO, and design patterns on Medium."
   },
   "skills": {
-    "eyebrow": "TECHNICAL TOOLBOX",
+    "eyebrow": "STACK",
     "title": "What I work with",
-    "subtitle": "Technologies, libraries, and engineering methods I work with regularly across mobile development, software architecture, and machine learning experiments.",
+    "subtitle": "Core technologies I use for shipping Flutter apps, integrating backends, and running models on-device.",
     "demonstrated": "Demonstrated in project work",
     "groups": {
       "mobileDev": "Mobile Development",
@@ -199,9 +200,9 @@
     }
   },
   "contact": {
-    "eyebrow": "GET IN TOUCH",
-    "title": "Have something interesting in mind?",
-    "subtitle": "I'm always open to discussing new Flutter products, contract roles, mobile architecture, on-device machine learning experiments, or interesting software challenges.",
+    "eyebrow": "CONTACT",
+    "title": "Get in touch",
+    "subtitle": "Open to Flutter product builds, contract roles, mobile architecture consulting, and on-device ML work.",
     "directEmail": "Direct Email",
     "copyEmail": "Copy email",
     "copied": "Copied",
@@ -213,13 +214,13 @@
     "directMessage": "Send a direct message",
     "viaResend": "Delivered via Resend",
     "nameLabel": "Your Name",
-    "namePlaceholder": "e.g. Sarah Jenkins",
+    "namePlaceholder": "Your name",
     "emailLabel": "Your Email",
-    "emailPlaceholder": "e.g. sarah@example.com",
+    "emailPlaceholder": "you@example.com",
     "subjectLabel": "Subject / Topic",
-    "subjectPlaceholder": "e.g. Flutter Application Contract / Architecture Consultation",
+    "subjectPlaceholder": "Flutter app, contract role, or architecture question",
     "messageLabel": "Message",
-    "messagePlaceholder": "Outline your timeline, target platforms, requirements, or what you'd like to build...",
+    "messagePlaceholder": "Project scope, timeline, or question...",
     "submit": "Send message",
     "sending": "Sending message...",
     "successTitle": "Message sent successfully",
@@ -231,7 +232,7 @@
     "failed": "Could not connect to the mail dispatch service."
   },
   "aiAssistant": {
-    "title": "Zyad Wael AI",
+    "title": "Portfolio Assistant",
     "status": "Grounded in portfolio facts",
     "starterHeading": "Ask me anything about Zyad's work:",
     "starter1": "What does Zyad specialize in?",

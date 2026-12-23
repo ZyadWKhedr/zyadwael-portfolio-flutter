@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import profileWebp from '@/assets/zyad-profile.webp';
 import { staggerContainer, staggerItem } from '@/lib/animations';
+import { VisitorCounter } from './VisitorCounter';
 
 const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMgi/view?usp=drive_link';
 const GITHUB_URL = 'https://github.com/ZyadWKhedr';
@@ -30,9 +31,9 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col items-start text-start max-w-reading">
             <motion.p
               variants={staggerItem}
-              className="text-xs font-mono uppercase tracking-wider text-accent mb-3"
+              className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3"
             >
-              {isRtl ? 'زياد وائل · مطوّر تطبيقات موبايل' : 'ZYAD WAEL · MOBILE ENGINEER'}
+              {isRtl ? 'زياد وائل · مهندس تطبيقات موبايل' : 'ZYAD WAEL · MOBILE ENGINEER'}
             </motion.p>
 
             {/* Main Headline */}
@@ -74,10 +75,10 @@ export const HeroSection: React.FC = () => {
               </a>
             </motion.div>
 
-            {/* Links Row: GitHub, LinkedIn, CV, Location */}
+            {/* Links Row: GitHub, LinkedIn, CV, Location & Visitor Counter */}
             <motion.div
               variants={staggerItem}
-              className="flex flex-wrap items-center gap-4 pt-5 border-t border-border-subtle text-xs font-medium text-ink-muted w-full"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2.5 pt-5 border-t border-border-subtle text-xs font-medium text-ink-muted w-full"
             >
               <div className="flex items-center gap-3">
                 <a
@@ -114,37 +115,37 @@ export const HeroSection: React.FC = () => {
               <span className="text-border-subtle hidden sm:inline">|</span>
 
               <div className="flex items-center gap-1.5 text-ink-muted font-mono text-[11px]">
-                <MapPin className="w-3 h-3 text-accent shrink-0" />
+                <MapPin className="w-3 h-3 text-ink-muted shrink-0" />
                 <span>{t('topBar.location', isRtl ? 'الإسكندرية، مصر' : 'Alexandria, Egypt')}</span>
               </div>
+
+              <VisitorCounter />
             </motion.div>
           </div>
 
-          {/* Right Column: Clean Portrait Card (5 cols) */}
+          {/* Right Column: Clean Portrait Frame (5 cols) */}
           <motion.div
             variants={staggerItem}
             className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center"
           >
             <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
-              <div className="relative rounded-2xl p-2 bg-surface border border-border shadow-card overflow-hidden group">
-                <div className="aspect-square rounded-xl overflow-hidden bg-elevated relative">
-                  <img
-                    src={profileWebp}
-                    alt={isRtl ? 'صورة زياد وائل' : 'Zyad Wael portrait'}
-                    width={320}
-                    height={320}
-                    className="w-full h-full object-cover object-top filter contrast-[1.02] group-hover:scale-102 transition-transform duration-500"
-                    loading="eager"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
-                    <div className="text-start">
-                      <span className="text-white font-semibold text-sm block">
-                        {isRtl ? 'زياد وائل' : 'Zyad Wael'}
-                      </span>
-                      <span className="text-white/80 text-xs font-mono">
-                        {isRtl ? 'الإسكندرية، مصر' : 'Alexandria, Egypt'}
-                      </span>
-                    </div>
+              <div className="aspect-square rounded-xl overflow-hidden bg-elevated border border-border-strong relative group">
+                <img
+                  src={profileWebp}
+                  alt={isRtl ? 'صورة زياد وائل' : 'Zyad Wael portrait'}
+                  width={320}
+                  height={320}
+                  className="w-full h-full object-cover object-top filter contrast-[1.02] group-hover:scale-102 transition-transform duration-500"
+                  loading="eager"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end p-4">
+                  <div className="text-start">
+                    <span className="text-white font-semibold text-sm block">
+                      {isRtl ? 'زياد وائل' : 'Zyad Wael'}
+                    </span>
+                    <span className="text-white/80 text-xs font-mono">
+                      {isRtl ? 'الإسكندرية، مصر' : 'Alexandria, Egypt'}
+                    </span>
                   </div>
                 </div>
               </div>

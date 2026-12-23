@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navigation from '@/components/layout/Navigation';
+import ClosingBanner from '@/components/layout/ClosingBanner';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/sections/HeroSection';
 import SelectedWork from '@/components/sections/SelectedWork';
@@ -9,43 +11,56 @@ import AboutSection from '@/components/sections/AboutSection';
 import SkillsSection from '@/components/sections/SkillsSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import ContactSection from '@/components/sections/ContactSection';
+import AiAssistant from '@/components/AiAssistant';
+
+const MOTION_STORAGE_KEY = 'portfolio_pause_motion';
 
 const Index: React.FC = () => {
+  const [motionPaused, setMotionPaused] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(MOTION_STORAGE_KEY) === '1') {
+        setMotionPaused(true);
+      }
+    } catch {
+      // Ignore storage read error
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('motion-paused', motionPaused);
+    try {
+      localStorage.setItem(MOTION_STORAGE_KEY, motionPaused ? '1' : '0');
+    } catch {
+      // Ignore storage write error
+    }
+  }, [motionPaused]);
+
   return (
-    <div className="min-h-screen bg-canvas text-ink transition-colors duration-200 relative selection:bg-accent selection:text-accent-fg">
-      {/* Unobtrusive, Accessible Header Navigation */}
-      <Navigation />
+    <MotionConfig reducedMotion={motionPaused ? 'always' : 'user'}>
+      <div className="min-h-screen bg-canvas text-ink transition-colors duration-200 relative selection:bg-accent selection:text-accent-fg">
+        <Navigation />
 
-      {/* Main Content Landmark */}
-      <main id="main-content" tabIndex={-1} className="outline-none">
-        {/* 6.1 Hero */}
-        <HeroSection />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <HeroSection />
+          <SelectedWork />
+          <ThingsIveBuilt />
+          <WritingSection />
+          <AboutSection />
+          <SkillsSection />
+          <ServicesSection />
+          <ContactSection />
+          <ClosingBanner
+            motionPaused={motionPaused}
+            onToggleMotion={() => setMotionPaused((prev) => !prev)}
+          />
+        </main>
 
-        {/* 6.2 Selected work (Published mobile applications) */}
-        <SelectedWork />
-
-        {/* 6.3 Things I've built (Independent products & open source) */}
-        <ThingsIveBuilt />
-
-        {/* 6.4 Notes from building things (Technical writing) */}
-        <WritingSection />
-
-        {/* 6.5 A little about me */}
-        <AboutSection />
-
-        {/* 6.6 What I work with (Skills) */}
-        <SkillsSection />
-
-        {/* 6.6.1 Services for clients */}
-        <ServicesSection />
-
-        {/* 6.7 Have something interesting in mind? (Contact) */}
-        <ContactSection />
-      </main>
-
-      {/* Semantic Editorial Footer */}
-      <Footer />
-    </div>
+        <Footer />
+        <AiAssistant />
+      </div>
+    </MotionConfig>
   );
 };
 
