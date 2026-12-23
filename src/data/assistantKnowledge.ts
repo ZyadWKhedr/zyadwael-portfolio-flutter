@@ -42,11 +42,11 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntry[] = [
       'تشكيل تطبيق لنظامي iOS و iPadOS طوّره زياد لتشكيل النصوص العربية تلقائياً. يعمل محلياً بنسبة 100% عبر نموذج Shakkala v3 ONNX، ويدعم تشكيل النصوص واستيراد وتصدير ملفات .txt مع سجل محفوظات محلي.',
   },
   {
-    keywords: ['chess', 'grandmaster', 'multiplayer', 'wofoodi', 'amoomy', 'raval', 'payss', 'شطرنج', 'وفودي', 'عمومي', 'رافال'],
+    keywords: ['chess', 'grandmaster', 'call it', 'coin', 'waqoudi', 'amoomy', 'raval', 'rentix', 'mazadat', 'hedaya', 'cheeteh', 'servu', 'flouka', 'zeroonez', 'شطرنج', 'وقودي', 'عمومي', 'رافال', 'قرعة', 'تأجير', 'مزادات', 'هداية', 'شيتا', 'سرفيو', 'فلوكا'],
     answerEn:
-      'Zyad has shipped seven apps on the App Store and Google Play, including Wofoodi (fuel discovery in GCC), Amoomy (heavy-transport logistics), Raval (fashion e-commerce), Payss (merchant QR loyalty), Grandmaster Chess, Ufuq, and Tashkeel.',
+      'Zyad built solo apps including Grandmaster Chess, Call It: Coin Flip & Toss, Tashkeel, and Ufuq. With the zeroOneZ engineering team, he contributed to Rentix, Mazadat, Amoomy, Hedaya, Cheeteh, Servu, Flouka, Raval, and Waqoudi.',
     answerAr:
-      'نشر زياد سبعة تطبيقات على App Store و Google Play، تشمل وفودي (استكشاف محطات الوقود)، وعمومي (النقل الثقيل)، ورافال (التجارة الإلكترونية)، وPayss (ولاء التجار)، وشطرنج الجراند ماستر، وأُفُق، وتشكيل.',
+      'طوّر زياد بشكل فردي تطبيقات مثل شطرنج الجراند ماستر، وقرعة: رمي العملة، وتشكيل، وأُفُق. كما ساهم ضمن فريق zeroOneZ في تطوير تطبيقات تأجير (Rentix)، ومزادات، وعمومي، وهداية، وشيتا، وسرفيو، وفلوكا، ورافال، ووقودي.',
   },
   {
     keywords: ['liquid', 'navbar', 'package', 'pub.dev', 'حزمة'],
@@ -90,7 +90,7 @@ export function matchPortfolioKnowledge(
 
   return {
     reply: isArabic
-      ? 'يبني زياد تطبيقات موبايل باستخدام فلاتر و Dart مع التركيز على Clean Architecture، والتخزين المحلي بالـ SQLite، ودمج الذكاء الاصطناعي على الأجهزة (ONNX). يمكنك سؤالي عن تطبيق محدد مثل أُفُق أو تشكيل أو وفودي، أو عن توفره للعمل.'
-      : 'Zyad builds cross-platform mobile apps with Flutter and Dart, focusing on Clean Architecture, offline SQLite persistence, and on-device ONNX models. Ask me about specific apps like Ufuq, Tashkeel, or Wofoodi, or about his availability.',
+      ? 'يبني زياد تطبيقات موبايل باستخدام فلاتر و Dart مع التركيز على Clean Architecture، والتخزين المحلي بالـ SQLite، ودمج الذكاء الاصطناعي على الأجهزة (ONNX). يمكنك سؤالي عن تطبيق محدد مثل أُفُق أو تشكيل أو وقودي، أو عن توفره للعمل.'
+      : 'Zyad builds cross-platform mobile apps with Flutter and Dart, focusing on Clean Architecture, offline SQLite persistence, and on-device ONNX models. Ask me about specific apps like Ufuq, Tashkeel, or Waqoudi, or about his availability.',
   };
 }

@@ -17,8 +17,8 @@ export const AiAssistant: React.FC = () => {
 
   useEffect(() => {
     const greeting = isArabic
-      ? 'أهلاً بك. يمكنك سؤالي عن تطبيقات زياد المنشورة (مثل أُفُق وتشكيل ووفودي)، أو معمارية فلاتر، أو التوفر للعمل.'
-      : "Hi — ask me about Zyad's shipped apps (Ufuq, Tashkeel, Wofoodi), Flutter architecture, or availability.";
+      ? 'أهلاً بك. يمكنك سؤالي عن تطبيقات زياد المنشورة (مثل أُفُق وتشكيل ووقودي)، أو معمارية فلاتر، أو التوفر للعمل.'
+      : "Hi — ask me about Zyad's shipped apps (Ufuq, Tashkeel, Waqoudi), Flutter architecture, or availability.";
 
     setMessages((prev) => {
       if (prev.length <= 1) {

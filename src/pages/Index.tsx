@@ -5,6 +5,7 @@ import ClosingBanner from '@/components/layout/ClosingBanner';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/sections/HeroSection';
 import SelectedWork from '@/components/sections/SelectedWork';
+import TryMyAppsSection from '@/components/sections/TryMyAppsSection';
 import ThingsIveBuilt from '@/components/sections/ThingsIveBuilt';
 import WritingSection from '@/components/sections/WritingSection';
 import AboutSection from '@/components/sections/AboutSection';
@@ -45,6 +46,7 @@ const Index: React.FC = () => {
         <main id="main-content" tabIndex={-1} className="outline-none">
           <HeroSection />
           <SelectedWork />
+          <TryMyAppsSection />
           <ThingsIveBuilt />
           <WritingSection />
           <AboutSection />

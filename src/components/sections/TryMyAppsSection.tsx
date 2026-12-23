@@ -1,0 +1,97 @@
+import React, { Suspense, lazy, useState } from 'react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { PhoneFrame } from '@/components/showcase/PhoneFrame';
+import { PhoneHomeScreen, type MiniAppId } from '@/components/showcase/PhoneHomeScreen';
+
+const CallItDemo = lazy(() => import('@/components/showcase/CallItDemo'));
+const TashkeelDemo = lazy(() => import('@/components/showcase/TashkeelDemo'));
+const TicTacToeDemo = lazy(() => import('@/components/showcase/TicTacToeDemo'));
+const ChessDemo = lazy(() => import('@/components/showcase/ChessDemo'));
+
+export const TryMyAppsSection: React.FC = () => {
+  const { i18n } = useTranslation();
+  const isRtl = i18n.language === 'ar';
+  const [activeApp, setActiveApp] = useState<MiniAppId | null>(null);
+
+  const navigateToGames = () => {
+    setActiveApp(null);
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="try-apps" className="scroll-mt-20 py-16 md:py-24 border-b border-border-subtle">
+      <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column: Editorial Header & Controls (5 cols) */}
+          <div className="lg:col-span-5 space-y-5 text-start max-w-reading">
+            <div className="type-overline text-ink-muted font-mono">
+              {isRtl ? 'معاينة تفاعلية' : 'INTERACTIVE PREVIEW'}
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl font-bold font-display text-ink tracking-tight">
+              {isRtl ? 'جرّب تطبيقاتي' : 'Try my apps'}
+            </h2>
+
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed">
+              {isRtl
+                ? 'اضغط على أي أيقونة على الهاتف لتشغيل معاينة تفاعلية مباشرة في متصفحك.'
+                : 'Tap an icon on the phone to launch an interactive preview right in your browser.'}
+            </p>
+
+            <p className="text-xs font-mono text-ink-muted">
+              {isRtl ? 'لا يتطلب أي تحميل.' : 'No downloads required.'}
+            </p>
+
+            {activeApp && (
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveApp(null)}
+                  className="btn-tactile touch-target inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-strong bg-surface hover:bg-elevated text-xs font-semibold text-ink transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
+                  <span>{isRtl ? 'العودة إلى الشاشة الرئيسية' : 'Back to Home Screen'}</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Interactive iPhone Frame (7 cols) */}
+          <div className="lg:col-span-7 flex justify-center lg:justify-end">
+            <PhoneFrame
+              hasOpenApp={activeApp !== null}
+              isRtl={isRtl}
+              onHomePress={() => setActiveApp(null)}
+            >
+              {activeApp === null ? (
+                <div className="flex-1 flex flex-col animate-in fade-in zoom-in-95 duration-200">
+                  <PhoneHomeScreen isRtl={isRtl} onOpenApp={setActiveApp} />
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col min-h-0 animate-in fade-in zoom-in-95 duration-200">
+                  <Suspense
+                    fallback={
+                      <div className="flex-1 flex items-center justify-center bg-canvas text-ink-muted">
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      </div>
+                    }
+                  >
+                    {activeApp === 'call-it' && <CallItDemo isRtl={isRtl} />}
+                    {activeApp === 'tashkeel' && <TashkeelDemo isRtl={isRtl} />}
+                    {activeApp === 'xo' && (
+                      <TicTacToeDemo isRtl={isRtl} onNavigateGames={navigateToGames} />
+                    )}
+                    {activeApp === 'chess' && <ChessDemo isRtl={isRtl} />}
+                  </Suspense>
+                </div>
+              )}
+            </PhoneFrame>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TryMyAppsSection;

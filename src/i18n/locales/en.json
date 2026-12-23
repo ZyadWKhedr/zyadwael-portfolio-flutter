@@ -76,7 +76,7 @@
       "stat2Val": "ONNX Runtime Local"
     },
     "wofoodi": {
-      "title": "Wofoodi",
+      "title": "Waqoudi",
       "category": "Commercial Mobile Application · GCC",
       "summary": "A real-time fuel station discovery and regional pricing application built for motorists across Saudi Arabia and the GCC.",
       "contribution": "I worked on the Flutter mobile application, focusing on the geospatial station map, location-based filtering, and local caching layer.",

@@ -87,9 +87,9 @@ export const COMMERCIAL_PROJECTS: CommercialProject[] = [
     },
   },
   {
-    id: 'wofoodi',
-    title: 'Wofoodi',
-    arabicTitle: 'وفودي',
+    id: 'waqoudi',
+    title: 'Waqoudi',
+    arabicTitle: 'وقودي',
     category: 'Commercial Mobile Application · GCC',
     summary: 'A real-time fuel station discovery and regional pricing application built for motorists across Saudi Arabia and the GCC.',
     contribution:

@@ -81,9 +81,9 @@ export const MOBILE_APPS: MobileAppItem[] = [
     ],
   },
   {
-    id: 'wofoodi',
-    title: 'Wofoodi',
-    arabicTitle: 'وفودي',
+    id: 'waqoudi',
+    title: 'Waqoudi',
+    arabicTitle: 'وقودي',
     category: 'Fuel Intelligence',
     arabicCategory: 'خدمات المحطات ومتابعة الوقود',
     tagline: 'Live location-based fuel intelligence and route navigation in two GCC markets.',
