@@ -1,31 +1,55 @@
 export type StatKey =
   | 'xo_user_wins'
+  | 'xo_user_losses'
   | 'chess_user_wins'
+  | 'chess_user_losses'
   | 'coin_heads'
   | 'coin_tails'
   | 'connect4_user_wins'
+  | 'connect4_user_losses'
   | 'memory_match_clears';
 
 export interface PortfolioStats {
   xo_user_wins: number;
+  xo_user_losses: number;
   chess_user_wins: number;
+  chess_user_losses: number;
   coin_heads: number;
   coin_tails: number;
   connect4_user_wins: number;
+  connect4_user_losses: number;
   memory_match_clears: number;
 }
+
+type StatsListener = (key: StatKey, serverValue: number | null) => void;
 
 const REQUEST_TIMEOUT_MS = 4000;
 const ABACUS_BASE = 'https://abacus.jasoncameron.dev';
 const ABACUS_NAMESPACE = 'zyadwkhedr.github.io';
 const STAT_KEYS: StatKey[] = [
   'xo_user_wins',
+  'xo_user_losses',
   'chess_user_wins',
+  'chess_user_losses',
   'coin_heads',
   'coin_tails',
   'connect4_user_wins',
+  'connect4_user_losses',
   'memory_match_clears',
 ];
+
+const listeners = new Set<StatsListener>();
+
+export function subscribeStats(listener: StatsListener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function notifyListeners(key: StatKey, serverValue: number | null) {
+  listeners.forEach((fn) => fn(key, serverValue));
+}
 
 function getSupabaseConfig() {
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -53,19 +77,34 @@ function normalizeStatsRow(row: Partial<PortfolioStats> | null | undefined): Por
   const toInt = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
   return {
     xo_user_wins: toInt(row.xo_user_wins),
+    xo_user_losses: toInt(row.xo_user_losses),
     chess_user_wins: toInt(row.chess_user_wins),
+    chess_user_losses: toInt(row.chess_user_losses),
     coin_heads: toInt(row.coin_heads),
     coin_tails: toInt(row.coin_tails),
     connect4_user_wins: toInt(row.connect4_user_wins),
+    connect4_user_losses: toInt(row.connect4_user_losses),
     memory_match_clears: toInt(row.memory_match_clears),
   };
 }
 
 async function fetchAbacusValue(mode: 'get' | 'hit', key: StatKey): Promise<number | null> {
-  const data = await fetchJsonWithTimeout<{ value?: unknown }>(`${ABACUS_BASE}/${mode}/${ABACUS_NAMESPACE}/${key}`);
-  return typeof data?.value === 'number' && Number.isFinite(data.value) && data.value >= 0
-    ? Math.floor(data.value)
-    : null;
+  if (typeof window === 'undefined') return null;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${ABACUS_BASE}/${mode}/${ABACUS_NAMESPACE}/${key}`, { signal: controller.signal });
+    if (mode === 'get' && res.status === 404) return 0;
+    if (!res.ok) return null;
+    const data = (await res.json()) as { value?: unknown };
+    return typeof data?.value === 'number' && Number.isFinite(data.value) && data.value >= 0
+      ? Math.floor(data.value)
+      : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 export async function getGlobalStats(): Promise<PortfolioStats | null> {
@@ -83,15 +122,21 @@ export async function getGlobalStats(): Promise<PortfolioStats | null> {
   if (values.every((v) => v === null)) return null;
   return {
     xo_user_wins: values[0] ?? 0,
-    chess_user_wins: values[1] ?? 0,
-    coin_heads: values[2] ?? 0,
-    coin_tails: values[3] ?? 0,
-    connect4_user_wins: values[4] ?? 0,
-    memory_match_clears: values[5] ?? 0,
+    xo_user_losses: values[1] ?? 0,
+    chess_user_wins: values[2] ?? 0,
+    chess_user_losses: values[3] ?? 0,
+    coin_heads: values[4] ?? 0,
+    coin_tails: values[5] ?? 0,
+    connect4_user_wins: values[6] ?? 0,
+    connect4_user_losses: values[7] ?? 0,
+    memory_match_clears: values[8] ?? 0,
   };
 }
 
 export async function incrementStat(statKey: StatKey): Promise<number | null> {
+  notifyListeners(statKey, null);
+
+  let resolved: number | null = null;
   const sb = getSupabaseConfig();
   if (sb) {
     const row = await fetchJsonWithTimeout<Partial<PortfolioStats>>(
@@ -107,10 +152,14 @@ export async function incrementStat(statKey: StatKey): Promise<number | null> {
       }
     );
     const normalized = normalizeStatsRow(row);
-    if (normalized) return normalized[statKey];
+    if (normalized) resolved = normalized[statKey];
   }
 
-  return fetchAbacusValue('hit', statKey);
+  if (resolved === null) {
+    resolved = await fetchAbacusValue('hit', statKey);
+  }
+  if (resolved !== null) notifyListeners(statKey, resolved);
+  return resolved;
 }
 
 export const incrementGlobalStat = incrementStat;

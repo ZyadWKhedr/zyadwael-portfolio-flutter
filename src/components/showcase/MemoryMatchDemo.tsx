@@ -6,7 +6,7 @@ import {
   MATCH_PAIR_COUNT,
   type ShuffledCard,
 } from '@/lib/memoryMatchDeck';
-import { getGlobalStats, incrementStat } from '@/services/statsService';
+import { incrementStat } from '@/services/statsService';
 import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface MemoryMatchDemoProps {
@@ -22,15 +22,8 @@ export const MemoryMatchDemo: React.FC<MemoryMatchDemoProps> = ({ isRtl, onBack 
   const [seconds, setSeconds] = useState(0);
   const [started, setStarted] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [globalClears, setGlobalClears] = useState<number | null>(null);
 
   const isComplete = matched.size === MATCH_PAIR_COUNT;
-
-  useEffect(() => {
-    let active = true;
-    void getGlobalStats().then((stats) => { if (active && stats) setGlobalClears(stats.memory_match_clears); });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     if (!started || isComplete) return;
@@ -54,8 +47,7 @@ export const MemoryMatchDemo: React.FC<MemoryMatchDemoProps> = ({ isRtl, onBack 
       setMatched(nextMatched);
       setFlipped([]);
       if (nextMatched.size === MATCH_PAIR_COUNT) {
-        setGlobalClears((prev) => (prev !== null ? prev + 1 : prev));
-        void incrementStat('memory_match_clears').then((val) => { if (val !== null) setGlobalClears(val); });
+        void incrementStat('memory_match_clears');
       }
       return;
     }
@@ -85,11 +77,6 @@ export const MemoryMatchDemo: React.FC<MemoryMatchDemoProps> = ({ isRtl, onBack 
           <div className="text-[10px] font-mono text-teal-300 tabular-nums">
             {isRtl ? `${moves} حركة · ${formatMatchClock(seconds)}` : `${moves} moves · ${formatMatchClock(seconds)}`}
           </div>
-          {globalClears !== null && (
-            <div className="text-[9.5px] font-mono text-slate-400 tabular-nums">
-              {isRtl ? `${globalClears.toLocaleString('en-US')} مرة إتمام` : `${globalClears.toLocaleString('en-US')} global clears`}
-            </div>
-          )}
         </div>
         <button type="button" onClick={resetGame} aria-label={isRtl ? 'إعادة' : 'Reset'} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors shrink-0">
           <RotateCcw className="w-3.5 h-3.5" />

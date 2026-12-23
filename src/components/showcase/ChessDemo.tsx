@@ -3,7 +3,7 @@ import { Undo2, RotateCcw, Cpu, ArrowUpRight, Home } from 'lucide-react';
 import { applyChessMove, createInitialChessState, getLegalMoves, isInCheck, pieceSide, type ChessState } from '@/lib/chessEngine';
 import { getBestChessMove } from '@/lib/chessAi';
 import { computeMaterialSummary, getChessEndCopy } from '@/lib/chessSummary';
-import { getGlobalStats, incrementGlobalStat } from '@/services/statsService';
+import { incrementGlobalStat } from '@/services/statsService';
 import { ChessBoardGrid } from './ChessBoardGrid';
 import { ChessMenuScreen } from './ChessMenuScreen';
 import { ChessPlayerBar } from './ChessPlayerBar';
@@ -26,13 +26,6 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
   const [selectedSq, setSelectedSq] = useState<number | null>(null);
   const [aiThinking, setAiThinking] = useState(false);
   const [dismissedModal, setDismissedModal] = useState(false);
-  const [globalWins, setGlobalWins] = useState<number | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    void getGlobalStats().then((stats) => { if (active && stats) setGlobalWins(stats.chess_user_wins); });
-    return () => { active = false; };
-  }, []);
 
   const state = history[history.length - 1];
   const legalMoves = useMemo(() => getLegalMoves(state), [state]);
@@ -46,7 +39,13 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
     setAiThinking(true);
     const timer = setTimeout(() => {
       const aiMove = getBestChessMove(state, 3);
-      if (aiMove) setHistory((prev) => [...prev, applyChessMove(state, aiMove)]);
+      if (aiMove) {
+        const next = applyChessMove(state, aiMove);
+        if (getLegalMoves(next).length === 0 && isInCheck(next.board, 'w')) {
+          void incrementGlobalStat('chess_user_losses');
+        }
+        setHistory((prev) => [...prev, next]);
+      }
       setAiThinking(false);
     }, 180);
     return () => clearTimeout(timer);
@@ -63,8 +62,7 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
       const next = applyChessMove(state, chosenMove);
       if (getLegalMoves(next).length === 0 && isInCheck(next.board, 'b')) {
         setWins((w) => w + 1);
-        setGlobalWins((prev) => (prev !== null ? prev + 1 : prev));
-        void incrementGlobalStat('chess_user_wins').then((val) => { if (val !== null) setGlobalWins(val); });
+        void incrementGlobalStat('chess_user_wins');
       }
       setHistory((prev) => [...prev, next]);
       setSelectedSq(null);
@@ -115,11 +113,6 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
         <div className="text-center">
           <div className="text-xs font-display font-bold leading-tight">{isRtl ? 'ضد الكمبيوتر' : 'vs Computer'}</div>
           <div className={`text-[10px] font-mono font-semibold ${inCheck ? 'text-red-500' : 'text-[#4F8A47]'}`}>{statusTag}</div>
-          {globalWins !== null && (
-            <div className="text-[9.5px] font-mono opacity-65 tabular-nums">
-              {isRtl ? `${globalWins.toLocaleString('en-US')} لاعب هزم هذا الذكاء` : `${globalWins.toLocaleString('en-US')} players beat this AI`}
-            </div>
-          )}
         </div>
         <div className="flex items-center gap-1">
           <button type="button" onClick={() => setView('menu')} aria-label={isRtl ? 'قائمة الشطرنج' : 'Chess menu'} title={isRtl ? 'قائمة الشطرنج' : 'Chess menu'} className={`w-7 h-7 rounded-lg border flex items-center justify-center transition-colors ${cardClass}`}>

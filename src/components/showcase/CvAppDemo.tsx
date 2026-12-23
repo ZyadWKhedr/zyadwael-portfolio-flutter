@@ -121,7 +121,19 @@ export const CvAppDemo: React.FC<CvAppDemoProps> = ({ isRtl, onBack }) => {
           </p>
         </section>
 
-        {/* Shipped Apps & Stack */}
+        {/* Shipped Apps */}
+        <section className="pt-2 border-t border-black/[0.06] dark:border-white/[0.07] space-y-1">
+          <h4 className="text-[10px] font-mono uppercase tracking-wider opacity-55">
+            {isRtl ? 'التطبيقات المنشورة' : 'Shipped Apps'}
+          </h4>
+          <p className="text-[10.5px] leading-relaxed opacity-85">
+            {isRtl
+              ? 'متاحة على App Store و Google Play: شطرنج الجراند ماستر، قرعة: رمي العملة، تشكيل، أُفُق، ومترو الإسكندرية.'
+              : 'Live on App Store & Google Play: Grandmaster Chess, Call It: Coin Flip & Toss, Tashkeel, Ufuq, Alex Metro.'}
+          </p>
+        </section>
+
+        {/* Core Skills */}
         <section className="pt-2 border-t border-black/[0.06] dark:border-white/[0.07] space-y-1.5">
           <h4 className="text-[10px] font-mono uppercase tracking-wider opacity-55">
             {isRtl ? 'التقنيات الأساسية' : 'Core Skills'}

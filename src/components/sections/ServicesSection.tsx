@@ -27,20 +27,20 @@ const SERVICES: ServiceItem[] = [
       'ربط تطبيقك بـ Supabase أو Firebase أو واجهات REST APIs للمصادقة، والمزامنة اللحظية للبيانات، والإشعارات الفورية، والتخزين السحابي.',
   },
   {
-    titleEn: 'Code review & architecture',
-    titleAr: 'مراجعة الكود والمعمارية',
+    titleEn: 'UI Implementation from Figma',
+    titleAr: 'تحويل تصاميم Figma إلى واجهات',
     descEn:
-      'Unsure how to scale your Flutter codebase or fix state-management mess? I can review your project structure (Riverpod, GoRouter, Clean Architecture) and map out practical next steps.',
+      'Turning Figma designs into clean, responsive Flutter screens with dark and light themes, smooth animations, and Arabic RTL support.',
     descAr:
-      'غير متأكد من كيفية توسيع قاعدة كود فلاتر أو ترتيب إدارة الحالة؟ أراجع بنية مشروعك (Riverpod و GoRouter و Clean Architecture) وأضع خطوات عملية واضحة للتطوير.',
+      'تحويل تصاميم Figma إلى شاشات فلاتر نظيفة ومتجاوبة مع دعم الوضعين الفاتح والداكن، والأنيميشن السلس، ودعم اللغة العربية (RTL).',
   },
   {
-    titleEn: 'Developer mentorship',
-    titleAr: 'توجيه وإرشاد المطورين',
+    titleEn: 'Store Releases & Updates',
+    titleAr: 'النشر والتحديثات على المتاجر',
     descEn:
-      'Focused Flutter guidance—from building your first production app and handling store releases to organizing clean, maintainable code.',
+      'Preparing builds for the Apple App Store and Google Play, from store metadata, screenshots, and localization to handling submissions, reviews, and updates.',
     descAr:
-      'توجيه عملي ومكثف في فلاتر — من بناء أول تطبيق إنتاجي وإدارة النشر على المتاجر إلى كتابة كود منظم يسهل صيانته.',
+      'تجهيز الإصدارات لمتجري Apple App Store و Google Play، بدءاً من بيانات المتجر ولقطات الشاشة والترجمة وصولاً إلى إدارة المراجعات والتحديثات.',
   },
 ];
 

@@ -5,7 +5,7 @@ import {
   getBestTicTacToeMove,
   type Board,
 } from '@/lib/ticTacToeAi';
-import { getGlobalStats, incrementGlobalStat } from '@/services/statsService';
+import { incrementGlobalStat } from '@/services/statsService';
 import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface TicTacToeDemoProps {
@@ -21,17 +21,6 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
 }) => {
   const [board, setBoard] = useState<Board>(Array(9).fill(null));
   const [isAiThinking, setIsAiThinking] = useState(false);
-  const [globalWins, setGlobalWins] = useState<number | null>(null);
-
-  useEffect(() => {
-    let mounted = true;
-    void getGlobalStats().then((stats) => {
-      if (mounted && stats) setGlobalWins(stats.xo_user_wins);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const { winner, line } = checkTicTacToeWinner(board);
   const gameOver = winner !== null;
@@ -42,11 +31,12 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
     const timer = setTimeout(() => {
       const move = getBestTicTacToeMove(board);
       if (move !== -1) {
-        setBoard((prev) => {
-          const next = [...prev];
-          next[move] = 'O';
-          return next;
-        });
+        const next = [...board];
+        next[move] = 'O';
+        setBoard(next);
+        if (checkTicTacToeWinner(next).winner === 'O') {
+          void incrementGlobalStat('xo_user_losses');
+        }
       }
       setIsAiThinking(false);
     }, 300);
@@ -62,10 +52,7 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
 
     const { winner: nextWinner } = checkTicTacToeWinner(next);
     if (nextWinner === 'X') {
-      setGlobalWins((prev) => (prev !== null ? prev + 1 : prev));
-      void incrementGlobalStat('xo_user_wins').then((val) => {
-        if (val !== null) setGlobalWins(val);
-      });
+      void incrementGlobalStat('xo_user_wins');
       return;
     }
 
@@ -99,11 +86,6 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
             <div className="text-sm font-display font-bold text-ink leading-tight">
               {statusText}
             </div>
-            {globalWins !== null && (
-              <div className="text-[10px] font-mono text-ink-muted tabular-nums">
-                {isRtl ? `${globalWins.toLocaleString('en-US')} لاعب هزم هذا الذكاء` : `${globalWins.toLocaleString('en-US')} players beat this AI`}
-              </div>
-            )}
           </div>
         </div>
 

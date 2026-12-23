@@ -9,7 +9,7 @@ import {
   getDropRow,
   type C4Cell,
 } from '@/lib/connect4Ai';
-import { getGlobalStats, incrementStat } from '@/services/statsService';
+import { incrementStat } from '@/services/statsService';
 import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface Connect4DemoProps {
@@ -23,16 +23,9 @@ export const Connect4Demo: React.FC<Connect4DemoProps> = ({ isRtl, onBack }) => 
   const [lastIdx, setLastIdx] = useState<number | null>(null);
   const [hoverCol, setHoverCol] = useState<number | null>(null);
   const [dismissedModal, setDismissedModal] = useState(false);
-  const [globalWins, setGlobalWins] = useState<number | null>(null);
 
   const { winner, line } = checkConnect4Winner(board);
   const gameOver = winner !== null;
-
-  useEffect(() => {
-    let active = true;
-    void getGlobalStats().then((stats) => { if (active && stats) setGlobalWins(stats.connect4_user_wins); });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     if (!aiThinking || gameOver) return;
@@ -41,8 +34,13 @@ export const Connect4Demo: React.FC<Connect4DemoProps> = ({ isRtl, onBack }) => 
       const row = col !== -1 ? getDropRow(board, col) : -1;
       if (row !== -1) {
         const idx = row * C4_COLS + col;
-        setBoard((prev) => { const next = [...prev]; next[idx] = 2; return next; });
+        const next = [...board];
+        next[idx] = 2;
+        setBoard(next);
         setLastIdx(idx);
+        if (checkConnect4Winner(next).winner === 2) {
+          void incrementStat('connect4_user_losses');
+        }
       }
       setAiThinking(false);
     }, 200);
@@ -62,8 +60,7 @@ export const Connect4Demo: React.FC<Connect4DemoProps> = ({ isRtl, onBack }) => 
 
     const outcome = checkConnect4Winner(next).winner;
     if (outcome === 1) {
-      setGlobalWins((prev) => (prev !== null ? prev + 1 : prev));
-      void incrementStat('connect4_user_wins').then((val) => { if (val !== null) setGlobalWins(val); });
+      void incrementStat('connect4_user_wins');
       return;
     }
     if (!outcome) setAiThinking(true);
@@ -99,11 +96,6 @@ export const Connect4Demo: React.FC<Connect4DemoProps> = ({ isRtl, onBack }) => 
         <div className="text-center min-w-0">
           <div className="text-xs font-display font-bold leading-tight">Connect 4</div>
           <div className={`text-[10px] font-mono font-semibold ${winner === 1 ? 'text-emerald-400' : winner === 2 ? 'text-amber-400' : 'text-slate-300'}`}>{statusText}</div>
-          {globalWins !== null && (
-            <div className="text-[9.5px] font-mono text-slate-400 tabular-nums">
-              {isRtl ? `${globalWins.toLocaleString('en-US')} لاعب هزم الذكاء` : `${globalWins.toLocaleString('en-US')} players beat this AI`}
-            </div>
-          )}
         </div>
         <button type="button" onClick={resetGame} aria-label={isRtl ? 'إعادة' : 'Reset'} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors shrink-0">
           <RotateCcw className="w-3.5 h-3.5" />

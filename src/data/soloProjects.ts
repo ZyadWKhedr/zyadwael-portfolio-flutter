@@ -70,8 +70,46 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
     },
   },
   {
-    id: 'tashkeel',
+    id: 'call-it',
     number: '02',
+    title: 'Call It: Coin Flip & Toss',
+    arabicTitle: 'قرعة: رمي العملة',
+    categoryEn: 'Utility & decision making · iOS (Android coming soon)',
+    categoryAr: 'الأدوات واتخاذ القرار · iOS (Android قريباً)',
+    descEn:
+      'An offline-first, instant-launch coin flip app built for dead zones and quick decisions. Features physics-driven flips, haptic feedback, CSPRNG fairness, Best-of-3/5 modes, home screen widgets, custom coin uploads, and zero sign-in walls.',
+    descAr:
+      'تطبيق رمي عملة يعمل دون اتصال بالإنترنت وبانطلاق فوري لاتخاذ القرارات السريعة. يضم فيزياء ثلاثية الأبعاد واقعية، واهتزازات لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط الأفضل من ٣ أو ٥، وودجات الشاشة الرئيسية، ورفع عملات مخصصة دون تسجيل دخول.',
+    caseStudy: {
+      problemEn:
+        'People needed a fast, realistic coin toss app that works completely offline in gyms, flights, and low-signal areas without forced accounts or cluttered menus.',
+      problemAr:
+        'احتاج المستخدمون إلى تطبيق رمي عملة سريع وواقعي يعمل بالكامل دون إنترنت في السفر والأماكن ضعيفة الشبكة دون إجبارهم على إنشاء حسابات أو قوائم معقدة.',
+      builtEn:
+        'Engineered realistic 3D coin physics with haptics, cryptographically secure randomness (CSPRNG), Best-of-N modes, iOS home screen widgets, custom coin image uploads unlocked via rewarded ads, and multi-language localization.',
+      builtAr:
+        'طوّرت فيزياء ثلاثية الأبعاد واقعية للعملة مع استجابة لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط جولات متعددة، وودجات iOS للشاشة الرئيسية، وإمكانية رفع صور عملات مخصصة، مع دعم متعدد اللغات.',
+      outcomeEn:
+        'Approved and live on the Apple App Store (com.ziad.toss) with zero authentication required.',
+      outcomeAr:
+        'معتمد ومنشور على متجر App Store (com.ziad.toss) دون الحاجة لأي تسجيل دخول.',
+    },
+    technologies: ['Flutter', 'Dart', 'Offline-First', 'CSPRNG', 'Widgets', 'AdMob'],
+    icon: 'assets/images/projects/call-it/call-it-icon.jpg',
+    screenshots: [
+      'assets/images/projects/call-it/call-it-screen-1.jpg',
+      'assets/images/projects/call-it/call-it-screen-2.jpg',
+      'assets/images/projects/call-it/call-it-screen-3.jpg',
+      'assets/images/projects/call-it/call-it-screen-4.jpg',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640',
+      playStoreComingSoon: true,
+    },
+  },
+  {
+    id: 'tashkeel',
+    number: '03',
     title: 'Tashkeel',
     arabicTitle: 'تَشْكِيل',
     categoryEn: 'Arabic diacritization · iOS & iPadOS',
@@ -109,7 +147,7 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   },
   {
     id: 'ufuq',
-    number: '03',
+    number: '04',
     title: 'Ufuq',
     arabicTitle: 'أُفُق',
     categoryEn: 'Islamic companion · iOS & Android',
@@ -154,7 +192,7 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   },
   {
     id: 'alex-metro',
-    number: '04',
+    number: '05',
     title: 'Alex Metro',
     arabicTitle: 'مترو الإسكندرية',
     categoryEn: 'Transit & maps · iOS (Android coming soon)',

@@ -28,11 +28,18 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntry[] = [
       'تطبيق مترو الإسكندرية دليل تنقل يعمل دون إنترنت للمرحلة الأولى من مترو الإسكندرية (٢٠ محطة بطول ٢١.٧ كم)، مع خرائط تخطيطية وخرائط شوارع ومخطط رحلات ودعم ثنائي اللغة، وهو متاح على App Store.',
   },
   {
-    keywords: ['chess', 'grandmaster', 'call it', 'coin', 'waqoudi', 'amoomy', 'raval', 'rentix', 'mazadat', 'hedaya', 'cheeteh', 'servu', 'flouka', 'شطرنج', 'وقودي', 'عمومي', 'رافال', 'قرعة', 'تأجير', 'مزادات', 'هداية', 'شيتا', 'سرفيو', 'فلوكا'],
+    keywords: ['call it', 'coin', 'toss', 'قرعة', 'عملة'],
     answerEn:
-      'Zyad has built and shipped mobile apps including Grandmaster Chess, Call It: Coin Flip & Toss, Tashkeel, Ufuq, and Alex Metro, as well as client apps such as Rentix, Mazadat, Amoomy, Hedaya, Cheeteh, Servu, Flouka, Raval, and Waqoudi.',
+      'Call It: Coin Flip & Toss is live on the Apple App Store (https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640), with Google Play coming soon. It is an offline first coin flip app featuring 3D physics, haptics, CSPRNG fairness, Best of 3 and 5 modes, home screen widgets, and custom coin uploads.',
     answerAr:
-      'طوّر زياد ونشر تطبيقات موبايل تشمل شطرنج الجراند ماستر، وقرعة: رمي العملة، وتشكيل، وأُفُق، ومترو الإسكندرية، إلى جانب تطبيقات للعملاء مثل تأجير (Rentix)، ومزادات، وعمومي، وهداية، وشيتا، وسرفيو، وفلوكا، ورافال، ووقودي.',
+      'تطبيق قرعة: رمي العملة (Call It: Coin Flip & Toss) متاح الآن على متجر Apple App Store عبر الرابط https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640 مع نسخة Android قريباً. يعمل بالكامل دون إنترنت مع فيزياء ثلاثية الأبعاد، واستجابة لمسية، وعشوائية آمنة تشفيرياً، وودجات الشاشة الرئيسية.',
+  },
+  {
+    keywords: ['chess', 'grandmaster', 'waqoudi', 'amoomy', 'raval', 'rentix', 'mazadat', 'hedaya', 'cheeteh', 'servu', 'flouka', 'شطرنج', 'وقودي', 'عمومي', 'رافال', 'تأجير', 'مزادات', 'هداية', 'شيتا', 'سرفيو', 'فلوكا'],
+    answerEn:
+      'Zyad has built and shipped mobile apps including Grandmaster Chess, Call It: Coin Flip & Toss (https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640), Tashkeel, Ufuq, and Alex Metro, as well as client apps such as Rentix, Mazadat, Amoomy, Hedaya, Cheeteh, Servu, Flouka, Raval, and Waqoudi.',
+    answerAr:
+      'طوّر زياد ونشر تطبيقات موبايل تشمل شطرنج الجراند ماستر، وقرعة: رمي العملة (https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640)، وتشكيل، وأُفُق، ومترو الإسكندرية، إلى جانب تطبيقات للعملاء مثل تأجير (Rentix)، ومزادات، وعمومي، وهداية، وشيتا، وسرفيو، وفلوكا، ورافال، ووقودي.',
   },
   {
     keywords: ['liquid', 'navbar', 'package', 'pub.dev', 'حزمة'],
@@ -88,9 +95,9 @@ export const PORTFOLIO_KNOWLEDGE: KnowledgeEntry[] = [
   {
     keywords: ['apps', 'projects', 'shipped', 'built', 'portfolio', 'work', 'experience', 'specialize', 'speciality', 'what does', 'who is', 'background', 'about', 'تطبيق', 'تطبيقات', 'مشاريع', 'أعمال', 'تخصص', 'من هو', 'نبذة', 'خبرة'],
     answerEn:
-      'Zyad Wael is a mobile software engineer specializing in Flutter and Dart for iOS and Android. He has shipped apps including Grandmaster Chess, Call It, Tashkeel, and Ufuq alongside client work and open source tools like Liquid Navbar and Boa.',
+      'Zyad Wael is a mobile software engineer specializing in Flutter and Dart for iOS and Android. He has shipped apps including Grandmaster Chess, Call It: Coin Flip & Toss (https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640), Tashkeel, Ufuq, and Alex Metro alongside client work and open source tools like Liquid Navbar and Boa.',
     answerAr:
-      'زياد وائل مهندس برمجيات موبايل متخصص في Flutter و Dart لنظامي iOS و Android. نشر تطبيقات شطرنج الجراند ماستر وقرعة وتشكيل وأُفُق إلى جانب مشاريع العملاء وأدوات مفتوحة المصدر مثل Liquid Navbar و Boa.',
+      'زياد وائل مهندس برمجيات موبايل متخصص في Flutter و Dart لنظامي iOS و Android. نشر تطبيقات شطرنج الجراند ماستر وقرعة: رمي العملة (https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640) وتشكيل وأُفُق ومترو الإسكندرية إلى جانب مشاريع العملاء وأدوات مفتوحة المصدر مثل Liquid Navbar و Boa.',
   },
 ];
 
