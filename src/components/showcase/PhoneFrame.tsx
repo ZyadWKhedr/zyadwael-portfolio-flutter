@@ -36,26 +36,50 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
     return () => clearInterval(timer);
   }, []);
 
+  const onHomeScreen = !hasOpenApp;
+
   return (
-    <div className="w-full max-w-[332px] sm:max-w-[348px] mx-auto select-none">
-      {/* Sleek iPhone Bezel — crisp 1px border, zero neon glow */}
-      <div className="rounded-[44px] bg-[#16171A] border border-border-strong p-2.5">
-        <div className="relative rounded-[35px] overflow-hidden bg-canvas border border-border-subtle h-[610px] flex flex-col">
+    <div className="w-full max-w-[336px] sm:max-w-[356px] mx-auto select-none">
+      {/* Authentic iPhone 15/16 Pro Bezel (393:852 aspect ratio) */}
+      <div className="rounded-[48px] bg-[#141518] border border-white/15 p-[9px]">
+        <div
+          className={`relative aspect-[393/852] w-full rounded-[39px] overflow-hidden border border-black/25 flex flex-col ${
+            onHomeScreen ? 'bg-[#091014]' : 'bg-canvas'
+          }`}
+        >
+          {onHomeScreen && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background: [
+                  'radial-gradient(125% 65% at 12% 10%, rgba(20, 92, 98, 0.58) 0%, transparent 62%)',
+                  'radial-gradient(100% 60% at 92% 18%, rgba(30, 58, 76, 0.55) 0%, transparent 60%)',
+                  'radial-gradient(110% 70% at 55% 68%, rgba(16, 62, 66, 0.42) 0%, transparent 65%)',
+                  'radial-gradient(90% 50% at 18% 92%, rgba(24, 48, 56, 0.5) 0%, transparent 65%)',
+                  'linear-gradient(170deg, #0D161B 0%, #0A1317 48%, #070C10 100%)',
+                ].join(', '),
+              }}
+            />
+          )}
+
           {/* Status Bar + Dynamic Island */}
           <div
             dir="ltr"
-            className="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono font-semibold text-ink shrink-0 relative z-20"
+            className={`px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono font-semibold shrink-0 relative z-20 ${
+              onHomeScreen ? 'text-white/95' : 'text-ink'
+            }`}
           >
-            <span className="tabular-nums w-10">{timeStr}</span>
+            <span className="tabular-nums w-11">{timeStr}</span>
 
-            {/* Dynamic Island */}
+            {/* Dynamic Island (~96x26px) */}
             <div
-              className="w-24 h-[22px] rounded-full bg-[#0A0B0D] border border-white/10"
+              className="w-[96px] h-[26px] rounded-full bg-[#090A0C] border border-white/10 shrink-0"
               aria-hidden="true"
             />
 
             {/* Minimal Signal / Wi-Fi / Battery */}
-            <div className="flex items-center gap-1.5 text-ink w-12 justify-end">
+            <div className="flex items-center gap-1.5 w-12 justify-end">
               <div className="flex items-end gap-[1.5px] h-2.5" aria-hidden="true">
                 <span className="w-[2px] h-1 bg-current rounded-full" />
                 <span className="w-[2px] h-1.5 bg-current rounded-full" />
@@ -67,25 +91,25 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
             </div>
           </div>
 
-          {/* Screen Content */}
+          {/* Screen Viewport */}
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">
             {children}
           </div>
 
-          {/* Bottom Home Indicator Bar */}
-          <div className="h-7 shrink-0 flex items-center justify-center bg-transparent relative z-20">
+          {/* Persistent iOS Home Indicator Bar (120x4px) */}
+          <div className="h-5 shrink-0 flex items-center justify-center bg-transparent relative z-20">
             {hasOpenApp ? (
               <button
                 type="button"
                 onClick={onHomePress}
-                className="group py-2 px-8 flex items-center justify-center focus:outline-none"
+                className="group py-1 px-6 flex items-center justify-center focus:outline-none"
                 aria-label={isRtl ? 'العودة إلى الشاشة الرئيسية' : 'Return to Home Screen'}
                 title={isRtl ? 'العودة للشاشة الرئيسية' : 'Back to Home Screen'}
               >
-                <span className="w-28 h-1 rounded-full bg-ink/40 group-hover:bg-ink transition-colors" />
+                <span className="w-[120px] h-[4px] rounded-full bg-ink/45 group-hover:bg-ink transition-colors" />
               </button>
             ) : (
-              <span className="w-28 h-1 rounded-full bg-ink/25" aria-hidden="true" />
+              <span className="w-[120px] h-[4px] rounded-full bg-white/45" aria-hidden="true" />
             )}
           </div>
         </div>

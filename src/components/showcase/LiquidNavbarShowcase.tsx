@@ -161,7 +161,7 @@ LiquidNavbar(
 
           {/* Quick Terminal Install Bar */}
           <div className="p-3.5 rounded-xl bg-surface border border-border-subtle flex items-center justify-between gap-3 font-mono text-xs">
-            <div className="flex items-center gap-2 overflow-x-auto">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
               <span className="text-accent font-bold">$</span>
               <span className="text-ink font-semibold">{installCmd}</span>
             </div>
@@ -213,7 +213,7 @@ LiquidNavbar(
             </div>
 
             {/* Code Block */}
-            <div className="rounded-xl bg-[#0D1117] border border-border-strong/50 p-4 font-mono text-[11px] leading-relaxed text-slate-300 overflow-x-auto shadow-inner">
+            <div className="rounded-xl bg-[#0D1117] border border-border-strong/50 p-4 font-mono text-[11px] leading-relaxed text-slate-300 overflow-x-auto no-scrollbar shadow-inner">
               <pre>
                 <code>{sampleUsage}</code>
               </pre>

@@ -1,23 +1,16 @@
 import React from 'react';
 import { GraduationCap, Users, Terminal, Cpu } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 export const AboutSection: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const shouldReduceMotion = useReducedMotion();
   const isRtl = i18n.language === 'ar';
 
   return (
     <section id="about" className="scroll-mt-20 py-14 md:py-20 border-b border-border-subtle">
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start text-start"
-        >
+        <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start text-start">
           {/* Main Content Column (7 cols) */}
           <div className="lg:col-span-7 space-y-6 max-w-reading">
             <div>
@@ -116,7 +109,7 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </RevealSection>
       </div>
     </section>
   );

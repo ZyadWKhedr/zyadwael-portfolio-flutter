@@ -37,24 +37,37 @@ export const AlexandriaWidget: React.FC<AlexandriaWidgetProps> = ({ isRtl }) => 
   }, [isRtl]);
 
   return (
-    <div className="rounded-2xl bg-surface border border-border-strong p-3.5 text-start space-y-2.5">
-      <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
-        <span className="inline-flex items-center gap-1">
-          <MapPin className="w-3 h-3 shrink-0" />
+    <div
+      className="rounded-[22px] p-4 text-start space-y-2.5 border shadow-[0_10px_28px_rgba(0,0,0,0.28)]"
+      style={{
+        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        backdropFilter: 'blur(18px)',
+        WebkitBackdropFilter: 'blur(18px)',
+      }}
+    >
+      <div className="flex items-center justify-between text-[11px] font-mono text-white/70">
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="w-3 h-3 shrink-0 text-teal-300/90" />
           <span>{isRtl ? 'الإسكندرية، مصر' : 'Alexandria, EG'}</span>
         </span>
         <span>{dt.date}</span>
       </div>
 
       <div className="flex items-baseline justify-between gap-2">
-        <div className="font-display font-bold text-xl text-ink tabular-nums" dir="ltr">
+        <div className="font-display font-bold text-2xl text-white tabular-nums tracking-tight" dir="ltr">
           {dt.time}
         </div>
-        <span className="text-[10px] font-mono text-ink-muted">EET</span>
+        <span className="text-[10px] font-mono uppercase tracking-wider text-white/55">
+          EET
+        </span>
       </div>
 
-      <div className="pt-2 border-t border-border-subtle text-[11px] text-ink-secondary truncate">
-        {isRtl ? 'تطبيقات فردية ومع zeroOneZ · متاح للعمل' : 'Solo & zeroOneZ apps · Open for work'}
+      <div className="pt-2 border-t border-white/10 flex items-center gap-2 text-[11px] text-white/85">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+        <span className="truncate">
+          {isRtl ? 'الإسكندرية، مصر · متاح للعمل' : 'Alexandria, Egypt · Open for work'}
+        </span>
       </div>
     </div>
   );

@@ -21,9 +21,9 @@
     "closeMenu": "Close navigation menu"
   },
   "hero": {
-    "eyebrow": "SOFTWARE DEVELOPER · DATA SCIENCE STUDENT",
-    "headline": "I build Flutter apps, experiment with machine learning, and enjoy figuring out how things work.",
-    "bio": "I'm Zyad, a software developer and Data Science student. I've worked on production mobile applications, published Flutter packages, and built independent projects exploring on-device machine learning.",
+    "eyebrow": "ZYAD WAEL · SOFTWARE ENGINEER",
+    "headline": "I build and ship mobile apps.",
+    "bio": "Software engineer based in Alexandria, Egypt, specializing in mobile development with Flutter.",
     "ctaWork": "Explore my work",
     "ctaContact": "Get in touch",
     "github": "GitHub",
@@ -239,7 +239,7 @@
     "starter2": "Tell me about his Flutter Clean Architecture",
     "starter3": "How does he integrate AI into mobile apps?",
     "starter4": "Is Zyad available for freelance or contract roles?",
-    "placeholder": "Ask about Zyad's apps, architecture, or availability...",
+    "placeholder": "Ask about Zyad's apps or availability...",
     "disclaimer": "Answers are grounded exclusively in Zyad's verified portfolio and engineering experience.",
     "triggerAria": "Open AI Portfolio Assistant",
     "closeAria": "Close assistant"

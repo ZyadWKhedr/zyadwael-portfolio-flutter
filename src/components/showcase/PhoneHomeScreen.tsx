@@ -1,6 +1,7 @@
 import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import egpHeads from '@/assets/egp-heads.webp';
+import { getAssetUrl } from '@/lib/utils';
 import { AlexandriaWidget } from './AlexandriaWidget';
 
 export type MiniAppId = 'call-it' | 'tashkeel' | 'xo' | 'chess';
@@ -10,41 +11,74 @@ interface PhoneHomeScreenProps {
   onOpenApp: (id: MiniAppId) => void;
 }
 
-const CoinIcon: React.FC = () => (
-  <img
-    src={egpHeads}
-    alt=""
-    width={36}
-    height={36}
-    className="w-9 h-9 object-contain"
-    aria-hidden="true"
-  />
+const SQUIRCLE_BASE =
+  'w-14 h-14 sm:w-[58px] sm:h-[58px] rounded-[22%] overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.42)] ring-1 ring-white/15 group-hover:ring-white/30 transition-all';
+
+const CallItIcon: React.FC = () => (
+  <div className={`${SQUIRCLE_BASE} bg-gradient-to-b from-[#2C3138] to-[#14171B] flex items-center justify-center p-1.5`}>
+    <img
+      src={egpHeads}
+      alt=""
+      width={56}
+      height={56}
+      className="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"
+      draggable={false}
+      aria-hidden="true"
+    />
+  </div>
 );
 
 const TashkeelIcon: React.FC = () => (
-  <div className="w-9 h-9 rounded-xl bg-ink text-canvas flex items-center justify-center font-arabic font-bold text-lg leading-none">
-    شّ
+  <div className={`${SQUIRCLE_BASE} bg-[#0D6E64]`}>
+    <img
+      src={getAssetUrl('assets/images/projects/tashkeel/tashkeel-icon.webp')}
+      alt=""
+      width={58}
+      height={58}
+      className="w-full h-full object-cover"
+      draggable={false}
+      aria-hidden="true"
+    />
   </div>
 );
 
 const XoIcon: React.FC = () => (
-  <div className="w-9 h-9 rounded-xl bg-elevated border border-border-strong grid grid-cols-2 place-items-center p-1.5 text-[10px] font-mono font-bold text-ink">
-    <span>X</span>
-    <span className="text-ink-muted">O</span>
-    <span className="text-ink-muted">O</span>
-    <span>X</span>
+  <div
+    className={`${SQUIRCLE_BASE} bg-gradient-to-br from-[#1C2C3B] via-[#13202C] to-[#0D161E] grid grid-cols-2 grid-rows-2 p-2 gap-1`}
+    aria-hidden="true"
+  >
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">
+      X
+    </span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">
+      O
+    </span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">
+      O
+    </span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">
+      X
+    </span>
   </div>
 );
 
 const ChessIcon: React.FC = () => (
-  <div className="w-9 h-9 rounded-xl bg-surface border border-border-strong flex items-center justify-center text-xl text-ink leading-none">
-    ♞
+  <div className={`${SQUIRCLE_BASE} bg-gradient-to-b from-[#F7F6F0] to-[#E2E6DA] flex items-center justify-center p-1.5`}>
+    <img
+      src={getAssetUrl('assets/images/projects/chess/chess-play-icon.webp')}
+      alt=""
+      width={56}
+      height={56}
+      className="w-full h-full object-contain"
+      draggable={false}
+      aria-hidden="true"
+    />
   </div>
 );
 
 export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenApp }) => {
   const apps: { id: MiniAppId; labelEn: string; labelAr: string; icon: React.ReactNode }[] = [
-    { id: 'call-it', labelEn: 'Call It', labelAr: 'قرعة', icon: <CoinIcon /> },
+    { id: 'call-it', labelEn: 'Call It', labelAr: 'قرعة', icon: <CallItIcon /> },
     { id: 'tashkeel', labelEn: 'Tashkeel', labelAr: 'تشكيل', icon: <TashkeelIcon /> },
     { id: 'xo', labelEn: 'X / O', labelAr: 'إكس أو', icon: <XoIcon /> },
     { id: 'chess', labelEn: 'Chess', labelAr: 'الشطرنج', icon: <ChessIcon /> },
@@ -55,23 +89,21 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-4 bg-canvas">
-      <div className="space-y-5">
+    <div className="relative z-10 flex-1 flex flex-col justify-between px-4 pt-3 pb-2">
+      <div className="space-y-6">
         <AlexandriaWidget isRtl={isRtl} />
 
         {/* 4-App Grid */}
-        <div className="grid grid-cols-4 gap-2.5 pt-2">
+        <div className="grid grid-cols-4 gap-2.5 pt-1">
           {apps.map((app) => (
             <button
               key={app.id}
               type="button"
               onClick={() => onOpenApp(app.id)}
-              className="group flex flex-col items-center gap-1.5 focus:outline-none active:scale-95 transition-transform"
+              className="group ios-icon-press flex flex-col items-center gap-1.5 focus:outline-none"
             >
-              <div className="w-13 h-13 p-2 rounded-2xl bg-surface border border-border-strong group-hover:border-ink flex items-center justify-center transition-colors">
-                {app.icon}
-              </div>
-              <span className="text-[10px] font-medium text-ink text-center leading-tight line-clamp-1">
+              {app.icon}
+              <span className="text-[11px] font-medium text-white/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.75)] text-center leading-tight line-clamp-1">
                 {isRtl ? app.labelAr : app.labelEn}
               </span>
             </button>
@@ -79,17 +111,25 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
         </div>
       </div>
 
-      {/* Subtle Bottom Dock */}
-      <div className="mx-auto w-full max-w-[230px] rounded-2xl bg-surface/85 backdrop-blur-md border border-border-strong px-4 py-2.5 flex items-center justify-around">
+      {/* iOS Frosted-Glass Dock */}
+      <div
+        className="mx-auto w-full max-w-[260px] rounded-[26px] border px-4 py-2.5 flex items-center justify-around shadow-[0_10px_28px_rgba(0,0,0,0.32)]"
+        style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          borderColor: 'rgba(255, 255, 255, 0.12)',
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+        }}
+      >
         <a
           href="https://github.com/ZyadWKhedr"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
           title="GitHub"
-          className="p-2 rounded-xl bg-elevated text-ink hover:bg-surface-hover transition-colors"
+          className="ios-icon-press w-11 h-11 rounded-[22%] bg-white/12 hover:bg-white/22 border border-white/10 text-white flex items-center justify-center transition-colors"
         >
-          <Github className="w-4 h-4" />
+          <Github className="w-5 h-5" />
         </a>
         <a
           href="https://www.linkedin.com/in/zyad-wael-a9035a275/"
@@ -97,18 +137,18 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
           rel="noopener noreferrer"
           aria-label="LinkedIn"
           title="LinkedIn"
-          className="p-2 rounded-xl bg-elevated text-ink hover:bg-surface-hover transition-colors"
+          className="ios-icon-press w-11 h-11 rounded-[22%] bg-white/12 hover:bg-white/22 border border-white/10 text-white flex items-center justify-center transition-colors"
         >
-          <Linkedin className="w-4 h-4" />
+          <Linkedin className="w-5 h-5" />
         </a>
         <button
           type="button"
           onClick={scrollToContact}
           aria-label={isRtl ? 'التواصل' : 'Contact'}
           title={isRtl ? 'التواصل' : 'Contact'}
-          className="p-2 rounded-xl bg-elevated text-ink hover:bg-surface-hover transition-colors"
+          className="ios-icon-press w-11 h-11 rounded-[22%] bg-white/12 hover:bg-white/22 border border-white/10 text-white flex items-center justify-center transition-colors"
         >
-          <Mail className="w-4 h-4" />
+          <Mail className="w-5 h-5" />
         </button>
       </div>
     </div>

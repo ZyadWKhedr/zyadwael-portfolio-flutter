@@ -130,7 +130,7 @@ export const BoaShowcase: React.FC = () => {
 
           {/* Install Command Snippet */}
           <div className="p-3.5 rounded-xl bg-surface border border-border-subtle flex items-center justify-between gap-3 font-mono text-xs">
-            <div className="flex items-center gap-2 overflow-x-auto">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
               <span className="text-emerald-400 font-bold">$</span>
               <span className="text-ink font-semibold">{installCmd}</span>
             </div>
@@ -170,7 +170,7 @@ export const BoaShowcase: React.FC = () => {
             </p>
 
             {/* Static Code Syntax Block */}
-            <div className="rounded-xl bg-[#0D1117] border border-border-strong/50 p-4 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto shadow-inner space-y-3">
+            <div className="rounded-xl bg-[#0D1117] border border-border-strong/50 p-4 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto no-scrollbar shadow-inner space-y-3">
               <div>
                 <span className="text-slate-500 block"># Launch full-screen TUI archive explorer</span>
                 <span className="text-emerald-400">$ </span>

@@ -1,4 +1,4 @@
-export interface SoloProjectItem {
+export interface FeaturedProjectItem {
   id: string;
   number: string;
   title: string;
@@ -26,7 +26,7 @@ export interface SoloProjectItem {
   };
 }
 
-export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
+export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   {
     id: 'grandmaster-chess',
     number: '01',
@@ -48,20 +48,20 @@ export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
       builtAr:
         'بنيت محرك القواعد الكامل، و12 مستوى للذكاء الاصطناعي (200–2800 ELO)، واللعب عبر Firebase، واللعب المحلي عبر QR و mDNS، والألغاز اليومية، ودعم 14 لغة مع العربية.',
       outcomeEn:
-        'Shipped solo to both the Apple App Store and Google Play.',
+        'Published on both the Apple App Store and Google Play.',
       outcomeAr:
-        'تم تطويره ونشره بشكل فردي على متجري App Store و Google Play.',
+        'منشور على متجري App Store و Google Play.',
     },
     technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
     icon: 'assets/images/projects/chess/chess-play-icon.webp',
     screenshots: [
-      'assets/images/projects/chess/chess-play-1.webp',
       'assets/images/projects/chess/chess-play-2.webp',
       'assets/images/projects/chess/chess-play-3.webp',
       'assets/images/projects/chess/chess-play-4.webp',
       'assets/images/projects/chess/chess-play-5.webp',
       'assets/images/projects/chess/chess-play-6.webp',
       'assets/images/projects/chess/chess-play-7.webp',
+      'assets/images/projects/chess/chess-play-1.webp',
       'assets/images/projects/chess/chess-play-8.webp',
     ],
     links: {
@@ -90,9 +90,9 @@ export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
       builtAr:
         'طوّرت أداة فلاتر خفيفة بحركات دوران ثلاثية الأبعاد مخصصة، وتنبيهات لمسية، وتتبع النتائج، ودعم الوضعين الفاتح والداكن.',
       outcomeEn:
-        'Designed, built, and shipped solo as a fast, zero-clutter everyday utility.',
+        'Designed and built as a fast, zero-clutter everyday utility.',
       outcomeAr:
-        'تم تصميمه وبناؤه بشكل فردي كأداة سريعة وخالية من التعقيد للاستخدام اليومي.',
+        'صُمّم وبُني كأداة سريعة وخالية من التعقيد للاستخدام اليومي.',
     },
     technologies: ['Flutter', 'Dart', 'Custom Animations', 'Haptics'],
     screenshots: [],
@@ -120,17 +120,17 @@ export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
       builtAr:
         'دمجت نموذج Shakkala v3 ONNX محلياً عبر ONNX Runtime على الجهاز مع استيراد وتصدير ملفات .txt وسجل محفوظات محلي دون حسابات.',
       outcomeEn:
-        'Published solo on the Apple App Store for iOS and iPadOS with 100% offline execution.',
+        'Published on the Apple App Store for iOS and iPadOS with offline execution.',
       outcomeAr:
-        'منشور بشكل فردي على متجر App Store لنظامي iOS و iPadOS بمعالجة محلية كاملة.',
+        'منشور على متجر App Store لنظامي iOS و iPadOS مع تشغيل محلي دون إنترنت.',
     },
     technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
     icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
     screenshots: [
-      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
       'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
       'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
       'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
     ],
     links: {
       appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
@@ -158,14 +158,13 @@ export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
       builtAr:
         'صممت وبنيت قارئ مصحف بالرسم العثماني دون إنترنت عبر SQLite، وحسابات مواقيت الصلاة الفلكية، وودجات الشاشة، ومسبحة لمسية، وبث إذاعة القاهرة.',
       outcomeEn:
-        'Published solo on both the Apple App Store and Google Play.',
+        'Published on both the Apple App Store and Google Play.',
       outcomeAr:
-        'منشور بشكل فردي على متجري App Store و Google Play.',
+        'منشور على متجري App Store و Google Play.',
     },
     technologies: ['Flutter', 'Dart', 'SQLite', 'Home Widgets', 'Background Audio', 'GPS'],
     icon: 'assets/images/projects/ufuq/ufuq-icon.png',
     screenshots: [
-      'assets/images/projects/ufuq/ufuq-appstore-1.webp',
       'assets/images/projects/ufuq/ufuq-appstore-2.webp',
       'assets/images/projects/ufuq/ufuq-appstore-3.webp',
       'assets/images/projects/ufuq/ufuq-appstore-4.webp',
@@ -175,6 +174,7 @@ export const SOLO_PROJECTS_LIST: SoloProjectItem[] = [
       'assets/images/projects/ufuq/ufuq-appstore-8.webp',
       'assets/images/projects/ufuq/ufuq-appstore-9.webp',
       'assets/images/projects/ufuq/ufuq-appstore-10.webp',
+      'assets/images/projects/ufuq/ufuq-appstore-1.webp',
     ],
     links: {
       appStore: 'https://apps.apple.com/id/app/ufuq/id6821979552',

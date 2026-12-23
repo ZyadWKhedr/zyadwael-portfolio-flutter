@@ -1,42 +1,53 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Copy, Check } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, ClipboardPaste, Trash2, Info, Clock, SlidersHorizontal } from 'lucide-react';
 
 interface TashkeelDemoProps {
   isRtl: boolean;
 }
 
-const PRESETS = [
-  {
-    raw: 'العلم نور والجهل ظلام',
-    vocalized: 'الْعِلْمُ نُورٌ وَالْجَهْلُ ظَلَامٌ',
-  },
-  {
-    raw: 'من جد وجد ومن زرع حصد',
-    vocalized: 'مَنْ جَدَّ وَجَدَ وَمَنْ زَرَعَ حَصَدَ',
-  },
-  {
-    raw: 'اللغة العربية بحر واسع من البيان',
-    vocalized: 'اللُّغَةُ الْعَرَبِيَّةُ بَحْرٌ وَاسِعٌ مِنَ الْبَيَانِ',
-  },
-];
+const PRESETS: Record<string, string> = {
+  'العلم نور والجهل ظلام': 'الْعِلْمُ نُورٌ وَالْجَهْلُ ظَلَامٌ',
+  'من جد وجد ومن زرع حصد': 'مَنْ جَدَّ وَجَدَ وَمَنْ زَرَعَ حَصَدَ',
+  'اللغة العربية بحر واسع من البيان': 'اللُّغَةُ الْعَرَبِيَّةُ بَحْرٌ وَاسِعٌ مِنَ الْبَيَانِ',
+};
 
+const PRESET_KEYS = Object.keys(PRESETS);
 const TASHKEEL_APP_STORE =
   'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466';
 
 export const TashkeelDemo: React.FC<TashkeelDemoProps> = ({ isRtl }) => {
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const [applied, setApplied] = useState(true);
+  const [inputText, setInputText] = useState(PRESET_KEYS[0]);
+  const [outputText, setOutputText] = useState(PRESETS[PRESET_KEYS[0]]);
+  const [presetIdx, setPresetIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const current = PRESETS[selectedIdx];
-  const outputText = applied ? current.vocalized : current.raw;
+  const trimmed = inputText.trim();
+  const charCount = inputText.length;
+  const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
 
-  const handleSelect = (idx: number) => {
-    setSelectedIdx(idx);
-    setApplied(true);
+  const vocalize = (text: string) => {
+    const clean = text.trim();
+    setOutputText(clean ? (PRESETS[clean] ?? clean) : '');
+  };
+
+  const handleCyclePreset = () => {
+    const nextIdx = (presetIdx + 1) % PRESET_KEYS.length;
+    handleSelectPreset(PRESET_KEYS[nextIdx], nextIdx);
+  };
+
+  const handleSelectPreset = (key: string, idx: number) => {
+    setPresetIdx(idx);
+    setInputText(key);
+    setOutputText(PRESETS[key]);
+  };
+
+  const handleClear = () => {
+    setInputText('');
+    setOutputText('');
   };
 
   const handleCopy = async () => {
+    if (!outputText) return;
     try {
       await navigator.clipboard.writeText(outputText);
       setCopied(true);
@@ -47,76 +58,129 @@ export const TashkeelDemo: React.FC<TashkeelDemoProps> = ({ isRtl }) => {
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-4 bg-canvas">
-      <div className="space-y-3" dir="rtl">
-        <div className="flex items-center justify-between">
-          <span className="font-arabic font-bold text-sm text-ink">تَشْكِيل · التشكيل الآلي</span>
-          <span className="text-[10px] font-mono text-ink-muted" dir="ltr">
-            ONNX Offline
-          </span>
+    <div dir="rtl" className="flex-1 flex flex-col justify-between px-3 py-2.5 bg-[#F7F6F2] text-[#1C1E1C]">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between px-1">
+        <span className="font-arabic font-bold text-base text-[#1C1E1C]">شكّل</span>
+        <div className="flex items-center gap-2.5 text-[#4B504E]">
+          <a href={TASHKEEL_APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="Info" className="hover:text-[#106D60] transition-colors">
+            <Info className="w-4 h-4" />
+          </a>
+          <a href={TASHKEEL_APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="History" className="hover:text-[#106D60] transition-colors">
+            <Clock className="w-4 h-4" />
+          </a>
+          <a href={TASHKEEL_APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="Settings" className="hover:text-[#106D60] transition-colors">
+            <SlidersHorizontal className="w-4 h-4" />
+          </a>
         </div>
+      </div>
 
-        {/* Preset Sentence Chips */}
-        <div className="space-y-1.5">
-          <div className="text-[11px] font-arabic text-ink-muted">
-            اختر جملة للتجربة:
-          </div>
-          <div className="flex flex-col gap-1.5">
-            {PRESETS.map((preset, idx) => (
-              <button
-                key={preset.raw}
-                type="button"
-                onClick={() => handleSelect(idx)}
-                className={`w-full text-right px-3 py-2 rounded-xl border text-xs font-arabic transition-colors ${
-                  selectedIdx === idx
-                    ? 'bg-accent text-accent-fg border-accent font-semibold'
-                    : 'bg-surface border-border-strong text-ink hover:bg-elevated'
-                }`}
-              >
-                {preset.raw}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Output Box */}
-        <div className="rounded-xl bg-surface border border-border-strong p-3 space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] font-arabic text-ink-muted">
-            <span>النص المشكول:</span>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink transition-colors"
-            >
-              {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-              <span>{copied ? 'تم النسخ' : 'نسخ'}</span>
-            </button>
-          </div>
-
-          <p className="font-arabic text-base sm:text-lg leading-loose text-ink font-semibold min-h-[56px]">
-            {outputText}
-          </p>
+      {/* Input Card */}
+      <div className="rounded-2xl bg-white border border-[#E5E3DC] p-3 space-y-2">
+        <div className="flex items-center justify-between text-[11px] font-arabic">
+          <button
+            type="button"
+            onClick={handleCyclePreset}
+            className="inline-flex items-center gap-1 text-[#4B504E] hover:text-[#106D60] font-medium transition-colors"
+          >
+            <ClipboardPaste className="w-3.5 h-3.5" />
+            <span>لصق</span>
+          </button>
 
           <button
             type="button"
-            onClick={() => setApplied((prev) => !prev)}
-            className="w-full py-1.5 rounded-lg border border-border-strong bg-elevated hover:bg-surface-hover text-[11px] font-arabic font-medium text-ink transition-colors"
+            onClick={handleClear}
+            className="inline-flex items-center gap-1 text-[#C93B3B] hover:opacity-80 font-medium transition-opacity"
           >
-            {applied ? 'عرض بدون تشكيل' : 'تطبيق التشكيل'}
+            <Trash2 className="w-3.5 h-3.5" />
+            <span>مسح</span>
+          </button>
+        </div>
+
+        {/* Preset Chips */}
+        <div className="flex flex-wrap gap-1">
+          {PRESET_KEYS.map((key, idx) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleSelectPreset(key, idx)}
+              className={`px-2 py-0.5 rounded-full text-[10px] font-arabic border transition-colors ${
+                inputText === key
+                  ? 'bg-[#106D60]/10 border-[#106D60]/40 text-[#106D60] font-semibold'
+                  : 'bg-[#F7F6F2] border-[#E5E3DC] text-[#5C615F] hover:border-[#C8C5BC]'
+              }`}
+            >
+              {key.split(' ').slice(0, 2).join(' ')}...
+            </button>
+          ))}
+        </div>
+
+        <textarea
+          rows={3}
+          value={inputText}
+          onChange={(e) => setInputText(e.target.value)}
+          placeholder="اكتب أو اختر جملة للتشكيل..."
+          className="w-full rounded-xl bg-[#FAF9F6] border border-[#ECEAE3] p-2.5 text-xs font-arabic leading-relaxed text-[#1C1E1C] focus:outline-none focus:border-[#106D60] resize-none"
+        />
+
+        <div className="text-[10px] font-arabic text-[#7A7E7C] text-left" dir="ltr">
+          {charCount} حرف · {wordCount} كلمة
+        </div>
+      </div>
+
+      {/* Output Card */}
+      <div className="rounded-2xl bg-white border border-[#E5E3DC] p-3 space-y-2">
+        <div className="flex items-center justify-between text-[11px] font-arabic">
+          <div className="flex items-center gap-1.5 font-semibold text-[#1C1E1C]">
+            <span className="w-2 h-2 rounded-full bg-[#D99B38] shrink-0" />
+            <span>النص بعد التشكيل</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            disabled={!outputText}
+            className="inline-flex items-center gap-1 text-[#4B504E] hover:text-[#106D60] disabled:opacity-40 transition-colors"
+          >
+            {copied ? <Check className="w-3.5 h-3.5 text-[#106D60]" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'تم النسخ' : 'نسخ'}</span>
+          </button>
+        </div>
+
+        <div className="rounded-xl bg-[#FAF9F6] border border-[#ECEAE3] p-2.5 min-h-[62px] flex items-center">
+          <p className={`font-arabic text-sm leading-loose ${outputText ? 'text-[#1C1E1C] font-semibold' : 'text-[#9A9E9C] text-xs'}`}>
+            {outputText || 'ستظهر النتائج المشكولة هنا...'}
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Action Bar + Primary Teal Button */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <button type="button" onClick={() => vocalize(inputText)} className="w-12 h-12 rounded-full bg-[#106D60] hover:bg-[#0C574D] text-white font-arabic font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+          شكّل
+        </button>
+
+        <div className="flex items-center gap-4 text-[10px] font-arabic text-[#5C615F]">
+          <button type="button" onClick={handleCyclePreset} className="flex flex-col items-center gap-0.5 hover:text-[#106D60]">
+            <ClipboardPaste className="w-3.5 h-3.5" /><span>لصق</span>
+          </button>
+          <button type="button" onClick={handleCopy} disabled={!outputText} className="flex flex-col items-center gap-0.5 hover:text-[#106D60] disabled:opacity-40">
+            <Copy className="w-3.5 h-3.5" /><span>نسخ</span>
+          </button>
+          <button type="button" onClick={handleClear} className="flex flex-col items-center gap-0.5 hover:text-[#C93B3B]">
+            <Trash2 className="w-3.5 h-3.5" /><span>مسح</span>
           </button>
         </div>
       </div>
 
-      {/* App Store CTA */}
+      {/* Compact App Store CTA */}
       <a
         href={TASHKEEL_APP_STORE}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-2 rounded-xl bg-surface border border-border-strong px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-ink hover:bg-elevated transition-colors"
+        className="rounded-full bg-white border border-[#E5E3DC] px-3.5 py-1.5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-[#1C1E1C] hover:bg-[#EFECE4] transition-colors whitespace-nowrap"
       >
-        <span>
-          {isRtl ? 'احصل على التطبيق الكامل للنصوص الطويلة' : 'Get the full app for custom text'}
-        </span>
+        <span>{isRtl ? 'حمّل تطبيق تشكيل' : 'Download Tashkeel'}</span>
         <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
       </a>
     </div>

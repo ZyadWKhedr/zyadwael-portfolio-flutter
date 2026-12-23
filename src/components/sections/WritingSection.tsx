@@ -1,23 +1,17 @@
 import React from 'react';
 import { ArrowUpRight, Clock } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ARTICLES } from '@/data/articles';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 export const WritingSection: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const shouldReduceMotion = useReducedMotion();
   const isArabic = i18n.language === 'ar';
 
   return (
     <section id="writing" className="scroll-mt-20 py-14 md:py-18 border-b border-border-subtle">
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-        >
+        <RevealSection>
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12 text-start">
             <div className="max-w-reading">
@@ -108,7 +102,7 @@ export const WritingSection: React.FC = () => {
               );
             })}
           </div>
-        </motion.div>
+        </RevealSection>
       </div>
     </section>
   );

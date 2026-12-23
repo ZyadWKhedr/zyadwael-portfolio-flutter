@@ -11,6 +11,20 @@ export interface QueryAssistantResult {
   isFallback?: boolean;
 }
 
+function sanitizeDashes(text: string): string {
+  return text
+    .split(/(https?:\/\/\S+)/g)
+    .map((part, i) =>
+      i % 2 === 1
+        ? part
+        : part
+            .replace(/\s*[—–]\s*/g, ', ')
+            .replace(/\s+-\s+/g, ', ')
+            .replace(/(?<=\S)-(?=\S)/g, ' ')
+    )
+    .join('');
+}
+
 export async function queryAssistant(
   prompt: string,
   history: AssistantMessage[] = [],
@@ -38,7 +52,7 @@ export async function queryAssistant(
     }
 
     return {
-      reply,
+      reply: sanitizeDashes(String(reply)),
       action: data?.action === 'open_contact' ? 'open_contact' : null,
       isFallback: false,
     };

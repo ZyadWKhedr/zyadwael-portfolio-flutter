@@ -1,14 +1,14 @@
 import React from 'react';
 import { Apple, Play, ArrowUpRight, Coins } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { getAssetUrl } from '@/lib/utils';
-import { scrollReveal } from '@/lib/animations';
-import type { SoloProjectItem } from '@/data/soloProjects';
+import { RevealSection } from '@/components/ui/RevealSection';
+import type { FeaturedProjectItem } from '@/data/soloProjects';
 import { CallItMockup } from './CallItMockup';
+import { ScreenshotCarousel } from './ScreenshotCarousel';
 
 interface SelectedWorkItemProps {
-  project: SoloProjectItem;
+  project: FeaturedProjectItem;
   isReversed: boolean;
   isRtl: boolean;
 }
@@ -18,29 +18,13 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
   isReversed,
   isRtl,
 }) => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.article
-      variants={scrollReveal}
-      initial={shouldReduceMotion ? false : 'hidden'}
-      whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
-      className="pt-10 border-t border-border-subtle grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
-    >
-      {/* Content Column (6 cols) */}
-      <div
-        className={`lg:col-span-6 space-y-5 text-start ${
-          isReversed ? 'order-1 lg:order-2' : 'order-1'
-        }`}
-      >
+    <RevealSection>
+      <article className="pt-10 border-t border-border-subtle grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className={`lg:col-span-6 space-y-5 text-start ${isReversed ? 'order-1 lg:order-2' : 'order-1'}`}>
         <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-muted">
           <span className="font-semibold text-ink">{project.number}</span>
           <span aria-hidden="true">/</span>
-          <span className="px-2 py-0.5 rounded bg-elevated text-ink-secondary font-medium">
-            {isRtl ? 'بناء فردي' : 'Solo Build'}
-          </span>
-          <span aria-hidden="true">·</span>
           <span>{isRtl ? project.categoryAr : project.categoryEn}</span>
         </div>
 
@@ -70,7 +54,6 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
           {isRtl ? project.descAr : project.descEn}
         </p>
 
-        {/* Problem / Built / Outcome Breakdown */}
         <div className="pt-4 border-t border-border-subtle space-y-2 text-xs">
           <p className="text-ink-secondary leading-relaxed">
             <strong className="text-ink">{isRtl ? 'المشكلة: ' : 'Problem: '}</strong>
@@ -88,10 +71,7 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-1">
           {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="px-2 py-0.5 rounded text-[11px] font-mono bg-elevated text-ink-secondary"
-            >
+            <span key={tech} className="px-2 py-0.5 rounded text-[11px] font-mono bg-elevated text-ink-secondary">
               {tech}
             </span>
           ))}
@@ -134,38 +114,20 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
         )}
       </div>
 
-      {/* Screenshots / Mockup Column (6 cols) */}
-      <div
-        className={`lg:col-span-6 min-w-0 w-full ${
-          isReversed ? 'order-2 lg:order-1' : 'order-2'
-        }`}
-      >
+      <div className={`lg:col-span-6 min-w-0 w-full ${isReversed ? 'order-2 lg:order-1' : 'order-2'}`}>
         {project.mockType === 'call-it' ? (
           <div className="flex justify-start">
             <CallItMockup isRtl={isRtl} />
           </div>
         ) : (
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 scrollbar-thin">
-            {project.screenshots.map((shot, sIndex) => (
-              <div
-                key={sIndex}
-                className="shrink-0 w-[210px] sm:w-[235px] snap-start relative rounded-[26px] sm:rounded-[30px] overflow-hidden bg-black/90 border border-border-strong shadow-card group"
-              >
-                <div className="relative aspect-[525/1136]">
-                  <img
-                    src={getAssetUrl(shot)}
-                    alt={`${project.title} screenshot ${sIndex + 1}`}
-                    width={240}
-                    height={520}
-                    className="w-full h-full object-cover object-top group-hover:scale-103 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+          <ScreenshotCarousel
+            screenshots={project.screenshots}
+            title={project.title}
+            variant="featured"
+          />
         )}
       </div>
-    </motion.article>
+      </article>
+    </RevealSection>
   );
 };

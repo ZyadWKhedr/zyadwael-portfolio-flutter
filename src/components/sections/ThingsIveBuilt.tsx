@@ -1,24 +1,16 @@
 import React from 'react';
 import { Terminal, ArrowUpRight, Code2, Layers } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { scrollReveal } from '@/lib/animations';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 export const ThingsIveBuilt: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const shouldReduceMotion = useReducedMotion();
   const isRtl = i18n.language === 'ar';
 
   return (
     <section id="projects" className="scroll-mt-20 py-16 md:py-24 border-b border-border-subtle">
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
-        <motion.div
-          variants={scrollReveal}
-          initial={shouldReduceMotion ? false : 'hidden'}
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-          className="max-w-reading mb-12 md:mb-14 text-start"
-        >
+        <RevealSection className="max-w-reading mb-12 md:mb-14 text-start">
           <div className="type-overline text-ink-muted font-mono mb-2.5">
             {t('thingsIveBuilt.eyebrow', isRtl ? 'مشاريع مفتوحة المصدر' : 'OPEN SOURCE')}
           </div>
@@ -33,17 +25,11 @@ export const ThingsIveBuilt: React.FC = () => {
                 : 'Open-source Flutter packages and CLI tools published on pub.dev and GitHub.'
             )}
           </p>
-        </motion.div>
+        </RevealSection>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
           {/* Liquid Navbar */}
-          <motion.div
-            variants={scrollReveal}
-            initial={shouldReduceMotion ? false : 'hidden'}
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            className="pt-6 border-t border-border-subtle flex flex-col justify-between space-y-6 text-start"
-          >
+          <RevealSection className="pt-6 border-t border-border-subtle flex flex-col justify-between space-y-6 text-start">
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
                 <Layers className="w-4 h-4" />
@@ -93,16 +79,10 @@ export const ThingsIveBuilt: React.FC = () => {
                 <span>GitHub</span>
               </a>
             </div>
-          </motion.div>
+          </RevealSection>
 
           {/* Boa */}
-          <motion.div
-            variants={scrollReveal}
-            initial={shouldReduceMotion ? false : 'hidden'}
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            className="pt-6 border-t border-border-subtle flex flex-col justify-between space-y-6 text-start"
-          >
+          <RevealSection className="pt-6 border-t border-border-subtle flex flex-col justify-between space-y-6 text-start">
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
                 <Terminal className="w-4 h-4" />
@@ -142,7 +122,7 @@ export const ThingsIveBuilt: React.FC = () => {
                 <span>{isRtl ? 'الكود على GitHub' : 'GitHub'}</span>
               </a>
             </div>
-          </motion.div>
+          </RevealSection>
         </div>
       </div>
     </section>

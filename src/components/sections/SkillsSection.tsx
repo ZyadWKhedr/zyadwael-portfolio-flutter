@@ -1,8 +1,8 @@
 import React from 'react';
 import { Smartphone, Layers, Cpu, Database } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { SKILL_GROUPS } from '@/data/skills';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   'mobile-dev': Smartphone,
@@ -13,7 +13,6 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export const SkillsSection: React.FC = () => {
   const { t, i18n } = useTranslation();
-  const shouldReduceMotion = useReducedMotion();
   const isArabic = i18n.language === 'ar';
 
   const getGroupTitle = (id: string, defaultTitle: string) => {
@@ -49,12 +48,7 @@ export const SkillsSection: React.FC = () => {
   return (
     <section id="skills" className="scroll-mt-20 py-14 md:py-20 border-b border-border-subtle">
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-        >
+        <RevealSection>
           <div className="max-w-reading mb-10 md:mb-12 text-start">
             <div className="type-overline text-ink-muted font-mono mb-2.5">
               {isArabic ? 'الأدوات والتقنيات' : t('skills.eyebrow', 'STACK')}
@@ -71,17 +65,13 @@ export const SkillsSection: React.FC = () => {
 
           {/* 4-column editorial grid — borderless with 1px top hairline dividers */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 text-start">
-            {SKILL_GROUPS.map((group, idx) => {
+            {SKILL_GROUPS.map((group) => {
               const Icon = ICON_MAP[group.id] || Layers;
               const title = getGroupTitle(group.id, group.title);
 
               return (
-                <motion.div
+                <div
                   key={group.id}
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-                  whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4, delay: idx * 0.05, ease: 'easeOut' }}
                   className="pt-5 border-t border-border-subtle flex flex-col"
                 >
                   <div className="flex items-center gap-2 mb-3.5">
@@ -99,11 +89,11 @@ export const SkillsSection: React.FC = () => {
                       </li>
                     ))}
                   </ul>
-                </motion.div>
+                </div>
               );
             })}
           </div>
-        </motion.div>
+        </RevealSection>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PhoneFrame } from '@/components/showcase/PhoneFrame';
 import { PhoneHomeScreen, type MiniAppId } from '@/components/showcase/PhoneHomeScreen';
+import { RevealSection } from '@/components/ui/RevealSection';
 
 const CallItDemo = lazy(() => import('@/components/showcase/CallItDemo'));
 const TashkeelDemo = lazy(() => import('@/components/showcase/TashkeelDemo'));
@@ -20,8 +21,8 @@ export const TryMyAppsSection: React.FC = () => {
   };
 
   return (
-    <section id="try-apps" className="scroll-mt-20 py-16 md:py-24 border-b border-border-subtle">
-      <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
+    <section id="try-apps" className="scroll-mt-20 py-12 md:py-16 border-b border-border-subtle">
+      <RevealSection className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Column: Editorial Header & Controls (5 cols) */}
           <div className="lg:col-span-5 space-y-5 text-start max-w-reading">
@@ -65,11 +66,11 @@ export const TryMyAppsSection: React.FC = () => {
               onHomePress={() => setActiveApp(null)}
             >
               {activeApp === null ? (
-                <div className="flex-1 flex flex-col animate-in fade-in zoom-in-95 duration-200">
+                <div key="home" className="flex-1 flex flex-col ios-home-enter">
                   <PhoneHomeScreen isRtl={isRtl} onOpenApp={setActiveApp} />
                 </div>
               ) : (
-                <div className="flex-1 flex flex-col min-h-0 animate-in fade-in zoom-in-95 duration-200">
+                <div key={activeApp} className="flex-1 flex flex-col min-h-0 ios-app-enter">
                   <Suspense
                     fallback={
                       <div className="flex-1 flex items-center justify-center bg-canvas text-ink-muted">
@@ -89,7 +90,7 @@ export const TryMyAppsSection: React.FC = () => {
             </PhoneFrame>
           </div>
         </div>
-      </div>
+      </RevealSection>
     </section>
   );
 };

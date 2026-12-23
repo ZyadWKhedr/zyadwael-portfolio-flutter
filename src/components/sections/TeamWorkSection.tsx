@@ -21,15 +21,15 @@ export const TeamWorkSection: React.FC<TeamWorkSectionProps> = ({ isRtl }) => {
     <div className="mt-20 md:mt-28 pt-14 md:pt-16 border-t border-border-subtle">
       <div className="max-w-reading mb-10 md:mb-12 text-start">
         <div className="type-overline text-ink-muted font-mono mb-2.5">
-          {isRtl ? 'العمل الجماعي · ZEROONEZ' : 'TEAM WORK · ZEROONEZ'}
+          {isRtl ? 'مشاريع تجارية' : 'CLIENT PROJECTS'}
         </div>
         <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink mb-2.5 tracking-tight">
-          {isRtl ? 'أعمال العملاء والفريق — zeroOneZ' : 'Client & Team Work — zeroOneZ'}
+          {isRtl ? 'أعمال العملاء' : 'Client Work'}
         </h3>
         <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
           {isRtl
-            ? 'تطبيقات موبايل إنتاجية ساهمت في تطويرها ضمن الفريق الهندسي في شركة zeroOneZ.'
-            : 'Production mobile apps I contributed to as part of the engineering team at zeroOneZ.'}
+            ? 'تطبيقات موبايل إنتاجية مطورة للعملاء على نظامي iOS و Android.'
+            : 'Production mobile apps built for clients across iOS and Android.'}
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export const TeamWorkSection: React.FC<TeamWorkSectionProps> = ({ isRtl }) => {
                 <span>
                   {isRtl
                     ? `عرض ${hiddenCount} تطبيقات أخرى`
-                    : `Show ${hiddenCount} more zeroOneZ apps`}
+                    : `Show ${hiddenCount} more apps`}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </>

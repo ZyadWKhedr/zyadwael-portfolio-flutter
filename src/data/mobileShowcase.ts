@@ -239,8 +239,8 @@ export const MOBILE_APPS: MobileAppItem[] = [
     arabicBadge: 'متاح على App Store',
     description: 'High-fidelity spiritual companion delivering offline Athkar, Holy Quran reading with audio recitation streams, GPS astronomical prayer times, and live 24/7 Islamic radio stations.',
     arabicDescription: 'تطبيق إسلامي حديث يجمع المصحف الشريف بالرسم العثماني محلياً دون إنترنت، إذاعة القرآن الكريم المباشرة من القاهرة 24/7، مواقيت الصلاة الدقيقة بالـ GPS، ومسبحة لمسية تحاكي المسبحة الواقعية بإعلانات خفيفة غير مشتتة.',
-    role: 'Solo Mobile Engineer — Built the end-to-end iOS application, streaming audio architecture, SQLite local database, and sensor-calibrated Qibla compass.',
-    arabicRole: 'مهندس الموبايل والمطور المنفرد — قمت ببناء تطبيق iOS بالكامل، ومعمارية البث الصوتي في الخلفية، وقاعدة بيانات SQLite المحلية، ومعايرة بوصلة القبلة.',
+    role: 'Mobile Engineer — Built the end-to-end iOS application, streaming audio architecture, SQLite local database, and sensor-calibrated Qibla compass.',
+    arabicRole: 'مهندس الموبايل — قمت ببناء تطبيق iOS بالكامل، ومعمارية البث الصوتي في الخلفية، وقاعدة بيانات SQLite المحلية، ومعايرة بوصلة القبلة.',
     architecture: 'Engineered using Clean Architecture with BLoC/Provider state management. Decoupled audio playback service running in background isolates from the UI presentation layer.',
     arabicArchitecture: 'مبني وفق Clean Architecture مع إدارة الحالة بنظام BLoC. عزل كامل لخدمة تشغيل الصوت في معالج خلفي مستقل (Isolate) مع دعم أزرار شاشة القفل و Dynamic Island.',
     decisions: [
@@ -340,8 +340,8 @@ export const MOBILE_APPS: MobileAppItem[] = [
     arabicBadge: 'متاح في المتاجر',
     description: 'High-performance offline chess client with bitboard move generation, heuristic board evaluation, and adaptive depth search.',
     arabicDescription: 'عميل شطرنج سريع وعالي الكفاءة يعمل دون اتصال، يعتمد على تمثيل رقعة Bitboard وتوليد النقلات والتقييم الاستدلالي في الذاكرة.',
-    role: 'Solo Developer & Algorithmic Mobile Engineer — Implemented full board state mechanics and evaluation search in Dart.',
-    arabicRole: 'المطور والمهندس الخوارزمي المنفرد — برمجت تمثيل الرقعة ومحرك البحث وتقييم المواضع بلغة Dart بالكامل.',
+    role: 'Mobile Engineer — Implemented full board state mechanics and evaluation search in Dart.',
+    arabicRole: 'مهندس الموبايل — برمجت تمثيل الرقعة ومحرك البحث وتقييم المواضع بلغة Dart بالكامل.',
     architecture: 'Strict separation between the stateless board representation and minimax search worker. Evaluates thousands of positions per second without UI frame drops.',
     arabicArchitecture: 'فصل تام بين تمثيل الرقعة وعامل البحث الخوارزمي في مسار معالجة مستقل، يقيّم آلاف المواضع بالثانية دون هبوط في إطارات الشاشة.',
     decisions: [

@@ -39,17 +39,6 @@ interface ShowcaseSlide {
 
 const SHOWCASE_SLIDES: ShowcaseSlide[] = [
   {
-    id: 'editor',
-    tabTitleAr: 'المحرر الذكي',
-    tabTitleEn: 'Smart Editor',
-    headlineAr: 'مساحة كتابة هادئة وخالية من المشتتات',
-    headlineEn: 'A serene, distraction-free writing canvas',
-    descAr: 'اكتب نصك بحرية أو الصقه بنقرة واحدة. صُممت الواجهة بأناقة وبساطة لتضع تركيزك على النص وجمال اللغة دون أي قوائم معقدة.',
-    descEn: 'Type freely or paste text with a single tap. Designed with minimal clutter so your focus remains on words and language aesthetics.',
-    image: 'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
-    icon: FileText,
-  },
-  {
     id: 'vocalized',
     tabTitleAr: 'النتيجة المشكولة',
     tabTitleEn: 'Vocalized Output',
@@ -81,6 +70,17 @@ const SHOWCASE_SLIDES: ShowcaseSlide[] = [
     descEn: 'Import full .txt documents and export diacritized text directly to your preferred apps. Fully supports both light and dark iOS themes.',
     image: 'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
     icon: Sliders,
+  },
+  {
+    id: 'editor',
+    tabTitleAr: 'شاشة البداية',
+    tabTitleEn: 'Launch Screen',
+    headlineAr: 'مساحة كتابة هادئة وخالية من المشتتات',
+    headlineEn: 'A serene, distraction-free writing canvas',
+    descAr: 'اكتب نصك بحرية أو الصقه بنقرة واحدة. صُممت الواجهة بأناقة وبساطة لتضع تركيزك على النص وجمال اللغة دون أي قوائم معقدة.',
+    descEn: 'Type freely or paste text with a single tap. Designed with minimal clutter so your focus remains on words and language aesthetics.',
+    image: 'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
+    icon: FileText,
   },
 ];
 
@@ -672,7 +672,7 @@ export const TashkeelLanding: React.FC = () => {
           </div>
 
           {/* Tab Controls */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 border-b border-[#E7E5E0]">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-8 border-b border-[#E7E5E0]">
             {SHOWCASE_SLIDES.map((slide, idx) => {
               const IconComp = slide.icon;
               const isActive = activeSlideIndex === idx;

@@ -98,7 +98,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -115,7 +114,6 @@
     overflow-x: clip;
     max-width: 100%;
     min-height: 100dvh;
-    transition: background-color var(--motion-normal) var(--ease-standard), color var(--motion-normal) var(--ease-standard);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -275,27 +273,20 @@
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    transition: border-color var(--motion-normal) var(--ease-standard),
-                background-color var(--motion-normal) var(--ease-standard),
-                box-shadow var(--motion-normal) var(--ease-standard);
   }
 
   .spec-card:hover {
     border-color: var(--border);
   }
 
-  /* Tactile feedback for interactive buttons */
-  .btn-tactile {
-    transition: transform var(--motion-fast) var(--ease-standard),
-                background-color var(--motion-fast) var(--ease-standard),
-                border-color var(--motion-fast) var(--ease-standard),
-                color var(--motion-fast) var(--ease-standard);
+  .no-scrollbar,
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-  .btn-tactile:hover {
-    transform: translateY(-1.5px);
-  }
-  .btn-tactile:active {
-    transform: translateY(1px);
+  .no-scrollbar::-webkit-scrollbar,
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 
   /* Arabic RTL Typography */
@@ -320,7 +311,82 @@
   }
 }
 
-/* Reduced Motion Override (Specification 9.3) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    transition: background-color var(--motion-normal) var(--ease-standard),
+                color var(--motion-normal) var(--ease-standard);
+  }
+
+  .spec-card {
+    transition: border-color var(--motion-normal) var(--ease-standard),
+                background-color var(--motion-normal) var(--ease-standard),
+                box-shadow var(--motion-normal) var(--ease-standard);
+  }
+
+  .btn-tactile {
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color var(--motion-fast) var(--ease-standard),
+                border-color var(--motion-fast) var(--ease-standard),
+                color var(--motion-fast) var(--ease-standard);
+  }
+  .btn-tactile:active {
+    transform: scale(0.96);
+  }
+
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ios-icon-press {
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ios-icon-press:active {
+    transform: scale(0.96);
+  }
+
+  @keyframes iosAppEnter {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes iosHomeEnter {
+    from {
+      opacity: 0.35;
+      transform: scale(1.03);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .ios-app-enter {
+    animation: iosAppEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ios-home-enter {
+    animation: iosHomeEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -330,13 +396,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-html.motion-paused *,
-html.motion-paused *::before,
-html.motion-paused *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
-  scroll-behavior: auto !important;
 }

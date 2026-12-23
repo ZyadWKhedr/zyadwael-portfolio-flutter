@@ -80,7 +80,7 @@ export const COMMERCIAL_PROJECTS: CommercialProject[] = [
     ],
     stack: ['Flutter', 'Dart', 'ONNX Runtime', 'Edge ML', 'Arabic NLP', 'File I/O'],
     icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
-    previewImage: 'assets/images/projects/tashkeel/tashkeel-preview.webp',
+    previewImage: 'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
     links: {
       appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
       landingPage: '/tashkeel',

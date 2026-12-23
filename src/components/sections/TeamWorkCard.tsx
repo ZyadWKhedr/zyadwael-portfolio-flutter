@@ -2,6 +2,7 @@ import React from 'react';
 import { Apple, Play, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { getAssetUrl } from '@/lib/utils';
 import type { TeamProjectItem } from '@/data/teamProjects';
+import { ScreenshotCarousel } from './ScreenshotCarousel';
 
 interface TeamWorkCardProps {
   project: TeamProjectItem;
@@ -14,27 +15,13 @@ export const TeamWorkCard: React.FC<TeamWorkCardProps> = ({ project, isRtl }) =>
   return (
     <article className="pt-6 border-t border-border-subtle flex flex-col justify-between space-y-5 text-start">
       <div className="space-y-4">
-        {/* Visual Mockup: Multi-phone strip OR zeroOneZ visual showcase */}
+        {/* Visual Mockup: Multi-phone strip OR showcase image */}
         {project.screenshots && project.screenshots.length > 0 ? (
-          <div className="flex gap-3 overflow-x-auto snap-x snap-mandatory pb-1 scrollbar-thin">
-            {project.screenshots.map((shot, i) => (
-              <div
-                key={i}
-                className="shrink-0 w-[124px] sm:w-[138px] snap-start rounded-[18px] overflow-hidden bg-black/90 border border-border-strong"
-              >
-                <div className="aspect-[525/1136]">
-                  <img
-                    src={getAssetUrl(shot)}
-                    alt={`${displayTitle} screenshot ${i + 1}`}
-                    width={140}
-                    height={300}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+          <ScreenshotCarousel
+            screenshots={project.screenshots}
+            title={displayTitle}
+            variant="compact"
+          />
         ) : project.posterImage ? (
           <div className="rounded-xl overflow-hidden border border-border-strong bg-elevated aspect-[16/10]">
             <img
@@ -74,7 +61,7 @@ export const TeamWorkCard: React.FC<TeamWorkCardProps> = ({ project, isRtl }) =>
           </div>
 
           <div className="text-xs font-mono text-ink-secondary pt-1">
-            {isRtl ? 'مهندس تطبيقات موبايل · فريق zeroOneZ' : 'Mobile Engineer · Team at zeroOneZ'}
+            {isRtl ? 'مهندس تطبيقات موبايل · مشروع عميل' : 'Mobile Engineer · Client Project'}
           </div>
         </div>
 

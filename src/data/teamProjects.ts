@@ -89,9 +89,10 @@ export const TEAM_PROJECTS_LIST: TeamProjectItem[] = [
     technologies: ['Flutter', 'Dart', 'Clean Architecture', 'Provider', 'Firebase Auth'],
     icon: 'assets/images/projects/amoomy/amoomy-icon.png',
     screenshots: [
-      'assets/images/projects/amoomy/amoomy-screen-1.webp',
       'assets/images/projects/amoomy/amoomy-screen-2.webp',
       'assets/images/projects/amoomy/amoomy-screen-3.webp',
+      'assets/images/projects/amoomy/amoomy-screen-4.webp',
+      'assets/images/projects/amoomy/amoomy-screen-1.webp',
     ],
     links: {
       appStore:
