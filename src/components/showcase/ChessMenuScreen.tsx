@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trophy, Moon, Sun, Settings, Users, Wifi, ArrowUpRight } from 'lucide-react';
 import { getAssetUrl } from '@/lib/utils';
+import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface ChessMenuScreenProps {
   isRtl: boolean;
@@ -8,6 +9,7 @@ interface ChessMenuScreenProps {
   wins: number;
   onToggleDark: () => void;
   onPlayComputer: () => void;
+  onBack: () => void;
   appStoreUrl: string;
 }
 
@@ -17,24 +19,28 @@ export const ChessMenuScreen: React.FC<ChessMenuScreenProps> = ({
   wins,
   onToggleDark,
   onPlayComputer,
+  onBack,
   appStoreUrl,
 }) => {
   const surface = darkMode ? 'bg-[#232622] border-[#353933] text-[#F2F1EC]' : 'bg-white border-[#E4E2DA] text-[#1A1C1A]';
   const muted = darkMode ? 'text-[#A0A39C]' : 'text-[#666963]';
 
   return (
-    <div className="flex-1 flex flex-col justify-between px-3.5 py-2.5">
-      {/* Top Bar: Wins Pill + Dark Mode & Settings */}
+    <div className="flex-1 flex flex-col justify-between px-3.5 pt-2 pb-6">
+      {/* Top Bar: Universal Back + Wins Pill + Dark Mode & Settings */}
       <div className="flex items-center justify-between gap-2" dir="ltr">
-        <div
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${
-            darkMode
-              ? 'bg-[#2A261B] border-[#4A4024] text-[#E6B84C]'
-              : 'bg-[#F5EEDB] border-[#E6D7B3] text-[#9A6E14]'
-          }`}
-        >
-          <Trophy className="w-3 h-3 shrink-0" />
-          <span>{wins} Wins</span>
+        <div className="flex items-center gap-2">
+          <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant={darkMode ? 'dark' : 'light'} />
+          <div
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${
+              darkMode
+                ? 'bg-[#2A261B] border-[#4A4024] text-[#E6B84C]'
+                : 'bg-[#F5EEDB] border-[#E6D7B3] text-[#9A6E14]'
+            }`}
+          >
+            <Trophy className="w-3 h-3 shrink-0" />
+            <span>{wins} Wins</span>
+          </div>
         </div>
 
         <div className="flex items-center gap-1.5">

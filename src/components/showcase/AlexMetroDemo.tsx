@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, ArrowUpDown, MapPin, Clock, TrainFront } from 'lucide-react';
+import { MiniAppBackButton } from './MiniAppBackButton';
 
 const APP_STORE_URL = 'https://apps.apple.com/eg/app/alex-metro/id6842909421';
 
@@ -28,9 +29,10 @@ const STATIONS: Station[] = [
 
 interface AlexMetroDemoProps {
   isRtl: boolean;
+  onBack: () => void;
 }
 
-export const AlexMetroDemo: React.FC<AlexMetroDemoProps> = ({ isRtl }) => {
+export const AlexMetroDemo: React.FC<AlexMetroDemoProps> = ({ isRtl, onBack }) => {
   const [fromIdx, setFromIdx] = useState(0);
   const [toIdx, setToIdx] = useState(8);
 
@@ -54,20 +56,21 @@ export const AlexMetroDemo: React.FC<AlexMetroDemoProps> = ({ isRtl }) => {
     'w-full rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-[#0F2436] px-2.5 py-1.5 text-xs font-medium text-[#0B1B29] dark:text-[#F4F6F8] focus:outline-none focus:border-[#D99B00]';
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col justify-between p-3.5 bg-[#F4F6F8] dark:bg-[#081724] text-[#0B1B29] dark:text-[#F4F6F8] text-start">
-      <div className="space-y-3 min-h-0 flex flex-col flex-1">
-        {/* Compact Header */}
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-black/10 dark:border-white/10">
+    <div className="flex-1 min-h-0 flex flex-col justify-between px-3.5 pt-2 pb-6 bg-[#F4F6F8] dark:bg-[#081724] text-[#0B1B29] dark:text-[#F4F6F8] text-start">
+      <div className="space-y-2.5 min-h-0 flex flex-col flex-1">
+        {/* Compact Header (top-left universal back button) */}
+        <div dir="ltr" className="flex items-center justify-between gap-2 pb-2 border-b border-black/10 dark:border-white/10">
           <div className="flex items-center gap-2 min-w-0">
+            <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="auto" />
             <span className="w-6 h-6 rounded-md bg-[#0B1B29] text-[#F5B700] flex items-center justify-center shrink-0">
               <TrainFront className="w-3.5 h-3.5" />
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 text-start">
               <div className="font-display font-bold text-xs leading-tight truncate">
                 {isRtl ? 'مترو الإسكندرية · المرحلة ١' : 'Alexandria Metro · Phase 1'}
               </div>
               <div className="text-[10px] font-mono opacity-65">
-                {isRtl ? '٢٠ محطة · ٢١.٧ كم · بدون إنترنت' : '20 stations · 21.7 km · Offline'}
+                {isRtl ? '٢٠ محطة · ٢١.٧ كم' : '20 stations · 21.7 km'}
               </div>
             </div>
           </div>

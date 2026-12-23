@@ -1,19 +1,35 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Lock, ArrowUpRight, RotateCw } from 'lucide-react';
 import egpHeads from '@/assets/egp-heads.webp';
 import egpTails from '@/assets/egp-tails.webp';
+import { getGlobalStats, incrementGlobalStat } from '@/services/statsService';
+import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface CallItDemoProps {
   isRtl: boolean;
+  onBack: () => void;
 }
 
 const STORE_URL = 'https://apps.apple.com/us/developer/id1896346699';
 
-export const CallItDemo: React.FC<CallItDemoProps> = ({ isRtl }) => {
+export const CallItDemo: React.FC<CallItDemoProps> = ({ isRtl, onBack }) => {
   const [side, setSide] = useState<'heads' | 'tails'>('heads');
   const [rotation, setRotation] = useState(0);
   const [flips, setFlips] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
+  const [globalCoin, setGlobalCoin] = useState<{ heads: number; tails: number } | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void getGlobalStats().then((stats) => {
+      if (mounted && stats) {
+        setGlobalCoin({ heads: stats.coin_heads, tails: stats.coin_tails });
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const flipCoin = () => {
     if (isFlipping) return;
@@ -30,14 +46,35 @@ export const CallItDemo: React.FC<CallItDemoProps> = ({ isRtl }) => {
       setSide(nextSide);
       setFlips((c) => c + 1);
       setIsFlipping(false);
+      setGlobalCoin((prev) =>
+        prev
+          ? {
+              heads: prev.heads + (nextSide === 'heads' ? 1 : 0),
+              tails: prev.tails + (nextSide === 'tails' ? 1 : 0),
+            }
+          : prev
+      );
+      void incrementGlobalStat(nextSide === 'heads' ? 'coin_heads' : 'coin_tails').then((val) => {
+        if (val !== null) {
+          setGlobalCoin((prev) =>
+            prev
+              ? { ...prev, [nextSide]: val }
+              : { heads: nextSide === 'heads' ? val : 0, tails: nextSide === 'tails' ? val : 0 }
+          );
+        }
+      });
     }, 520);
   };
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-4 bg-canvas text-center">
-      <div className="pt-1">
-        <div className="text-[10px] font-mono uppercase tracking-widest text-ink-muted">
-          {isRtl ? 'قرعة · ١ جنيه مصري' : 'CALL IT · 1 EGP COIN'}
+    <div className="flex-1 min-h-0 flex flex-col justify-between px-4 pt-2 pb-6 bg-canvas text-center">
+      <div>
+        <div dir="ltr" className="flex items-center justify-between gap-2">
+          <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="auto" />
+          <div className="text-[10px] font-mono uppercase tracking-widest text-ink-muted">
+            {isRtl ? 'قرعة · ١ جنيه مصري' : 'CALL IT · 1 EGP COIN'}
+          </div>
+          <span className="w-8 shrink-0" aria-hidden="true" />
         </div>
         <div className="text-base font-display font-bold text-ink mt-1">
           {isFlipping
@@ -109,6 +146,14 @@ export const CallItDemo: React.FC<CallItDemoProps> = ({ isRtl }) => {
             {isRtl ? `الرميات: ${flips}` : `Flips: ${flips}`}
           </span>
         </div>
+
+        {globalCoin && (
+          <p className="mt-2.5 text-[10px] font-mono text-ink-muted tabular-nums">
+            {isRtl
+              ? `عالمياً: ${globalCoin.heads.toLocaleString('en-US')} ملك · ${globalCoin.tails.toLocaleString('en-US')} كتابة`
+              : `Global: ${globalCoin.heads.toLocaleString('en-US')} Heads · ${globalCoin.tails.toLocaleString('en-US')} Tails`}
+          </p>
+        )}
       </div>
 
       {/* Locked Coins / Store CTA */}

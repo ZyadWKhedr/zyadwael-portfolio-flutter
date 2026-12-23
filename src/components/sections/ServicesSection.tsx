@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { RevealSection } from '@/components/ui/RevealSection';
 
@@ -77,28 +76,6 @@ export const ServicesSection: React.FC = () => {
                 </p>
               </div>
             ))}
-          </div>
-
-          {/* Bottom Divider & CTA */}
-          <div className="mt-12 md:mt-14 pt-8 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <h3 className="font-display font-semibold text-xl sm:text-2xl text-ink tracking-tight">
-                {isRtl ? 'لنتحدث عمّا تحتاجه.' : "Let's talk about what you need."}
-              </h3>
-              <p className="mt-1.5 text-sm text-ink-secondary leading-relaxed">
-                {isRtl
-                  ? 'لديك نطاق تطبيق أو منتج جاهز للتنفيذ؟ لنناقش خطوتك القادمة.'
-                  : "Have an app scope or product ready to build? Let's discuss your next step."}
-              </p>
-            </div>
-
-            <a
-              href="#contact"
-              className="btn-tactile touch-target inline-flex items-center gap-2.5 px-6 py-3 text-xs sm:text-sm font-semibold rounded-full bg-accent text-accent-fg hover:bg-accent-hover transition-colors self-start sm:self-auto shrink-0"
-            >
-              <span>{isRtl ? 'لنتحدث' : "Let's talk"}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </a>
           </div>
         </RevealSection>
       </div>

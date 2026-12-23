@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Wifi, Battery, ChevronLeft } from 'lucide-react';
+import { Wifi, Battery } from 'lucide-react';
 
 function getAlexandriaTime(): string {
   try {
@@ -16,6 +16,7 @@ function getAlexandriaTime(): string {
 
 interface PhoneFrameProps {
   hasOpenApp: boolean;
+  homeIndicatorTone?: 'light' | 'dark' | 'auto';
   isRtl: boolean;
   onHomePress: () => void;
   children: React.ReactNode;
@@ -23,6 +24,7 @@ interface PhoneFrameProps {
 
 export const PhoneFrame: React.FC<PhoneFrameProps> = ({
   hasOpenApp,
+  homeIndicatorTone = 'auto',
   isRtl,
   onHomePress,
   children,
@@ -37,6 +39,25 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
   }, []);
 
   const onHomeScreen = !hasOpenApp;
+
+  const statusTextClass =
+    onHomeScreen || homeIndicatorTone === 'light'
+      ? 'text-white/95'
+      : homeIndicatorTone === 'dark'
+        ? 'text-[#141518]'
+        : 'text-ink';
+
+  const statusBarBg =
+    !onHomeScreen && homeIndicatorTone === 'dark'
+      ? 'bg-[#F7F6F2]'
+      : 'bg-transparent';
+
+  const pillClass =
+    onHomeScreen || homeIndicatorTone === 'light'
+      ? 'bg-white/45 group-hover:bg-white/80'
+      : homeIndicatorTone === 'dark'
+        ? 'bg-black/30 group-hover:bg-black/55'
+        : 'bg-black/30 group-hover:bg-black/55 dark:bg-white/45 dark:group-hover:bg-white/80';
 
   return (
     <div className="w-full max-w-[336px] sm:max-w-[356px] mx-auto select-none">
@@ -66,9 +87,7 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
           {/* Status Bar + Dynamic Island */}
           <div
             dir="ltr"
-            className={`px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono font-semibold shrink-0 relative z-20 ${
-              onHomeScreen ? 'text-white/95' : 'text-ink'
-            }`}
+            className={`px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono font-semibold shrink-0 relative z-20 ${statusTextClass} ${statusBarBg}`}
           >
             <span className="tabular-nums w-11">{timeStr}</span>
 
@@ -91,40 +110,25 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
             </div>
           </div>
 
-          {/* Mobile Top Back Bar (when an app is open) */}
-          {hasOpenApp && (
-            <div className="lg:hidden px-4 py-1.5 border-b border-border-subtle bg-canvas/95 flex items-center shrink-0 relative z-20">
-              <button
-                type="button"
-                onClick={onHomePress}
-                className="ios-icon-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-elevated border border-border-strong text-[11px] font-semibold text-ink hover:bg-surface transition-colors"
-                aria-label={isRtl ? 'العودة إلى الشاشة الرئيسية' : 'Back to Home Screen'}
-              >
-                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-                <span>{isRtl ? 'الشاشة الرئيسية' : 'Home Screen'}</span>
-              </button>
-            </div>
-          )}
-
-          {/* Screen Viewport */}
+          {/* Screen Viewport (fills to bottom bezel edge; active apps pad pb-5 above indicator) */}
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">
             {children}
           </div>
 
-          {/* Persistent iOS Home Indicator Bar (120x4px) */}
-          <div className="h-5 shrink-0 flex items-center justify-center bg-transparent relative z-20">
+          {/* Persistent Always-Visible Clickable iOS Home Indicator Pill (120x4px) */}
+          <div className="pointer-events-none absolute bottom-1 inset-x-0 flex items-center justify-center z-30">
             {hasOpenApp ? (
               <button
                 type="button"
                 onClick={onHomePress}
-                className="group py-1 px-6 flex items-center justify-center focus:outline-none"
+                className="pointer-events-auto group py-1.5 px-6 flex items-center justify-center focus:outline-none"
                 aria-label={isRtl ? 'العودة إلى الشاشة الرئيسية' : 'Return to Home Screen'}
                 title={isRtl ? 'العودة للشاشة الرئيسية' : 'Back to Home Screen'}
               >
-                <span className="w-[120px] h-[4px] rounded-full bg-ink/45 group-hover:bg-ink transition-colors" />
+                <span className={`w-[120px] h-[4px] rounded-full transition-colors ${pillClass}`} />
               </button>
             ) : (
-              <span className="w-[120px] h-[4px] rounded-full bg-white/45" aria-hidden="true" />
+              <span className={`my-1.5 w-[120px] h-[4px] rounded-full ${pillClass}`} aria-hidden="true" />
             )}
           </div>
         </div>

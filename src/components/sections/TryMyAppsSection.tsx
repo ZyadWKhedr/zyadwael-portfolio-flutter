@@ -11,16 +11,28 @@ const TicTacToeDemo = lazy(() => import('@/components/showcase/TicTacToeDemo'));
 const ChessDemo = lazy(() => import('@/components/showcase/ChessDemo'));
 const AlexMetroDemo = lazy(() => import('@/components/showcase/AlexMetroDemo'));
 const CvAppDemo = lazy(() => import('@/components/showcase/CvAppDemo'));
+const Connect4Demo = lazy(() => import('@/components/showcase/Connect4Demo'));
+const MemoryMatchDemo = lazy(() => import('@/components/showcase/MemoryMatchDemo'));
 
 export const TryMyAppsSection: React.FC = () => {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
   const [activeApp, setActiveApp] = useState<MiniAppId | null>(null);
+  const [chessDarkMode, setChessDarkMode] = useState(false);
 
   const navigateToGames = () => {
     setActiveApp(null);
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const closeApp = () => setActiveApp(null);
+
+  const homeIndicatorTone: 'light' | 'dark' | 'auto' = (() => {
+    if (activeApp === null || activeApp === 'connect4' || activeApp === 'match') return 'light';
+    if (activeApp === 'tashkeel') return 'dark';
+    if (activeApp === 'chess') return chessDarkMode ? 'light' : 'dark';
+    return 'auto';
+  })();
 
   return (
     <section id="try-apps" className="scroll-mt-20 py-12 md:py-16 border-b border-border-subtle">
@@ -50,7 +62,7 @@ export const TryMyAppsSection: React.FC = () => {
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => setActiveApp(null)}
+                  onClick={closeApp}
                   className="btn-tactile touch-target inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-strong bg-surface hover:bg-elevated text-xs font-semibold text-ink transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
@@ -64,11 +76,12 @@ export const TryMyAppsSection: React.FC = () => {
           <div className="lg:col-span-7 flex justify-center lg:justify-end">
             <PhoneFrame
               hasOpenApp={activeApp !== null}
+              homeIndicatorTone={homeIndicatorTone}
               isRtl={isRtl}
-              onHomePress={() => setActiveApp(null)}
+              onHomePress={closeApp}
             >
               {activeApp === null ? (
-                <div key="home" className="flex-1 flex flex-col ios-home-enter">
+                <div key="home" className="flex-1 flex flex-col pb-5 ios-home-enter">
                   <PhoneHomeScreen isRtl={isRtl} onOpenApp={setActiveApp} />
                 </div>
               ) : (
@@ -80,14 +93,23 @@ export const TryMyAppsSection: React.FC = () => {
                       </div>
                     }
                   >
-                    {activeApp === 'call-it' && <CallItDemo isRtl={isRtl} />}
-                    {activeApp === 'tashkeel' && <TashkeelDemo isRtl={isRtl} />}
+                    {activeApp === 'call-it' && <CallItDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'tashkeel' && <TashkeelDemo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'xo' && (
-                      <TicTacToeDemo isRtl={isRtl} onNavigateGames={navigateToGames} />
+                      <TicTacToeDemo isRtl={isRtl} onBack={closeApp} onNavigateGames={navigateToGames} />
                     )}
-                    {activeApp === 'chess' && <ChessDemo isRtl={isRtl} />}
-                    {activeApp === 'alex-metro' && <AlexMetroDemo isRtl={isRtl} />}
-                    {activeApp === 'cv' && <CvAppDemo isRtl={isRtl} />}
+                    {activeApp === 'chess' && (
+                      <ChessDemo
+                        isRtl={isRtl}
+                        darkMode={chessDarkMode}
+                        onToggleDark={() => setChessDarkMode((d) => !d)}
+                        onBack={closeApp}
+                      />
+                    )}
+                    {activeApp === 'alex-metro' && <AlexMetroDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'cv' && <CvAppDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'connect4' && <Connect4Demo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'match' && <MemoryMatchDemo isRtl={isRtl} onBack={closeApp} />}
                   </Suspense>
                 </div>
               )}

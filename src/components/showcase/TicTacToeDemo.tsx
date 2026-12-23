@@ -5,18 +5,33 @@ import {
   getBestTicTacToeMove,
   type Board,
 } from '@/lib/ticTacToeAi';
+import { getGlobalStats, incrementGlobalStat } from '@/services/statsService';
+import { MiniAppBackButton } from './MiniAppBackButton';
 
 interface TicTacToeDemoProps {
   isRtl: boolean;
+  onBack: () => void;
   onNavigateGames: () => void;
 }
 
 export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
   isRtl,
+  onBack,
   onNavigateGames,
 }) => {
   const [board, setBoard] = useState<Board>(Array(9).fill(null));
   const [isAiThinking, setIsAiThinking] = useState(false);
+  const [globalWins, setGlobalWins] = useState<number | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void getGlobalStats().then((stats) => {
+      if (mounted && stats) setGlobalWins(stats.xo_user_wins);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const { winner, line } = checkTicTacToeWinner(board);
   const gameOver = winner !== null;
@@ -45,7 +60,16 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
     next[index] = 'X';
     setBoard(next);
 
-    if (!checkTicTacToeWinner(next).winner) {
+    const { winner: nextWinner } = checkTicTacToeWinner(next);
+    if (nextWinner === 'X') {
+      setGlobalWins((prev) => (prev !== null ? prev + 1 : prev));
+      void incrementGlobalStat('xo_user_wins').then((val) => {
+        if (val !== null) setGlobalWins(val);
+      });
+      return;
+    }
+
+    if (!nextWinner) {
       setIsAiThinking(true);
     }
   };
@@ -64,21 +88,29 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
   })();
 
   return (
-    <div className="flex-1 flex flex-col justify-between p-4 bg-canvas">
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
-            {isRtl ? 'إكس أو · مستوى صعب' : 'X / O · MINIMAX HARD AI'}
-          </div>
-          <div className="text-sm font-display font-bold text-ink mt-0.5">
-            {statusText}
+    <div className="flex-1 min-h-0 flex flex-col justify-between px-4 pt-2 pb-6 bg-canvas">
+      <div dir="ltr" className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="auto" />
+          <div className="min-w-0 text-start">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted truncate">
+              {isRtl ? 'إكس أو · مستوى صعب' : 'X / O · HARD AI'}
+            </div>
+            <div className="text-sm font-display font-bold text-ink leading-tight">
+              {statusText}
+            </div>
+            {globalWins !== null && (
+              <div className="text-[10px] font-mono text-ink-muted tabular-nums">
+                {isRtl ? `${globalWins.toLocaleString('en-US')} لاعب هزم هذا الذكاء` : `${globalWins.toLocaleString('en-US')} players beat this AI`}
+              </div>
+            )}
           </div>
         </div>
 
         <button
           type="button"
           onClick={resetGame}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface border border-border-strong text-[11px] font-medium text-ink hover:bg-elevated transition-colors"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface border border-border-strong text-[11px] font-medium text-ink hover:bg-elevated transition-colors shrink-0"
         >
           <RotateCcw className="w-3 h-3" />
           <span>{isRtl ? 'إعادة' : 'Play again'}</span>

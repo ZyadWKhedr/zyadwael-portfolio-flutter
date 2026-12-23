@@ -1,6 +1,7 @@
 import React from 'react';
 import { FileDown, Mail, ExternalLink } from 'lucide-react';
 import experienceData from '@/data/experience.json';
+import { MiniAppBackButton } from './MiniAppBackButton';
 
 const CV_URL =
   'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMgi/view?usp=drive_link';
@@ -8,6 +9,7 @@ const EMAIL = 'ziad.w.khedr@gmail.com';
 
 interface CvAppDemoProps {
   isRtl: boolean;
+  onBack: () => void;
 }
 
 const CORE_SKILLS = [
@@ -23,19 +25,22 @@ const CORE_SKILLS = [
   'OpenStreetMap',
 ];
 
-export const CvAppDemo: React.FC<CvAppDemoProps> = ({ isRtl }) => {
+export const CvAppDemo: React.FC<CvAppDemoProps> = ({ isRtl, onBack }) => {
   const { jobs, education } = experienceData;
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col justify-between p-3 bg-[#ECECE8] dark:bg-[#111316] text-[#111111] dark:text-[#F2F2EE] text-start">
-      {/* QuickLook File Name Bar */}
-      <div className="flex items-center justify-between px-1 pb-2 text-[10px] font-mono opacity-70 shrink-0" dir="ltr">
-        <span className="truncate">CV_Zyad_Wael.pdf</span>
+    <div className="flex-1 min-h-0 flex flex-col justify-between px-3 pt-2 pb-6 bg-[#ECECE8] dark:bg-[#111316] text-[#111111] dark:text-[#F2F2EE] text-start">
+      {/* QuickLook Header with top-left Back button */}
+      <div className="flex items-center justify-between gap-2 pb-2 text-[10px] font-mono shrink-0" dir="ltr">
+        <div className="flex items-center gap-2 min-w-0">
+          <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="auto" />
+          <span className="truncate opacity-75">CV_Zyad_Wael.pdf</span>
+        </div>
         <a
           href={CV_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 hover:opacity-100 underline underline-offset-2 shrink-0"
+          className="inline-flex items-center gap-1 opacity-75 hover:opacity-100 underline underline-offset-2 shrink-0"
         >
           <span>PDF</span>
           <ExternalLink className="w-2.5 h-2.5" />
