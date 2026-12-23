@@ -10,7 +10,7 @@ const TashkeelDemo = lazy(() => import('@/components/showcase/TashkeelDemo'));
 const TicTacToeDemo = lazy(() => import('@/components/showcase/TicTacToeDemo'));
 const ChessDemo = lazy(() => import('@/components/showcase/ChessDemo'));
 const AlexMetroDemo = lazy(() => import('@/components/showcase/AlexMetroDemo'));
-const AboutAppDemo = lazy(() => import('@/components/showcase/AboutAppDemo'));
+const CvAppDemo = lazy(() => import('@/components/showcase/CvAppDemo'));
 
 export const TryMyAppsSection: React.FC = () => {
   const { i18n } = useTranslation();
@@ -87,7 +87,7 @@ export const TryMyAppsSection: React.FC = () => {
                     )}
                     {activeApp === 'chess' && <ChessDemo isRtl={isRtl} />}
                     {activeApp === 'alex-metro' && <AlexMetroDemo isRtl={isRtl} />}
-                    {activeApp === 'about' && <AboutAppDemo isRtl={isRtl} />}
+                    {activeApp === 'cv' && <CvAppDemo isRtl={isRtl} />}
                   </Suspense>
                 </div>
               )}

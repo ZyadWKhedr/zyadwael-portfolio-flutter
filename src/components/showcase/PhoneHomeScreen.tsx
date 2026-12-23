@@ -1,10 +1,10 @@
 import React from 'react';
-import { Github, Linkedin, Mail, Settings } from 'lucide-react';
+import { Github, Linkedin, Mail, FileText } from 'lucide-react';
 import egpHeads from '@/assets/egp-heads.webp';
 import { getAssetUrl } from '@/lib/utils';
 import { AlexandriaWidget } from './AlexandriaWidget';
 
-export type MiniAppId = 'call-it' | 'tashkeel' | 'xo' | 'chess' | 'alex-metro' | 'about';
+export type MiniAppId = 'call-it' | 'tashkeel' | 'xo' | 'chess' | 'alex-metro' | 'cv';
 
 interface PhoneHomeScreenProps {
   isRtl: boolean;
@@ -47,9 +47,10 @@ const AlexMetroIcon: React.FC = () => (
   </div>
 );
 
-const AboutIcon: React.FC = () => (
-  <div className={`${SQUIRCLE_BASE} bg-gradient-to-br from-[#1B3D47] via-[#122A32] to-[#0A181E] flex items-center justify-center text-white/95`} aria-hidden="true">
-    <Settings className="w-7 h-7 stroke-[1.75]" />
+const CvIcon: React.FC = () => (
+  <div className={`${SQUIRCLE_BASE} bg-gradient-to-b from-[#FAF9F5] to-[#E5E3DA] flex flex-col items-center justify-center text-[#141518]`} aria-hidden="true">
+    <FileText className="w-6 h-6 stroke-[1.9]" />
+    <span className="text-[8px] font-mono font-bold tracking-wider mt-0.5 leading-none">CV</span>
   </div>
 );
 
@@ -60,7 +61,7 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
     { id: 'xo', labelEn: 'X / O', labelAr: 'إكس أو', icon: <XoIcon /> },
     { id: 'chess', labelEn: 'Chess', labelAr: 'الشطرنج', icon: <ChessIcon /> },
     { id: 'alex-metro', labelEn: 'Alex Metro', labelAr: 'مترو إسكندرية', icon: <AlexMetroIcon /> },
-    { id: 'about', labelEn: 'About', labelAr: 'نبذة عني', icon: <AboutIcon /> },
+    { id: 'cv', labelEn: 'CV', labelAr: 'السيرة', icon: <CvIcon /> },
   ];
 
   const scrollToContact = () => {
