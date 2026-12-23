@@ -18,10 +18,10 @@ export interface FeaturedProjectItem {
   technologies: string[];
   icon?: string;
   screenshots: string[];
-  mockType?: 'call-it';
   links: {
     appStore?: string;
     playStore?: string;
+    playStoreComingSoon?: boolean;
     productPage?: string;
   };
 }
@@ -70,38 +70,8 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
     },
   },
   {
-    id: 'call-it',
-    number: '02',
-    title: 'Call It: Coin Flip & Toss',
-    arabicTitle: 'قرعة: رمي العملة',
-    categoryEn: 'Decision utility · Flutter',
-    categoryAr: 'أداة اتخاذ القرار · Flutter',
-    descEn:
-      'A minimalist coin-toss and quick decision app built for instant, tactile heads-or-tails calls with smooth spring physics, haptic feedback, and session flip history.',
-    descAr:
-      'تطبيق بسيط لرمي العملة وحسم القرارات السريعة بفيزياء حركة سلسة، ونبضات لمسية دقيقة، وسجل لنتائج الجلسة.',
-    caseStudy: {
-      problemEn:
-        'Most coin-flip apps are cluttered with intrusive ads and sluggish UI when all you want is an instant, fair toss.',
-      problemAr:
-        'معظم تطبيقات رمي العملة مزدحمة بالإعلانات والواجهات البطيئة عندما تحتاج فقط إلى قرعة فورية وعادلة.',
-      builtEn:
-        'Built a lightweight Flutter decision utility with custom 3D flip curves, tactile haptic cues, streak tracking, and clean light/dark themes.',
-      builtAr:
-        'طوّرت أداة فلاتر خفيفة بحركات دوران ثلاثية الأبعاد مخصصة، وتنبيهات لمسية، وتتبع النتائج، ودعم الوضعين الفاتح والداكن.',
-      outcomeEn:
-        'Designed and built as a fast, zero-clutter everyday utility.',
-      outcomeAr:
-        'صُمّم وبُني كأداة سريعة وخالية من التعقيد للاستخدام اليومي.',
-    },
-    technologies: ['Flutter', 'Dart', 'Custom Animations', 'Haptics'],
-    screenshots: [],
-    mockType: 'call-it',
-    links: {},
-  },
-  {
     id: 'tashkeel',
-    number: '03',
+    number: '02',
     title: 'Tashkeel',
     arabicTitle: 'تَشْكِيل',
     categoryEn: 'Arabic diacritization · iOS & iPadOS',
@@ -139,7 +109,7 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   },
   {
     id: 'ufuq',
-    number: '04',
+    number: '03',
     title: 'Ufuq',
     arabicTitle: 'أُفُق',
     categoryEn: 'Islamic companion · iOS & Android',
@@ -180,6 +150,45 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
       appStore: 'https://apps.apple.com/id/app/ufuq/id6821979552',
       playStore: 'https://play.google.com/store/apps/details?id=com.ziad.ufuq',
       productPage: '/ufuq/',
+    },
+  },
+  {
+    id: 'alex-metro',
+    number: '04',
+    title: 'Alex Metro',
+    arabicTitle: 'مترو الإسكندرية',
+    categoryEn: 'Transit & maps · iOS (Android coming soon)',
+    categoryAr: 'النقل والخرائط · iOS (Android قريباً)',
+    descEn:
+      'An offline-first commuter guide for Alexandria Metro Phase 1, covering 20 stations along the 21.7 km Abu Qir to Misr Station line with interactive schematic and street maps, route planning, station guides, and emergency transit contacts.',
+    descAr:
+      'دليل تنقل يعمل دون اتصال بالإنترنت للمرحلة الأولى من مترو الإسكندرية، يغطي ٢٠ محطة على امتداد ٢١.٧ كم من أبو قير إلى محطة مصر مع خرائط تخطيطية وخرائط شوارع تفاعلية ومخطط رحلات وأرقام طوارئ النقل.',
+    caseStudy: {
+      problemEn:
+        'Commuters needed a fast, bilingual transit companion for the upcoming Alexandria Metro line that works completely offline without accounts or clutter.',
+      problemAr:
+        'احتاج الركاب إلى رفيق تنقل سريع وثنائي اللغة لمشروع مترو الإسكندرية يعمل بالكامل دون إنترنت ودون حسابات أو مشتتات.',
+      builtEn:
+        'Engineered dual interactive schematic and OpenStreetMap street views, offline station-to-station route planning, static JSON config for future fare updates, bilingual English/Arabic RTL support, and light/dark themes.',
+      builtAr:
+        'طوّرت عرضين تفاعليين للمخطط التخطيطي وخريطة الشوارع عبر OpenStreetMap، وحساب المسار بين المحطات دون إنترنت، وإعدادات JSON ثابتة لتحديثات الأسعار المستقبلية، مع دعم العربية والإنجليزية والوضعين الفاتح والداكن.',
+      outcomeEn:
+        'Accepted and live on the Apple App Store (com.alexmetro.app); Google Play release coming soon.',
+      outcomeAr:
+        'معتمد ومنشور على متجر App Store (com.alexmetro.app)، وإصدار Google Play قادم قريباً.',
+    },
+    technologies: ['Flutter', 'Dart', 'OpenStreetMap', 'Offline-First', 'Bilingual RTL', 'JSON Config'],
+    icon: 'assets/images/projects/alex-metro/alex-metro-icon.jpg',
+    screenshots: [
+      'assets/images/projects/alex-metro/alex-metro-screen-2.jpg',
+      'assets/images/projects/alex-metro/alex-metro-screen-4.jpg',
+      'assets/images/projects/alex-metro/alex-metro-screen-3.jpg',
+      'assets/images/projects/alex-metro/alex-metro-screen-5.jpg',
+      'assets/images/projects/alex-metro/alex-metro-screen-1.jpg',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/eg/app/alex-metro/id6842909421',
+      playStoreComingSoon: true,
     },
   },
 ];

@@ -61,14 +61,36 @@ export const AiAssistant: React.FC = () => {
     const query = (queryText || input).trim();
     if (!query || isLoading) return;
 
+    const historySnapshot = messages;
     const userMessage: AssistantMessage = { role: 'user', content: query };
-    const nextHistory = [...messages, userMessage];
-    setMessages(nextHistory);
+    setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
 
-    const result = await queryAssistant(query, messages, isArabic);
-    setMessages((prev) => [...prev, { role: 'assistant', content: result.reply }]);
+    let streamedIntoBubble = false;
+
+    const result = await queryAssistant(query, historySnapshot, isArabic, (partial) => {
+      if (!partial) return;
+      setIsLoading(false);
+      setMessages((prev) => {
+        if (!streamedIntoBubble) {
+          streamedIntoBubble = true;
+          return [...prev, { role: 'assistant', content: partial }];
+        }
+        const next = [...prev];
+        next[next.length - 1] = { role: 'assistant', content: partial };
+        return next;
+      });
+    });
+
+    setMessages((prev) => {
+      if (streamedIntoBubble) {
+        const next = [...prev];
+        next[next.length - 1] = { role: 'assistant', content: result.reply };
+        return next;
+      }
+      return [...prev, { role: 'assistant', content: result.reply }];
+    });
     setIsLoading(false);
 
     if (result.action === 'open_contact') {

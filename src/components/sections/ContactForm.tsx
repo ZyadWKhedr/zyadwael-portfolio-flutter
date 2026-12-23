@@ -9,10 +9,10 @@ interface ContactFormProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-0 py-2.5 rounded-none border-0 border-b border-[#111111]/30 bg-transparent text-[#111111] placeholder:text-[#111111]/50 text-sm font-sans focus:outline-none focus:border-[#111111] transition-colors disabled:opacity-50 text-start';
+  'w-full rounded-[10px] px-[14px] py-[12px] border text-sm font-sans transition-colors focus:outline-none disabled:opacity-50 text-start bg-white/[0.06] border-white/[0.14] text-[#F7F7F5] placeholder:text-white/[0.45] focus:border-white/75 focus-visible:outline-white dark:bg-white dark:border-black/[0.14] dark:text-[#111111] dark:placeholder:text-black/[0.45] dark:focus:border-[#111111] dark:focus-visible:outline-[#111111]';
 
 const LABEL_CLASS =
-  'block text-[11px] font-mono uppercase tracking-wider text-[#111111]/75 mb-1 text-start';
+  'block text-[11px] font-mono uppercase tracking-wider text-[#F7F7F5]/75 dark:text-[#111111]/75 mb-1.5 text-start';
 
 export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
   const { t } = useTranslation();
@@ -72,14 +72,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
   if (submitStatus === 'success') {
     return (
       <div className="py-8 text-center space-y-4">
-        <div className="w-11 h-11 rounded-full bg-[#111111] text-[#FAFAFA] flex items-center justify-center mx-auto">
+        <div className="w-11 h-11 rounded-full bg-[#F7F7F5] text-[#141414] dark:bg-[#111111] dark:text-[#FAFAFA] flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="font-display font-bold text-lg text-[#111111]">
+          <h3 className="font-display font-bold text-lg text-[#F7F7F5] dark:text-[#111111]">
             {t('contact.successTitle', 'Message sent successfully')}
           </h3>
-          <p className="text-xs text-[#111111]/80 mt-1.5 max-w-sm mx-auto leading-relaxed">
+          <p className="text-xs text-[#F7F7F5]/75 dark:text-[#111111]/80 mt-1.5 max-w-sm mx-auto leading-relaxed">
             {t(
               'contact.successText',
               "Thank you for reaching out. Your message has been delivered to Zyad's inbox, and he will respond within 24–48 hours."
@@ -89,7 +89,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
         <button
           type="button"
           onClick={() => setSubmitStatus('idle')}
-          className="px-5 py-2.5 text-xs font-semibold rounded-full border border-[#111111]/40 text-[#111111] hover:bg-[#111111]/10 transition-colors"
+          className="px-5 py-2.5 text-xs font-semibold rounded-full border border-white/25 text-[#F7F7F5] hover:bg-white/10 dark:border-black/25 dark:text-[#111111] dark:hover:bg-black/5 transition-colors"
         >
           {t('contact.sendAnother', 'Send another message')}
         </button>
@@ -98,13 +98,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website-trap">Website</label>
         <input id="website-trap" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="contact-name" className={LABEL_CLASS}>
             {t('contact.nameLabel', 'Your Name')} <span aria-hidden="true">*</span>
@@ -146,7 +146,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
         <textarea
           id="contact-message"
           required
-          rows={3}
+          rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={t('contact.messagePlaceholder', 'Project scope, timeline, or question...')}
@@ -156,7 +156,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
       </div>
 
       {submitStatus === 'error' && (
-        <div className="p-3 rounded-xl bg-[#111111]/10 border border-[#111111]/25 text-xs text-[#111111] flex items-start gap-2.5">
+        <div className="p-3 rounded-[10px] bg-red-500/15 border border-red-400/30 text-xs text-[#FCA5A5] dark:bg-red-500/10 dark:border-red-600/25 dark:text-[#991B1B] flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <div className="space-y-1 text-start">
             <div>{errorMessage || t('contact.failed', 'Failed to send message.')}</div>
@@ -171,7 +171,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ recipientEmail }) => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="touch-target inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full bg-[#111111] text-[#FAFAFA] hover:bg-[#27272A] text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-tactile touch-target inline-flex items-center justify-center gap-2 py-3.5 px-7 rounded-full bg-[#F7F7F5] text-[#141414] hover:bg-white dark:bg-[#111111] dark:text-[#FAFAFA] dark:hover:bg-[#27272A] text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>

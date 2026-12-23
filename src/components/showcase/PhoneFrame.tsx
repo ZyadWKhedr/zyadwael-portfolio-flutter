@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Wifi, Battery } from 'lucide-react';
+import { Wifi, Battery, ChevronLeft } from 'lucide-react';
 
 function getAlexandriaTime(): string {
   try {
@@ -90,6 +90,21 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
               <Battery className="w-3.5 h-3.5" aria-hidden="true" />
             </div>
           </div>
+
+          {/* Mobile Top Back Bar (when an app is open) */}
+          {hasOpenApp && (
+            <div className="lg:hidden px-4 py-1.5 border-b border-border-subtle bg-canvas/95 flex items-center shrink-0 relative z-20">
+              <button
+                type="button"
+                onClick={onHomePress}
+                className="ios-icon-press inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-elevated border border-border-strong text-[11px] font-semibold text-ink hover:bg-surface transition-colors"
+                aria-label={isRtl ? 'العودة إلى الشاشة الرئيسية' : 'Back to Home Screen'}
+              >
+                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
+                <span>{isRtl ? 'الشاشة الرئيسية' : 'Home Screen'}</span>
+              </button>
+            </div>
+          )}
 
           {/* Screen Viewport */}
           <div className="flex-1 min-h-0 flex flex-col overflow-hidden relative">

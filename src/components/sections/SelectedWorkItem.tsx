@@ -1,10 +1,9 @@
 import React from 'react';
-import { Apple, Play, ArrowUpRight, Coins } from 'lucide-react';
+import { Apple, Play, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getAssetUrl } from '@/lib/utils';
 import { RevealSection } from '@/components/ui/RevealSection';
 import type { FeaturedProjectItem } from '@/data/soloProjects';
-import { CallItMockup } from './CallItMockup';
 import { ScreenshotCarousel } from './ScreenshotCarousel';
 
 interface SelectedWorkItemProps {
@@ -29,7 +28,7 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
         </div>
 
         <div className="flex items-center gap-3.5">
-          {project.icon ? (
+          {project.icon && (
             <div className="w-12 h-12 rounded-xl overflow-hidden bg-surface border border-border-strong p-1 shrink-0 flex items-center justify-center">
               <img
                 src={getAssetUrl(project.icon)}
@@ -39,10 +38,6 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
                 className="w-full h-full object-contain rounded-lg"
                 loading="lazy"
               />
-            </div>
-          ) : (
-            <div className="w-12 h-12 rounded-xl bg-elevated border border-border-strong shrink-0 flex items-center justify-center text-ink">
-              <Coins className="w-5 h-5" />
             </div>
           )}
           <h3 className="text-2xl sm:text-3xl font-bold font-display text-ink">
@@ -77,7 +72,7 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
           ))}
         </div>
 
-        {(project.links.appStore || project.links.playStore || project.links.productPage) && (
+        {(project.links.appStore || project.links.playStore || project.links.playStoreComingSoon || project.links.productPage) && (
           <div className="pt-2 flex flex-wrap items-center gap-3">
             {project.links.appStore && (
               <a
@@ -101,6 +96,15 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
                 <span>Google Play</span>
               </a>
             )}
+            {!project.links.playStore && project.links.playStoreComingSoon && (
+              <span
+                aria-disabled="true"
+                className="touch-target inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-elevated border border-border-subtle text-ink-muted opacity-70 cursor-not-allowed select-none"
+              >
+                <Play className="w-3.5 h-3.5" />
+                <span>{isRtl ? 'Google Play · قريباً' : 'Google Play · Coming soon'}</span>
+              </span>
+            )}
             {project.links.productPage && (
               <Link
                 to={project.links.productPage}
@@ -115,17 +119,11 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
       </div>
 
       <div className={`lg:col-span-6 min-w-0 w-full ${isReversed ? 'order-2 lg:order-1' : 'order-2'}`}>
-        {project.mockType === 'call-it' ? (
-          <div className="flex justify-start">
-            <CallItMockup isRtl={isRtl} />
-          </div>
-        ) : (
-          <ScreenshotCarousel
-            screenshots={project.screenshots}
-            title={project.title}
-            variant="featured"
-          />
-        )}
+        <ScreenshotCarousel
+          screenshots={project.screenshots}
+          title={project.title}
+          variant="featured"
+        />
       </div>
       </article>
     </RevealSection>

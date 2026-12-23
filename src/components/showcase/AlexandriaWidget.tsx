@@ -66,7 +66,7 @@ export const AlexandriaWidget: React.FC<AlexandriaWidgetProps> = ({ isRtl }) => 
       <div className="pt-2 border-t border-white/10 flex items-center gap-2 text-[11px] text-white/85">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
         <span className="truncate">
-          {isRtl ? 'الإسكندرية، مصر · متاح للعمل' : 'Alexandria, Egypt · Open for work'}
+          {isRtl ? 'متاح لمشاريع Flutter وتطبيقات الموبايل' : 'Available for Flutter & mobile projects'}
         </span>
       </div>
     </div>
