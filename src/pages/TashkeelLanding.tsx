@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   Apple,
   ShieldCheck,
@@ -181,8 +181,12 @@ export const TashkeelLanding: React.FC = () => {
   const [isVocalizedView, setIsVocalizedView] = useState(true);
   const [copiedText, setCopiedText] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [demoNonce, setDemoNonce] = useState(0);
   const [activeImageModal, setActiveImageModal] = useState<{ src: string; caption: string } | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+  const heroParallaxY = useTransform(scrollYProgress, [0, 0.3], [0, -24]);
 
   const isRtl = lang === 'ar';
 
@@ -220,6 +224,13 @@ export const TashkeelLanding: React.FC = () => {
       dir={isRtl ? 'rtl' : 'ltr'}
       className="min-h-screen bg-[#FBFBFA] text-[#1C1D1B] font-sans antialiased selection:bg-[#1E5E3A] selection:text-white"
     >
+      {/* Top Scroll Progress Bar */}
+      {!shouldReduceMotion && (
+        <motion.div
+          style={{ scaleX }}
+          className="fixed top-0 left-0 right-0 h-[3px] bg-[#1E5E3A] origin-left z-50 pointer-events-none"
+        />
+      )}
       {/* ========================================================================= */}
       {/* TOP NAVIGATION BAR */}
       {/* ========================================================================= */}
@@ -303,37 +314,64 @@ export const TashkeelLanding: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Text & Positioning Column (7 cols) */}
-            <div className="lg:col-span-7 space-y-6 text-start">
+            <motion.div
+              className="lg:col-span-7 space-y-6 text-start"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
               {/* Editorial Pill */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#1E5E3A] shadow-xs">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E7E5E0] text-xs font-mono text-[#1E5E3A] shadow-xs"
+              >
                 <span className="w-2 h-2 rounded-full bg-[#1E5E3A] animate-pulse" />
                 <span>SHAKKALA-V3 · ONNX RUNTIME · 100% OFFLINE</span>
-              </div>
+              </motion.div>
 
               {/* Bilingual Dual Headlines */}
-              <div className="space-y-2">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.12 }}
+                className="space-y-2"
+              >
                 <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#1C1D1B] leading-[1.15] tracking-tight">
                   {isRtl ? 'لِلْعَرَبِيَّةِ جَمَالُهَا بِحَرَكَاتِهَا.' : 'Arabic deserves its full expression.'}
                 </h1>
                 <p className="text-xl sm:text-2xl font-serif text-[#78716C] tracking-normal font-normal">
                   {isRtl ? 'Arabic deserves its full expression.' : 'لِلْعَرَبِيَّةِ جَمَالُهَا بِحَرَكَاتِهَا.'}
                 </p>
-              </div>
+              </motion.div>
 
               {/* Core Positioning */}
-              <p className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl">
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                className="text-base sm:text-lg text-[#57534E] leading-relaxed max-w-xl"
+              >
                 {isRtl
                   ? 'تشكيل النصوص العربية بالذكاء الاصطناعي على جهازك. يعمل بدون إنترنت بالكامل، بدون رفع للبيانات، وبخصوصية تامة. كلماتك ملكك وحدك.'
                   : 'Arabic diacritization powered by on-device AI. No internet. No uploads. Your text stays yours.'}
-              </p>
+              </motion.p>
 
               {/* Hero Call to Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
-                <a
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.24 }}
+                className="pt-2 flex flex-wrap items-center gap-4"
+              >
+                <motion.a
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[#1E5E3A] text-white hover:bg-[#16482C] font-semibold text-sm shadow-md hover:shadow-lg active:scale-[0.98] transition-all"
+                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[#1E5E3A] text-white hover:bg-[#16482C] font-semibold text-sm shadow-md hover:shadow-lg transition-all"
                 >
                   <Apple className="w-5 h-5 fill-current" />
                   <div className="text-start">
@@ -342,19 +380,26 @@ export const TashkeelLanding: React.FC = () => {
                     </div>
                     <div className="text-base font-bold leading-tight">App Store</div>
                   </div>
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   href="#demo"
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white border border-[#E7E5E0] text-[#1C1D1B] hover:bg-[#F3F2EE] hover:border-[#D6D3CB] font-semibold text-sm transition-all"
                 >
                   <span>{isRtl ? 'جرّب التشكيل الآن' : 'See how it works'}</span>
                   {isRtl ? <ArrowLeft className="w-4 h-4 text-[#78716C]" /> : <ArrowRight className="w-4 h-4 text-[#78716C]" />}
-                </a>
-              </div>
+                </motion.a>
+              </motion.div>
 
               {/* Key Trust Signals */}
-              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-[#78716C]">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.45, delay: 0.3 }}
+                className="pt-4 flex flex-wrap items-center gap-6 text-xs text-[#78716C]"
+              >
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#1E5E3A]" />
                   <span>{isRtl ? 'أوفلاين بالكامل' : '100% Offline'}</span>
@@ -367,15 +412,16 @@ export const TashkeelLanding: React.FC = () => {
                   <Zap className="w-4 h-4 text-[#1E5E3A]" />
                   <span>{isRtl ? 'بدون اشتراك أو إعلانات' : 'No Subscriptions or Ads'}</span>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Visual Device Column (5 cols) */}
             <motion.div
               className="lg:col-span-5 flex justify-center"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+              style={shouldReduceMotion ? undefined : { y: heroParallaxY }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
                 <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E7E5E0] shadow-2xl group">
@@ -510,23 +556,42 @@ export const TashkeelLanding: React.FC = () => {
               </button>
             </div>
 
-            {/* Display Passage Area */}
-            <div className="min-h-[140px] flex items-center justify-center p-6 bg-white rounded-xl border border-[#E7E5E0] shadow-inner overflow-hidden">
+            {/* Display Passage Area with Word-by-Word Diacritization Animation */}
+            <div className="min-h-[150px] flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-[#E7E5E0] shadow-inner overflow-hidden gap-4">
               <AnimatePresence mode="wait">
                 <motion.p
-                  key={`${selectedExampleIndex}-${isVocalizedView ? 'voc' : 'raw'}`}
+                  key={`${selectedExampleIndex}-${isVocalizedView ? 'voc' : 'raw'}-${demoNonce}`}
                   dir="rtl"
-                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className={`text-xl sm:text-2xl md:text-3xl font-serif text-center leading-[2] sm:leading-[2.2] ${
+                  className={`text-xl sm:text-2xl md:text-3xl font-serif text-center leading-[2] sm:leading-[2.2] flex flex-wrap justify-center gap-x-2 ${
                     isVocalizedView ? 'text-[#1E5E3A]' : 'text-[#57534E]'
                   }`}
                 >
-                  {isVocalizedView ? currentExample.diacritized : currentExample.raw}
+                  {(isVocalizedView ? currentExample.diacritized : currentExample.raw)
+                    .split(' ')
+                    .map((word, wIdx) => (
+                      <motion.span
+                        key={`${wIdx}-${word}`}
+                        initial={shouldReduceMotion ? false : { opacity: 0, y: isVocalizedView ? 8 : 0, filter: isVocalizedView ? 'blur(2px)' : 'none' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        transition={{ duration: 0.28, delay: shouldReduceMotion ? 0 : wIdx * 0.055, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
                 </motion.p>
               </AnimatePresence>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setIsVocalizedView(true);
+                  setDemoNonce((n) => n + 1);
+                }}
+                className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#1E5E3A] hover:underline"
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>{isRtl ? 'إعادة تشغيل التشكيل التدريجي' : 'Replay word-by-word vocalization'}</span>
+              </button>
             </div>
 
             {/* Sub-Card Technical Footnote */}
@@ -648,7 +713,11 @@ export const TashkeelLanding: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <motion.div
+              {...revealProps(0)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/[0.08] transition-colors"
+            >
               <Cpu className="w-6 h-6 text-emerald-400" />
               <h3 className="font-bold text-base text-white">
                 {isRtl ? 'نموذج محلي مدمج' : 'Embedded On-Device Model'}
@@ -658,9 +727,13 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'نموذج Shakkala v3 مدمج بالكامل داخل حزمة التطبيق بحجم مدروس لا يتجاوز 69 ميجابايت.'
                   : 'Shakkala v3 model is bundled inside the app binary (~68.7MB) and runs using ONNX.'}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <motion.div
+              {...revealProps(0.08)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/[0.08] transition-colors"
+            >
               <WifiOff className="w-6 h-6 text-emerald-400" />
               <h3 className="font-bold text-base text-white">
                 {isRtl ? 'بدون إنترنت' : 'Zero Network Requests'}
@@ -670,9 +743,13 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'لا يرسل التطبيق أي طلبات شبكة أثناء المعالجة، ويعمل بكفاءة كاملة في وضع الطيران.'
                   : 'The app initiates zero outbound HTTP requests for text processing, working seamlessly in airplane mode.'}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <motion.div
+              {...revealProps(0.16)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/[0.08] transition-colors"
+            >
               <Lock className="w-6 h-6 text-emerald-400" />
               <h3 className="font-bold text-base text-white">
                 {isRtl ? 'بدون حسابات أو تسجيل' : 'Zero Account Requirement'}
@@ -682,9 +759,13 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'لا نطلب بريدك الإلكتروني، لا تسجيل دخول، ولا جمع لأي ملفات تعريف ارتباط أو تتبّع.'
                   : 'No account creation, no email signups, and zero user telemetry or behavioral tracking.'}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+            <motion.div
+              {...revealProps(0.24)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-3 hover:bg-white/[0.08] transition-colors"
+            >
               <History className="w-6 h-6 text-emerald-400" />
               <h3 className="font-bold text-base text-white">
                 {isRtl ? 'حفظ محلي آمن' : 'Encrypted Local Storage'}
@@ -694,7 +775,7 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'تُحفظ نصوص السجل على مساحة التخزين الداخلية لهاتفك فقط، ولا يمكن لأي طرف ثالث الوصول إليها.'
                   : 'All diacritization history is saved strictly to your local device sandbox and never synchronized externally.'}
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -741,80 +822,92 @@ export const TashkeelLanding: React.FC = () => {
             })}
           </div>
 
-          {/* Active Screen Spread */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FBFBFA] rounded-3xl p-6 sm:p-10 border border-[#E7E5E0]">
-            {/* Description (7 cols) */}
-            <div className="lg:col-span-7 space-y-4 text-start">
-              <span className="text-xs font-mono font-semibold text-[#1E5E3A] px-2.5 py-1 rounded bg-[#EBF4EF]">
-                SCREEN 0{activeSlideIndex + 1} / 04
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#1C1D1B] tracking-tight">
-                {isRtl ? activeSlide.headlineAr : activeSlide.headlineEn}
-              </h3>
-              <p className="text-base text-[#57534E] leading-relaxed max-w-lg">
-                {isRtl ? activeSlide.descAr : activeSlide.descEn}
-              </p>
-              <div className="pt-4 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setActiveSlideIndex((prev) => (prev > 0 ? prev - 1 : SHOWCASE_SLIDES.length - 1))}
-                  className="p-2.5 rounded-lg border border-[#E7E5E0] bg-white text-[#1C1D1B] hover:bg-[#F3F2EE] transition-all"
-                  aria-label="Previous screenshot"
+          {/* Interactive 4-Screen Gallery Grid (no giant empty box) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+            {SHOWCASE_SLIDES.map((slide, idx) => {
+              const isActive = activeSlideIndex === idx;
+              return (
+                <motion.div
+                  key={slide.id}
+                  {...revealProps(idx * 0.07)}
+                  whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                  onClick={() => setActiveSlideIndex(idx)}
+                  className={`relative rounded-2xl overflow-hidden bg-white cursor-pointer transition-all group ${
+                    isActive
+                      ? 'ring-2 ring-[#1E5E3A] shadow-xl scale-[1.01]'
+                      : 'border border-[#E7E5E0] opacity-85 hover:opacity-100 shadow-sm'
+                  }`}
                 >
-                  <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveSlideIndex((prev) => (prev < SHOWCASE_SLIDES.length - 1 ? prev + 1 : 0))}
-                  className="p-2.5 rounded-lg border border-[#E7E5E0] bg-white text-[#1C1D1B] hover:bg-[#F3F2EE] transition-all"
-                  aria-label="Next screenshot"
-                >
-                  <ArrowLeft className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
-                </button>
-              </div>
-            </div>
-
-            {/* Clean App Store Screenshot (5 cols) */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-[260px] sm:max-w-[280px]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSlide.id}
-                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
-                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative rounded-2xl overflow-hidden bg-white border border-[#E7E5E0] shadow-xl group"
+                  <img
+                    src={getAssetUrl(slide.image)}
+                    alt={isRtl ? slide.tabTitleAr : slide.tabTitleEn}
+                    width={280}
+                    height={606}
+                    loading="lazy"
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveSlideIndex(idx);
+                      setActiveImageModal({
+                        src: getAssetUrl(slide.image),
+                        caption: isRtl ? slide.tabTitleAr : slide.tabTitleEn,
+                      });
+                    }}
+                    className="absolute bottom-2.5 right-2.5 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
+                    aria-label="Enlarge Screenshot"
                   >
-                    <img
-                      src={getAssetUrl(activeSlide.image)}
-                      alt={isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn}
-                      width={280}
-                      height={606}
-                      className="w-full h-auto block cursor-pointer group-hover:scale-[1.02] transition-transform duration-300"
-                      onClick={() =>
-                        setActiveImageModal({
-                          src: getAssetUrl(activeSlide.image),
-                          caption: isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn,
-                        })
-                      }
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveImageModal({
-                          src: getAssetUrl(activeSlide.image),
-                          caption: isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn,
-                        })
-                      }
-                      className="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
-                      aria-label="Enlarge Screenshot"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </button>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Active Screen Caption Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FBFBFA] rounded-2xl p-5 sm:p-6 border border-[#E7E5E0]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-1.5 text-start"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono font-semibold text-[#1E5E3A] px-2 py-0.5 rounded bg-[#EBF4EF]">
+                    0{activeSlideIndex + 1} / 04
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#1C1D1B]">
+                    {isRtl ? activeSlide.headlineAr : activeSlide.headlineEn}
+                  </h3>
+                </div>
+                <p className="text-sm text-[#57534E] leading-relaxed max-w-2xl">
+                  {isRtl ? activeSlide.descAr : activeSlide.descEn}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button
+                type="button"
+                onClick={() => setActiveSlideIndex((prev) => (prev > 0 ? prev - 1 : SHOWCASE_SLIDES.length - 1))}
+                className="p-2.5 rounded-lg border border-[#E7E5E0] bg-white text-[#1C1D1B] hover:bg-[#F3F2EE] transition-all"
+                aria-label="Previous screenshot"
+              >
+                <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveSlideIndex((prev) => (prev < SHOWCASE_SLIDES.length - 1 ? prev + 1 : 0))}
+                className="p-2.5 rounded-lg border border-[#E7E5E0] bg-white text-[#1C1D1B] hover:bg-[#F3F2EE] transition-all"
+                aria-label="Next screenshot"
+              >
+                <ArrowLeft className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
+              </button>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   BookOpen,
   Clock,
@@ -170,7 +170,17 @@ export const UfuqLanding: React.FC = () => {
   const [showPlayModal, setShowPlayModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [tasbeehCount, setTasbeehCount] = useState(0);
+  const [dhikrIndex, setDhikrIndex] = useState(0);
   const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+  const heroParallaxY = useTransform(scrollYProgress, [0, 0.3], [0, -24]);
+
+  const DHIKR_PHRASES = [
+    { ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', en: 'SubhanAllahi wa bihamdihi' },
+    { ar: 'الْحَمْدُ لِلَّهِ', en: 'Alhamdulillah' },
+    { ar: 'اللَّهُ أَكْبَرُ', en: 'Allahu Akbar' },
+  ];
 
   const isRtl = lang === 'ar';
 
@@ -243,6 +253,13 @@ export const UfuqLanding: React.FC = () => {
           : "'Inter', system-ui, sans-serif",
       }}
     >
+      {/* Top Scroll Progress Bar */}
+      {!shouldReduceMotion && (
+        <motion.div
+          style={{ scaleX }}
+          className="fixed top-0 left-0 right-0 h-[3px] bg-[#B5A36A] origin-left z-50 pointer-events-none"
+        />
+      )}
       {/* ========================================================================= */}
       {/* 00 · NAVIGATION HEADER (72px Height) */}
       {/* ========================================================================= */}
@@ -386,15 +403,30 @@ export const UfuqLanding: React.FC = () => {
         <div className="container max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left/Start Column: Text & Store Buttons (6-7 cols) */}
-            <div className="lg:col-span-7 text-start space-y-6 max-w-[680px]">
+            <motion.div
+              className="lg:col-span-7 text-start space-y-6 max-w-[680px]"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
               {/* Product Eyebrow Pill */}
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E9E5D9] shadow-sm text-xs text-[#164A3A] font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#B5A36A]" />
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.05 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E9E5D9] shadow-sm text-xs text-[#164A3A] font-medium"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#B5A36A] animate-pulse" />
                 <span>{isRtl ? 'تطبيق إسلامي شامل وهادئ' : 'Serene Islamic Companion'}</span>
-              </div>
+              </motion.div>
 
               {/* Main Heading */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#164A3A] leading-[1.2] tracking-tight">
+              <motion.h1
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.12 }}
+                className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#164A3A] leading-[1.2] tracking-tight"
+              >
                 {isRtl ? (
                   <>
                     أُفُق — كل ما تحتاجه ليومك، <br className="hidden sm:inline" />
@@ -405,17 +437,27 @@ export const UfuqLanding: React.FC = () => {
                     Ufuq — Everything you need for your day, in one place.
                   </>
                 )}
-              </h1>
+              </motion.h1>
 
               {/* Supporting Text (Maximum two lines) */}
-              <p className="text-base sm:text-lg text-[#77796F] leading-relaxed">
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.18 }}
+                className="text-base sm:text-lg text-[#77796F] leading-relaxed"
+              >
                 {isRtl
                   ? 'القرآن الكريم، مواقيت الصلاة، الأذكار، والمزيد من الأدوات اليومية في تطبيق واحد، بتجربة بسيطة وهادئة.'
                   : 'The Holy Quran, prayer times, Athkar, and daily spiritual tools in a calm, unified experience.'}
-              </p>
+              </motion.p>
 
               {/* Official Store Download Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.24 }}
+                className="pt-2 flex flex-wrap items-center gap-4"
+              >
                 {/* Apple App Store Button */}
                 <a
                   href={APP_STORE_URL}
@@ -457,10 +499,15 @@ export const UfuqLanding: React.FC = () => {
                     </div>
                   </div>
                 </a>
-              </div>
+              </motion.div>
 
               {/* Subtle Trust Indicators */}
-              <div className="pt-2 flex items-center gap-4 text-xs text-[#77796F]">
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.45, delay: 0.3 }}
+                className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#77796F]"
+              >
                 <div className="flex items-center gap-1.5">
                   <Check className="w-4 h-4 text-[#B5A36A]" />
                   <span>{isRtl ? 'بدون إعلانات' : 'Zero Advertisements'}</span>
@@ -475,15 +522,16 @@ export const UfuqLanding: React.FC = () => {
                   <Check className="w-4 h-4 text-[#B5A36A]" />
                   <span>{isRtl ? 'خصوصية تامة' : 'Private & Secure'}</span>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
             {/* Right/End Column: Clean App Store Screenshot (5 cols) */}
             <motion.div
               className="lg:col-span-5 flex justify-center"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+              style={shouldReduceMotion ? undefined : { y: heroParallaxY }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="relative w-full max-w-[320px] sm:max-w-[340px]">
                 <div className="relative rounded-2xl overflow-hidden bg-white shadow-2xl border border-[#E9E5D9] group">
@@ -679,7 +727,11 @@ export const UfuqLanding: React.FC = () => {
 
             {/* Offline Grid Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 text-start">
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <motion.div
+                {...revealProps(0)}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
+              >
                 <BookOpen className="w-5 h-5 text-[#B5A36A] mb-2" />
                 <div className="text-sm font-bold text-white">
                   {isRtl ? 'المصحف كاملاً' : 'Full Quran'}
@@ -687,9 +739,13 @@ export const UfuqLanding: React.FC = () => {
                 <div className="text-[11px] text-white/70 mt-1">
                   {isRtl ? 'رسم عثماني محفوظ محلياً' : 'Stored locally in Uthmani text'}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <motion.div
+                {...revealProps(0.08)}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
+              >
                 <Heart className="w-5 h-5 text-[#B5A36A] mb-2" />
                 <div className="text-sm font-bold text-white">
                   {isRtl ? 'الأذكار اليومية' : 'Daily Athkar'}
@@ -697,9 +753,13 @@ export const UfuqLanding: React.FC = () => {
                 <div className="text-[11px] text-white/70 mt-1">
                   {isRtl ? 'أذكار الصباح والمساء' : 'Morning and evening supplications'}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <motion.div
+                {...revealProps(0.16)}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
+              >
                 <Clock className="w-5 h-5 text-[#B5A36A] mb-2" />
                 <div className="text-sm font-bold text-white">
                   {isRtl ? 'مواقيت الصلاة' : 'Prayer Times'}
@@ -707,9 +767,13 @@ export const UfuqLanding: React.FC = () => {
                 <div className="text-[11px] text-white/70 mt-1">
                   {isRtl ? 'حساب فلكي محلي' : 'Local astronomical calculation'}
                 </div>
-              </div>
+              </motion.div>
 
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <motion.div
+                {...revealProps(0.24)}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-colors"
+              >
                 <Compass className="w-5 h-5 text-[#B5A36A] mb-2" />
                 <div className="text-sm font-bold text-white">
                   {isRtl ? 'بوصلة القبلة' : 'Qibla Compass'}
@@ -717,7 +781,7 @@ export const UfuqLanding: React.FC = () => {
                 <div className="text-[11px] text-white/70 mt-1">
                   {isRtl ? 'حساسات الجهاز بدون شبكة' : 'Hardware sensors without data'}
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -784,27 +848,69 @@ export const UfuqLanding: React.FC = () => {
                     {isRtl ? 'تصفير' : 'Reset'}
                   </button>
                 </div>
-                <div className="text-3xl font-bold font-mono tabular-nums mb-1">
-                  {tasbeehCount}
-                  <span className="text-sm font-normal text-white/60 ms-1.5">/ 33</span>
+
+                {/* Phrase selector */}
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {DHIKR_PHRASES.map((phrase, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setDhikrIndex(idx)}
+                      className={`px-2 py-0.5 rounded-md text-[11px] transition-colors ${
+                        dhikrIndex === idx
+                          ? 'bg-[#B5A36A] text-[#164A3A] font-semibold'
+                          : 'bg-white/10 text-white/80 hover:bg-white/15'
+                      }`}
+                    >
+                      {isRtl ? phrase.ar : phrase.en}
+                    </button>
+                  ))}
                 </div>
-                <p className="text-xs text-white/75">
-                  {tasbeehCount === 0
-                    ? isRtl
-                      ? 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'
-                      : 'SubhanAllahi wa bihamdihi'
-                    : tasbeehCount % 33 === 0
-                      ? isRtl
-                        ? 'أتممت دورة ٣٣ تسبيحة'
-                        : 'Completed 33-count cycle'
-                      : isRtl
-                        ? 'اضغط للتسبيح'
-                        : 'Tap to increment'}
-                </p>
+
+                <div className="flex items-center gap-4 my-2">
+                  {/* Animated Progress Ring */}
+                  <div className="relative w-14 h-14 shrink-0">
+                    <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
+                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="3" />
+                      <motion.circle
+                        cx="18"
+                        cy="18"
+                        r="15.5"
+                        fill="none"
+                        stroke="#B5A36A"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{
+                          pathLength:
+                            tasbeehCount === 0
+                              ? 0
+                              : tasbeehCount % 33 === 0
+                                ? 1
+                                : (tasbeehCount % 33) / 33,
+                        }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center text-xs font-mono font-bold tabular-nums">
+                      {tasbeehCount % 33 === 0 && tasbeehCount > 0 ? 33 : tasbeehCount % 33}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-2xl font-bold font-mono tabular-nums">
+                      {tasbeehCount}
+                      <span className="text-xs font-normal text-white/60 ms-1.5">/ 33</span>
+                    </div>
+                    <p className="text-xs text-white/80">
+                      {isRtl ? DHIKR_PHRASES[dhikrIndex].ar : DHIKR_PHRASES[dhikrIndex].en}
+                    </p>
+                  </div>
+                </div>
               </div>
               <motion.button
                 type="button"
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
                 onClick={() => setTasbeehCount((c) => c + 1)}
                 className="mt-4 w-full py-2.5 rounded-xl bg-[#B5A36A] text-[#164A3A] font-bold text-xs hover:bg-[#c6b57c] transition-colors"
               >
