@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { PhoneFrame } from '@/components/showcase/PhoneFrame';
 import { PhoneHomeScreen, type MiniAppId } from '@/components/showcase/PhoneHomeScreen';
 import { RevealSection } from '@/components/ui/RevealSection';
-import { LiveScoreboardCard } from '@/components/sections/LiveScoreboardCard';
 
 const CallItDemo = lazy(() => import('@/components/showcase/CallItDemo'));
 const TashkeelDemo = lazy(() => import('@/components/showcase/TashkeelDemo'));
@@ -72,12 +71,6 @@ export const TryMyAppsSection: React.FC = () => {
             <p className="text-xs font-mono text-ink-muted">
               {isRtl ? 'لا يتطلب أي تحميل.' : 'No downloads required.'}
             </p>
-
-            <LiveScoreboardCard
-              isRtl={isRtl}
-              activeApp={activeApp}
-              onLaunchApp={setActiveApp}
-            />
 
             {activeApp && (
               <div className="pt-2">

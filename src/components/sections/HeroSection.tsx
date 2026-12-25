@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import profileWebp from '@/assets/zyad-profile.webp';
 import { PhoneFrame } from '@/components/showcase/PhoneFrame';
 import { PhoneHomeScreen, type MiniAppId } from '@/components/showcase/PhoneHomeScreen';
-import { LiveScoreboardCard } from '@/components/sections/LiveScoreboardCard';
 import { VisitorCounter } from './VisitorCounter';
 
 const CallItDemo = lazy(() => import('@/components/showcase/CallItDemo'));
@@ -152,15 +151,6 @@ export const HeroSection: React.FC = () => {
               </a>
 
               <VisitorCounter />
-            </div>
-
-            {/* Live Scoreboard Telemetry (only renders when live stats load) */}
-            <div className="w-full pt-5">
-              <LiveScoreboardCard
-                isRtl={isRtl}
-                activeApp={activeApp}
-                onLaunchApp={setActiveApp}
-              />
             </div>
 
             {activeApp && (
