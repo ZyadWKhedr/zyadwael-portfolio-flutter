@@ -17,6 +17,7 @@ const MemoryMatchDemo = lazy(() => import('@/components/showcase/MemoryMatchDemo
 const AirHockeyDemo = lazy(() => import('@/components/showcase/AirHockeyDemo'));
 const FlappyDemo = lazy(() => import('@/components/showcase/FlappyDemo'));
 const SnakeDemo = lazy(() => import('@/components/showcase/SnakeDemo'));
+const GamesAnalyticsDemo = lazy(() => import('@/components/showcase/GamesAnalyticsDemo'));
 
 export const TryMyAppsSection: React.FC = () => {
   const { i18n } = useTranslation();
@@ -38,7 +39,8 @@ export const TryMyAppsSection: React.FC = () => {
       activeApp === 'match' ||
       activeApp === 'air-hockey' ||
       activeApp === 'flappy' ||
-      activeApp === 'snake'
+      activeApp === 'snake' ||
+      activeApp === 'stats'
     ) {
       return 'light';
     }
@@ -132,6 +134,9 @@ export const TryMyAppsSection: React.FC = () => {
                     {activeApp === 'air-hockey' && <AirHockeyDemo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'flappy' && <FlappyDemo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'snake' && <SnakeDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'stats' && (
+                      <GamesAnalyticsDemo isRtl={isRtl} onBack={closeApp} onLaunchGame={setActiveApp} />
+                    )}
                   </Suspense>
                 </div>
               )}

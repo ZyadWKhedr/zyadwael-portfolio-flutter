@@ -11,6 +11,7 @@ import {
   FlappyIcon,
   MemoryMatchIcon,
   SnakeIcon,
+  StatsIcon,
   TashkeelIcon,
   XoIcon,
 } from './PhoneHomeIcons';
@@ -26,7 +27,8 @@ export type MiniAppId =
   | 'match'
   | 'air-hockey'
   | 'flappy'
-  | 'snake';
+  | 'snake'
+  | 'stats';
 
 interface PhoneHomeScreenProps {
   isRtl: boolean;
@@ -46,6 +48,7 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
     { id: 'air-hockey', labelEn: 'Air Hockey', labelAr: 'هوكي', icon: <AirHockeyIcon /> },
     { id: 'flappy', labelEn: 'Hopper', labelAr: 'قفز', icon: <FlappyIcon /> },
     { id: 'snake', labelEn: 'Snake', labelAr: 'الثعبان', icon: <SnakeIcon /> },
+    { id: 'stats', labelEn: 'Analytics', labelAr: 'إحصائيات', icon: <StatsIcon /> },
   ];
 
   const scrollToContact = () => {

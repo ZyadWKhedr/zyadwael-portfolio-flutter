@@ -97,10 +97,14 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
           <BarChart3 className="w-3.5 h-3.5 text-emerald-500 shrink-0" aria-hidden="true" />
           <span>{isRtl ? 'لوحة تحليل النتائج' : 'TELEMETRY · VS. ZED'}</span>
         </span>
-        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-500">
+        <button
+          type="button"
+          onClick={() => onLaunchApp('stats')}
+          className="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-500 hover:underline"
+        >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-          <span>{isRtl ? 'مباشر' : 'LIVE'}</span>
-        </span>
+          <span>{isRtl ? 'عرض التفاصيل' : 'FULL STATS'}</span>
+        </button>
       </div>
 
       {/* 3-Column KPI Strip */}

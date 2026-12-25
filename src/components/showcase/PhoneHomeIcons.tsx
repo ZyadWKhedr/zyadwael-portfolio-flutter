@@ -101,3 +101,15 @@ export const SnakeIcon: React.FC = () => (
     </div>
   </div>
 );
+
+export const StatsIcon: React.FC = () => (
+  <div
+    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#131D28] to-[#0B1117] flex items-end justify-center gap-1 p-3`}
+    aria-hidden="true"
+  >
+    <span className="w-1.5 h-3 rounded-t-sm bg-slate-400/75" />
+    <span className="w-1.5 h-6 rounded-t-sm bg-emerald-400" />
+    <span className="w-1.5 h-4.5 rounded-t-sm bg-sky-400/85" />
+    <span className="w-1.5 h-7 rounded-t-sm bg-amber-400/90" />
+  </div>
+);
