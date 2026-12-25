@@ -11,36 +11,36 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    titleEn: 'App development',
-    titleAr: 'تطوير تطبيقات الموبايل',
+    titleEn: 'Flutter Mobile Application Development',
+    titleAr: 'تطوير تطبيقات الموبايل بـ Flutter',
     descEn:
-      'Turn an idea into an iOS and Android app, or improve an existing product. I build cross-platform Flutter apps with clean architecture, offline-first support, and store submission.',
+      'Turn an idea into an iOS and Android app with clean architecture, offline-first caching, Arabic RTL support, and App Store / Google Play submission.',
     descAr:
-      'حوّل فكرتك إلى تطبيق iOS و Android أو طوّر منتجك الحالي. أبني تطبيقات فلاتر متعددة المنصات بمعمارية نظيفة، ودعم العمل دون إنترنت، وحتى النشر على المتاجر.',
+      'حوّل فكرتك إلى تطبيق iOS و Android بمعمارية نظيفة، ودعم العمل دون إنترنت، ودعم العربية (RTL)، وحتى النشر على المتاجر.',
   },
   {
-    titleEn: 'Backend & API integration',
+    titleEn: 'Application Maintenance & Improvement',
+    titleAr: 'صيانة وتطوير التطبيقات الحالية',
+    descEn:
+      'Refactor legacy Flutter codebases, fix performance bottlenecks, upgrade dependencies, and ship new features cleanly.',
+    descAr:
+      'إعادة هيكلة مشاريع فلاتر الحالية، وحل مشكلات الأداء، وتحديث الحزم، وإضافة مزايا جديدة بكود منظم.',
+  },
+  {
+    titleEn: 'API & Backend Integration',
     titleAr: 'ربط الخوادم وواجهات البرمجة',
     descEn:
-      'Connect your mobile app to Supabase, Firebase, or REST APIs for authentication, real-time data sync, push notifications, and cloud storage.',
+      'Connect your mobile app to Firebase, Supabase, or REST APIs for authentication, real-time sync, push notifications, and cloud storage.',
     descAr:
-      'ربط تطبيقك بـ Supabase أو Firebase أو واجهات REST APIs للمصادقة، والمزامنة اللحظية للبيانات، والإشعارات الفورية، والتخزين السحابي.',
+      'ربط تطبيقك بـ Firebase أو Supabase أو واجهات REST APIs للمصادقة، والمزامنة اللحظية للبيانات، والإشعارات الفورية.',
   },
   {
-    titleEn: 'UI Implementation from Figma',
-    titleAr: 'تحويل تصاميم Figma إلى واجهات',
+    titleEn: 'AI Integration & On-Device Inference',
+    titleAr: 'دمج الذكاء الاصطناعي والتشغيل المحلي',
     descEn:
-      'Turning Figma designs into clean, responsive Flutter screens with dark and light themes, smooth animations, and Arabic RTL support.',
+      'Integrate cloud AI APIs or on-device ONNX models directly into mobile apps for fast, privacy-focused offline capabilities.',
     descAr:
-      'تحويل تصاميم Figma إلى شاشات فلاتر نظيفة ومتجاوبة مع دعم الوضعين الفاتح والداكن، والأنيميشن السلس، ودعم اللغة العربية (RTL).',
-  },
-  {
-    titleEn: 'Store Releases & Updates',
-    titleAr: 'النشر والتحديثات على المتاجر',
-    descEn:
-      'Preparing builds for the Apple App Store and Google Play, from store metadata, screenshots, and localization to handling submissions, reviews, and updates.',
-    descAr:
-      'تجهيز الإصدارات لمتجري Apple App Store و Google Play، بدءاً من بيانات المتجر ولقطات الشاشة والترجمة وصولاً إلى إدارة المراجعات والتحديثات.',
+      'دمج واجهات الذكاء الاصطناعي أو نماذج ONNX محلياً داخل التطبيقات لتجربة سريعة تحافظ على خصوصية المستخدم دون إنترنت.',
   },
 ];
 

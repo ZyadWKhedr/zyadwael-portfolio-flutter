@@ -4,7 +4,6 @@ import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/sections/HeroSection';
 import SelectedWork from '@/components/sections/SelectedWork';
 import { TeamWorkSection } from '@/components/sections/TeamWorkSection';
-import TryMyAppsSection from '@/components/sections/TryMyAppsSection';
 import AboutSection from '@/components/sections/AboutSection';
 import SkillsSection from '@/components/sections/SkillsSection';
 import { OpenSourceBlock } from '@/components/sections/OpenSourceBlock';
@@ -19,25 +18,23 @@ const Index: React.FC = () => {
       <Navigation />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
-        {/* 1. Hero — Introduction */}
+        {/* 1. Hero + Interactive Mobile Preview */}
         <HeroSection />
         {/* 2. Featured Projects */}
         <SelectedWork />
-        {/* 3. Client Work */}
+        {/* 3. Client Projects */}
         <TeamWorkSection />
-        {/* 4. Interactive App Showcase */}
-        <TryMyAppsSection />
-        {/* 5. About Me & Experience */}
+        {/* 4. About Me & Experience */}
         <AboutSection />
-        {/* 6. Technical Skills */}
+        {/* 5. Technical Skills */}
         <SkillsSection />
-        {/* 7. Open Source */}
+        {/* 6. Open Source */}
         <OpenSourceBlock />
-        {/* 8. Technical Writing */}
+        {/* 7. Technical Articles */}
         <WritingSection />
-        {/* 9. Services */}
+        {/* 8. Services & Development Process */}
         <ServicesSection />
-        {/* 10. Contact */}
+        {/* 9. Contact */}
         <ContactSection />
       </main>
 

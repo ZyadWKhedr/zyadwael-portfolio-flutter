@@ -6,7 +6,7 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 import { LanguageDropdown } from './LanguageDropdown';
 
 const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMgi/view?usp=drive_link';
-const SECTION_IDS = ['hero', 'work', 'client-work', 'try-apps', 'about', 'skills', 'open-source', 'writing', 'services', 'contact'];
+const SECTION_IDS = ['hero', 'work', 'client-work', 'about', 'skills', 'open-source', 'writing', 'services', 'contact'];
 
 export const Navigation: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -75,7 +75,6 @@ export const Navigation: React.FC = () => {
   const navItems = [
     { label: t('nav.work', 'Work'), href: '#work' },
     { label: isRtl ? 'العملاء' : 'Clients', href: '#client-work' },
-    { label: isRtl ? 'جرّبها' : 'Try Apps', href: '#try-apps' },
     { label: t('nav.about', 'About'), href: '#about' },
     { label: t('nav.skills', 'Skills'), href: '#skills' },
     { label: t('nav.writing', 'Writing'), href: '#writing' },
