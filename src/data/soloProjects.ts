@@ -28,126 +28,8 @@ export interface FeaturedProjectItem {
 
 export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   {
-    id: 'grandmaster-chess',
-    number: '01',
-    title: 'Grandmaster Chess',
-    arabicTitle: 'شطرنج الجراند ماستر',
-    categoryEn: 'Chess & strategy · iOS & Android',
-    categoryAr: 'لعبة شطرنج واستراتيجية · iOS و Android',
-    descEn:
-      'A cross-platform chess app featuring online multiplayer via Firebase Realtime Database, offline Hotspot/Wi-Fi local multiplayer, 12 adaptive AI opponents (200 to 2800 ELO), daily tactical puzzles, and 20 interactive opening studies.',
-    descAr:
-      'تطبيق شطرنج متكامل يدعم اللعب الجماعي عبر الإنترنت باستخدام Firebase Realtime Database، واللعب المحلي عبر Wi-Fi أو نقطة الاتصال، و12 مستوى للذكاء الاصطناعي (من 200 إلى 2800 ELO)، وألغازاً تكتيكية يومية، و20 دراسة تفاعلية للافتتاحيات.',
-    caseStudy: {
-      problemEn:
-        'Players wanted a distraction-free chess app that works equally well offline over local Hotspot/Wi-Fi, against scaled AI levels, and online without bloated ads.',
-      problemAr:
-        'احتاج اللاعبون إلى تطبيق شطرنج خالٍ من المشتتات يعمل بكفاءة دون إنترنت عبر نقطة الاتصال أو Wi-Fi، وأمام مستويات ذكاء اصطناعي متدرجة، وعبر الإنترنت.',
-      builtEn:
-        'Engineered full chess rules, 12 adaptive AI tiers (200–2800 ELO), Firebase Realtime DB online matchmaking, mDNS/QR local multiplayer, daily puzzles, and 14 languages with RTL.',
-      builtAr:
-        'بنيت محرك القواعد الكامل، و12 مستوى للذكاء الاصطناعي (200–2800 ELO)، واللعب عبر Firebase، واللعب المحلي عبر QR و mDNS، والألغاز اليومية، ودعم 14 لغة مع العربية.',
-      outcomeEn:
-        'Published on both the Apple App Store and Google Play.',
-      outcomeAr:
-        'منشور على متجري App Store و Google Play.',
-    },
-    technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
-    icon: 'assets/images/projects/chess/chess-play-icon.webp',
-    screenshots: [
-      'assets/images/projects/chess/chess-play-2.webp',
-      'assets/images/projects/chess/chess-play-3.webp',
-      'assets/images/projects/chess/chess-play-4.webp',
-      'assets/images/projects/chess/chess-play-5.webp',
-      'assets/images/projects/chess/chess-play-6.webp',
-      'assets/images/projects/chess/chess-play-7.webp',
-      'assets/images/projects/chess/chess-play-1.webp',
-      'assets/images/projects/chess/chess-play-8.webp',
-    ],
-    links: {
-      appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
-      playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
-    },
-  },
-  {
-    id: 'call-it',
-    number: '02',
-    title: 'Call It: Coin Flip & Toss',
-    arabicTitle: 'قرعة: رمي العملة',
-    categoryEn: 'Utility & decision making · iOS (Android coming soon)',
-    categoryAr: 'الأدوات واتخاذ القرار · iOS (Android قريباً)',
-    descEn:
-      'An offline-first, instant-launch coin flip app built for dead zones and quick decisions. Features physics-driven flips, haptic feedback, CSPRNG fairness, Best-of-3/5 modes, home screen widgets, custom coin uploads, and zero sign-in walls.',
-    descAr:
-      'تطبيق رمي عملة يعمل دون اتصال بالإنترنت وبانطلاق فوري لاتخاذ القرارات السريعة. يضم فيزياء ثلاثية الأبعاد واقعية، واهتزازات لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط الأفضل من ٣ أو ٥، وودجات الشاشة الرئيسية، ورفع عملات مخصصة دون تسجيل دخول.',
-    caseStudy: {
-      problemEn:
-        'People needed a fast, realistic coin toss app that works completely offline in gyms, flights, and low-signal areas without forced accounts or cluttered menus.',
-      problemAr:
-        'احتاج المستخدمون إلى تطبيق رمي عملة سريع وواقعي يعمل بالكامل دون إنترنت في السفر والأماكن ضعيفة الشبكة دون إجبارهم على إنشاء حسابات أو قوائم معقدة.',
-      builtEn:
-        'Engineered realistic 3D coin physics with haptics, cryptographically secure randomness (CSPRNG), Best-of-N modes, iOS home screen widgets, custom coin image uploads unlocked via rewarded ads, and multi-language localization.',
-      builtAr:
-        'طوّرت فيزياء ثلاثية الأبعاد واقعية للعملة مع استجابة لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط جولات متعددة، وودجات iOS للشاشة الرئيسية، وإمكانية رفع صور عملات مخصصة، مع دعم متعدد اللغات.',
-      outcomeEn:
-        'Approved and live on the Apple App Store (com.ziad.toss) with zero authentication required.',
-      outcomeAr:
-        'معتمد ومنشور على متجر App Store (com.ziad.toss) دون الحاجة لأي تسجيل دخول.',
-    },
-    technologies: ['Flutter', 'Dart', 'Offline-First', 'CSPRNG', 'Widgets', 'AdMob'],
-    icon: 'assets/images/projects/call-it/call-it-icon.jpg',
-    screenshots: [
-      'assets/images/projects/call-it/call-it-screen-1.jpg',
-      'assets/images/projects/call-it/call-it-screen-2.jpg',
-      'assets/images/projects/call-it/call-it-screen-3.jpg',
-      'assets/images/projects/call-it/call-it-screen-4.jpg',
-    ],
-    links: {
-      appStore: 'https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640',
-      playStoreComingSoon: true,
-    },
-  },
-  {
-    id: 'tashkeel',
-    number: '03',
-    title: 'Tashkeel',
-    arabicTitle: 'تَشْكِيل',
-    categoryEn: 'Arabic diacritization · iOS & iPadOS',
-    categoryAr: 'تشكيل النصوص العربية · iOS و iPadOS',
-    descEn:
-      'An iOS app that adds Arabic diacritics (Harakat) to unvocalized text completely offline. Runs the pretrained Shakkala v3 model locally via ONNX Runtime so your text never leaves your device.',
-    descAr:
-      'تطبيق iOS لتشكيل النصوص العربية تلقائياً دون اتصال بالإنترنت. يعتمد على نموذج Shakkala v3 عبر ONNX Runtime محلياً على جهازك دون رفع أي نصوص إلى خوادم خارجية.',
-    caseStudy: {
-      problemEn:
-        'Writers, students, and educators needed accurate Arabic diacritization without sending private drafts to remote cloud servers.',
-      problemAr:
-        'احتاج الكتّاب والطلاب إلى تشكيل دقيق للنصوص العربية دون إرسال مسوداتهم الخاصة إلى خوادم سحابية خارجية.',
-      builtEn:
-        'Integrated the pretrained Shakkala v3 ONNX model via ONNX Runtime on-device with .txt file import/export, local history, and zero accounts.',
-      builtAr:
-        'دمجت نموذج Shakkala v3 ONNX محلياً عبر ONNX Runtime على الجهاز مع استيراد وتصدير ملفات .txt وسجل محفوظات محلي دون حسابات.',
-      outcomeEn:
-        'Published on the Apple App Store for iOS and iPadOS with offline execution.',
-      outcomeAr:
-        'منشور على متجر App Store لنظامي iOS و iPadOS مع تشغيل محلي دون إنترنت.',
-    },
-    technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
-    icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
-    screenshots: [
-      'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
-    ],
-    links: {
-      appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
-      productPage: '/tashkeel/',
-    },
-  },
-  {
     id: 'ufuq',
-    number: '04',
+    number: '01',
     title: 'Ufuq',
     arabicTitle: 'أُفُق',
     categoryEn: 'Islamic companion · iOS & Android',
@@ -191,8 +73,88 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
     },
   },
   {
+    id: 'tashkeel',
+    number: '02',
+    title: 'Tashkeel',
+    arabicTitle: 'تَشْكِيل',
+    categoryEn: 'Arabic diacritization · iOS & iPadOS',
+    categoryAr: 'تشكيل النصوص العربية · iOS و iPadOS',
+    descEn:
+      'An iOS app that adds Arabic diacritics (Harakat) to unvocalized text completely offline. Runs the pretrained Shakkala v3 model locally via ONNX Runtime so your text never leaves your device.',
+    descAr:
+      'تطبيق iOS لتشكيل النصوص العربية تلقائياً دون اتصال بالإنترنت. يعتمد على نموذج Shakkala v3 عبر ONNX Runtime محلياً على جهازك دون رفع أي نصوص إلى خوادم خارجية.',
+    caseStudy: {
+      problemEn:
+        'Writers, students, and educators needed accurate Arabic diacritization without sending private drafts to remote cloud servers.',
+      problemAr:
+        'احتاج الكتّاب والطلاب إلى تشكيل دقيق للنصوص العربية دون إرسال مسوداتهم الخاصة إلى خوادم سحابية خارجية.',
+      builtEn:
+        'Integrated the pretrained Shakkala v3 ONNX model via ONNX Runtime on-device with .txt file import/export, local history, and zero accounts.',
+      builtAr:
+        'دمجت نموذج Shakkala v3 ONNX محلياً عبر ONNX Runtime على الجهاز مع استيراد وتصدير ملفات .txt وسجل محفوظات محلي دون حسابات.',
+      outcomeEn:
+        'Published on the Apple App Store for iOS and iPadOS with offline execution.',
+      outcomeAr:
+        'منشور على متجر App Store لنظامي iOS و iPadOS مع تشغيل محلي دون إنترنت.',
+    },
+    technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
+    icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
+    screenshots: [
+      'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
+      productPage: '/tashkeel/',
+    },
+  },
+  {
+    id: 'grandmaster-chess',
+    number: '03',
+    title: 'Grandmaster Chess',
+    arabicTitle: 'شطرنج الجراند ماستر',
+    categoryEn: 'Chess & strategy · iOS & Android',
+    categoryAr: 'لعبة شطرنج واستراتيجية · iOS و Android',
+    descEn:
+      'A cross-platform chess app featuring online multiplayer via Firebase Realtime Database, offline Hotspot/Wi-Fi local multiplayer, 12 adaptive AI opponents (200 to 2800 ELO), daily tactical puzzles, and 20 interactive opening studies.',
+    descAr:
+      'تطبيق شطرنج متكامل يدعم اللعب الجماعي عبر الإنترنت باستخدام Firebase Realtime Database، واللعب المحلي عبر Wi-Fi أو نقطة الاتصال، و12 مستوى للذكاء الاصطناعي (من 200 إلى 2800 ELO)، وألغازاً تكتيكية يومية، و20 دراسة تفاعلية للافتتاحيات.',
+    caseStudy: {
+      problemEn:
+        'Players wanted a distraction-free chess app that works equally well offline over local Hotspot/Wi-Fi, against scaled AI levels, and online without bloated ads.',
+      problemAr:
+        'احتاج اللاعبون إلى تطبيق شطرنج خالٍ من المشتتات يعمل بكفاءة دون إنترنت عبر نقطة الاتصال أو Wi-Fi، وأمام مستويات ذكاء اصطناعي متدرجة، وعبر الإنترنت.',
+      builtEn:
+        'Engineered full chess rules, 12 adaptive AI tiers (200–2800 ELO), Firebase Realtime DB online matchmaking, mDNS/QR local multiplayer, daily puzzles, and 14 languages with RTL.',
+      builtAr:
+        'بنيت محرك القواعد الكامل، و12 مستوى للذكاء الاصطناعي (200–2800 ELO)، واللعب عبر Firebase، واللعب المحلي عبر QR و mDNS، والألغاز اليومية، ودعم 14 لغة مع العربية.',
+      outcomeEn:
+        'Published on both the Apple App Store and Google Play.',
+      outcomeAr:
+        'منشور على متجري App Store و Google Play.',
+    },
+    technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
+    icon: 'assets/images/projects/chess/chess-play-icon.webp',
+    screenshots: [
+      'assets/images/projects/chess/chess-play-2.webp',
+      'assets/images/projects/chess/chess-play-3.webp',
+      'assets/images/projects/chess/chess-play-4.webp',
+      'assets/images/projects/chess/chess-play-5.webp',
+      'assets/images/projects/chess/chess-play-6.webp',
+      'assets/images/projects/chess/chess-play-7.webp',
+      'assets/images/projects/chess/chess-play-1.webp',
+      'assets/images/projects/chess/chess-play-8.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
+    },
+  },
+  {
     id: 'alex-metro',
-    number: '05',
+    number: '04',
     title: 'Alex Metro',
     arabicTitle: 'مترو الإسكندرية',
     categoryEn: 'Transit & maps · iOS (Android coming soon)',
@@ -226,6 +188,44 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
     ],
     links: {
       appStore: 'https://apps.apple.com/eg/app/alex-metro/id6842909421',
+      playStoreComingSoon: true,
+    },
+  },
+  {
+    id: 'call-it',
+    number: '05',
+    title: 'Call It: Coin Flip & Toss',
+    arabicTitle: 'قرعة: رمي العملة',
+    categoryEn: 'Utility & decision making · iOS (Android coming soon)',
+    categoryAr: 'الأدوات واتخاذ القرار · iOS (Android قريباً)',
+    descEn:
+      'An offline-first, instant-launch coin flip app built for dead zones and quick decisions. Features physics-driven flips, haptic feedback, CSPRNG fairness, Best-of-3/5 modes, home screen widgets, custom coin uploads, and zero sign-in walls.',
+    descAr:
+      'تطبيق رمي عملة يعمل دون اتصال بالإنترنت وبانطلاق فوري لاتخاذ القرارات السريعة. يضم فيزياء ثلاثية الأبعاد واقعية، واهتزازات لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط الأفضل من ٣ أو ٥، وودجات الشاشة الرئيسية، ورفع عملات مخصصة دون تسجيل دخول.',
+    caseStudy: {
+      problemEn:
+        'People needed a fast, realistic coin toss app that works completely offline in gyms, flights, and low-signal areas without forced accounts or cluttered menus.',
+      problemAr:
+        'احتاج المستخدمون إلى تطبيق رمي عملة سريع وواقعي يعمل بالكامل دون إنترنت في السفر والأماكن ضعيفة الشبكة دون إجبارهم على إنشاء حسابات أو قوائم معقدة.',
+      builtEn:
+        'Engineered realistic 3D coin physics with haptics, cryptographically secure randomness (CSPRNG), Best-of-N modes, iOS home screen widgets, custom coin image uploads unlocked via rewarded ads, and multi-language localization.',
+      builtAr:
+        'طوّرت فيزياء ثلاثية الأبعاد واقعية للعملة مع استجابة لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط جولات متعددة، وودجات iOS للشاشة الرئيسية، وإمكانية رفع صور عملات مخصصة، مع دعم متعدد اللغات.',
+      outcomeEn:
+        'Approved and live on the Apple App Store (com.ziad.toss) with zero authentication required.',
+      outcomeAr:
+        'معتمد ومنشور على متجر App Store (com.ziad.toss) دون الحاجة لأي تسجيل دخول.',
+    },
+    technologies: ['Flutter', 'Dart', 'Offline-First', 'CSPRNG', 'Widgets', 'AdMob'],
+    icon: 'assets/images/projects/call-it/call-it-icon.jpg',
+    screenshots: [
+      'assets/images/projects/call-it/call-it-screen-1.jpg',
+      'assets/images/projects/call-it/call-it-screen-2.jpg',
+      'assets/images/projects/call-it/call-it-screen-3.jpg',
+      'assets/images/projects/call-it/call-it-screen-4.jpg',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/call-it-coin-flip-toss/id6838740640',
       playStoreComingSoon: true,
     },
   },
