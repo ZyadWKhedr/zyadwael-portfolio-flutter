@@ -68,9 +68,9 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
 
   const statusText = (() => {
     if (winner === 'X') return isRtl ? 'أنت فزت!' : 'You win!';
-    if (winner === 'O') return isRtl ? 'الذكاء الاصطناعي فاز' : 'AI wins';
+    if (winner === 'O') return isRtl ? 'فاز زيد' : 'Zed wins';
     if (winner === 'draw') return isRtl ? 'تعادل' : 'Draw';
-    if (isAiThinking) return isRtl ? 'دور الذكاء الاصطناعي...' : 'AI thinking...';
+    if (isAiThinking) return isRtl ? 'دور زيد...' : 'Zed thinking...';
     return isRtl ? 'دورك (X)' : 'Your turn (X)';
   })();
 

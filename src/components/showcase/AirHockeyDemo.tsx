@@ -374,8 +374,8 @@ export const AirHockeyDemo: React.FC<AirHockeyDemoProps> = ({ isRtl, onBack }) =
         ? 'أنت الفائز!'
         : 'You Win!'
       : isRtl
-        ? 'فاز الذكاء الاصطناعي!'
-        : 'AI Wins!';
+        ? 'فاز زيد!'
+        : 'Zed Wins!';
 
   return (
     <div className="flex-1 flex flex-col bg-[#0B1218] text-white px-3.5 pt-2 pb-5 min-h-0 relative select-none">
@@ -404,7 +404,7 @@ export const AirHockeyDemo: React.FC<AirHockeyDemoProps> = ({ isRtl, onBack }) =
       <div className="flex items-center justify-between gap-2 pb-2 shrink-0">
         <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums" dir="ltr">
           <span className="px-2 py-0.5 rounded bg-[#EF5350]/20 text-[#EF5350] font-bold">
-            AI {scores.ai}
+            {isRtl ? 'زيد' : 'Zed'} {scores.ai}
           </span>
           <span className="text-slate-500">:</span>
           <span className="px-2 py-0.5 rounded bg-[#2EC4B6]/20 text-[#2EC4B6] font-bold">
@@ -467,8 +467,8 @@ export const AirHockeyDemo: React.FC<AirHockeyDemoProps> = ({ isRtl, onBack }) =
                   ? 'هدف لك!'
                   : 'GOAL!'
                 : isRtl
-                  ? 'هدف للذكاء الاصطناعي!'
-                  : 'AI SCORES!'}
+                  ? 'هدف لزيد!'
+                  : 'Zed SCORES!'}
             </span>
           </div>
         )}

@@ -76,17 +76,17 @@ export const Connect4Demo: React.FC<Connect4DemoProps> = ({ isRtl, onBack }) => 
   const statusText = winner === 1
     ? isRtl ? 'أنت فزت!' : 'You win!'
     : winner === 2
-      ? isRtl ? 'الذكاء الاصطناعي فاز!' : 'AI wins!'
+      ? isRtl ? 'فاز زيد!' : 'Zed wins!'
       : winner === 'draw'
         ? isRtl ? 'تعادل' : 'Draw'
         : aiThinking
-          ? isRtl ? 'الذكاء يفكر...' : 'AI thinking...'
+          ? isRtl ? 'زيد يفكر...' : 'Zed thinking...'
           : isRtl ? 'دورك' : 'Your turn';
 
   const modalTitle = winner === 1
     ? isRtl ? 'أنت الفائز!' : 'You Win!'
     : winner === 2
-      ? isRtl ? 'فاز الذكاء الاصطناعي!' : 'AI Wins!'
+      ? isRtl ? 'فاز زيد!' : 'Zed Wins!'
       : isRtl ? 'تعادل' : 'Draw';
 
   return (

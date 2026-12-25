@@ -111,7 +111,7 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
       <div className="flex items-center justify-between px-0.5 shrink-0" dir="ltr">
         <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant={darkMode ? 'dark' : 'light'} />
         <div className="text-center">
-          <div className="text-xs font-display font-bold leading-tight">{isRtl ? 'ضد الكمبيوتر' : 'vs Computer'}</div>
+          <div className="text-xs font-display font-bold leading-tight">{isRtl ? 'ضد زيد' : 'vs Zed'}</div>
           <div className={`text-[10px] font-mono font-semibold ${inCheck ? 'text-red-500' : 'text-[#4F8A47]'}`}>{statusTag}</div>
         </div>
         <div className="flex items-center gap-1">
@@ -125,7 +125,7 @@ export const ChessDemo: React.FC<ChessDemoProps> = ({ isRtl, darkMode, onToggleD
       </div>
 
       <ChessPlayerBar
-        name="Alpha-Beta AI"
+        name={isRtl ? 'زيد' : 'Zed'}
         capturedPieces={material.capturedByBlack}
         advantage={material.blackAdvantage}
         darkMode={darkMode}

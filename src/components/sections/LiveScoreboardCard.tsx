@@ -76,7 +76,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
           <span>{isRtl ? 'لوحة النتائج المباشرة' : 'LIVE SCOREBOARD'}</span>
         </span>
         <span className="text-[10.5px] font-mono text-ink-muted">
-          {isRtl ? 'الزوار ضد الذكاء' : 'Visitors vs. AI'}
+          {isRtl ? 'الزوار ضد زيد' : 'Visitors vs. Zed'}
         </span>
       </div>
 

@@ -92,10 +92,10 @@ export const ChessMenuScreen: React.FC<ChessMenuScreenProps> = ({
         >
           <div>
             <div className="font-display font-semibold text-sm leading-tight">
-              {isRtl ? 'العب ضد الكمبيوتر' : 'Play vs Computer'}
+              {isRtl ? 'العب ضد زيد' : 'Play vs Zed'}
             </div>
             <div className="text-[11px] text-white/80 mt-0.5">
-              {isRtl ? 'ذكاء اصطناعي (Alpha-Beta)' : 'Alpha-Beta Hard AI'}
+              {isRtl ? 'محرك Alpha-Beta' : 'Alpha-Beta Engine'}
             </div>
           </div>
           <span className="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-medium shrink-0">
