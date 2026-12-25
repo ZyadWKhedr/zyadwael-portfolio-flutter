@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Copy, Check, ClipboardPaste, Trash2, Info, Clock, SlidersHorizontal } from 'lucide-react';
 import { MiniAppBackButton } from './MiniAppBackButton';
 
@@ -66,9 +67,9 @@ export const TashkeelDemo: React.FC<TashkeelDemoProps> = ({ isRtl, onBack }) => 
       <div dir="ltr" className="flex items-center justify-between px-0.5 shrink-0">
         <div className="flex items-center gap-2 text-[#4B504E]">
           <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="light" />
-          <a href={TASHKEEL_APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="Info" className="hover:text-[#106D60] transition-colors">
+          <Link to="/tashkeel/" aria-label={isRtl ? 'دراسة حالة تشكيل' : 'Tashkeel case study'} title={isRtl ? 'دراسة الحالة' : 'Case study'} className="hover:text-[#106D60] transition-colors">
             <Info className="w-3.5 h-3.5" />
-          </a>
+          </Link>
           <a href={TASHKEEL_APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="History" className="hover:text-[#106D60] transition-colors">
             <Clock className="w-3.5 h-3.5" />
           </a>

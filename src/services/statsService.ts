@@ -23,9 +23,11 @@ export interface PortfolioStats {
   memory_match_clears: number;
   airhockey_user_wins: number;
   airhockey_user_losses: number;
+  reaction_fastest_ms: number | null;
 }
 
-type StatsListener = (key: StatKey, serverValue: number | null) => void;
+export type AnyStatKey = StatKey | 'reaction_fastest_ms';
+type StatsListener = (key: AnyStatKey, serverValue: number | null) => void;
 
 const REQUEST_TIMEOUT_MS = 4000;
 const ABACUS_BASE = 'https://abacus.jasoncameron.dev';
@@ -58,7 +60,7 @@ export function subscribeStats(listener: StatsListener): () => void {
   };
 }
 
-function notifyListeners(key: StatKey, serverValue: number | null) {
+function notifyListeners(key: AnyStatKey, serverValue: number | null) {
   listeners.forEach((fn) => fn(key, serverValue));
 }
 
@@ -86,6 +88,12 @@ async function fetchJsonWithTimeout<T>(url: string, init?: RequestInit): Promise
 function normalizeStatsRow(row: Partial<PortfolioStats> | null | undefined): PortfolioStats | null {
   if (!row) return null;
   const toInt = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
+  const rawFastest = row.reaction_fastest_ms;
+  const fastest =
+    typeof rawFastest === 'number' && Number.isFinite(rawFastest) && rawFastest >= 100
+      ? Math.floor(rawFastest)
+      : null;
+
   return {
     xo_user_wins: toInt(row.xo_user_wins),
     xo_user_losses: toInt(row.xo_user_losses),
@@ -98,6 +106,7 @@ function normalizeStatsRow(row: Partial<PortfolioStats> | null | undefined): Por
     memory_match_clears: toInt(row.memory_match_clears),
     airhockey_user_wins: toInt(row.airhockey_user_wins),
     airhockey_user_losses: toInt(row.airhockey_user_losses),
+    reaction_fastest_ms: fastest,
   };
 }
 
@@ -123,9 +132,9 @@ async function fetchAbacusValue(mode: 'get' | 'hit', key: StatKey): Promise<numb
 export async function getGlobalStats(): Promise<PortfolioStats | null> {
   const sb = getSupabaseConfig();
   if (sb) {
-    // Try full select first; if new columns aren't migrated in Supabase yet, fall back to base columns + Abacus for Air Hockey
+    const selectFull = [...STAT_KEYS, 'reaction_fastest_ms'].join(',');
     const rows = await fetchJsonWithTimeout<Partial<PortfolioStats>[]>(
-      `${sb.url}/rest/v1/portfolio_stats?id=eq.1&select=${STAT_KEYS.join(',')}`,
+      `${sb.url}/rest/v1/portfolio_stats?id=eq.1&select=${selectFull}`,
       { headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}` } }
     );
     const fullNormalized = normalizeStatsRow(rows?.[0]);
@@ -163,12 +172,12 @@ export async function getGlobalStats(): Promise<PortfolioStats | null> {
     memory_match_clears: values[8] ?? 0,
     airhockey_user_wins: values[9] ?? 0,
     airhockey_user_losses: values[10] ?? 0,
+    reaction_fastest_ms: null,
   };
 }
 
 export async function incrementStat(statKey: StatKey): Promise<number | null> {
   notifyListeners(statKey, null);
-
   let resolved: number | null = null;
   const sb = getSupabaseConfig();
   if (sb) {
@@ -176,25 +185,37 @@ export async function incrementStat(statKey: StatKey): Promise<number | null> {
       `${sb.url}/rest/v1/rpc/increment_stat`,
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: sb.key,
-          Authorization: `Bearer ${sb.key}`,
-        },
+        headers: { 'Content-Type': 'application/json', apikey: sb.key, Authorization: `Bearer ${sb.key}` },
         body: JSON.stringify({ stat_key: statKey }),
       }
     );
     const normalized = normalizeStatsRow(row);
-    if (normalized && typeof row?.[statKey] === 'number') {
-      resolved = normalized[statKey];
-    }
+    if (normalized && typeof row?.[statKey] === 'number') resolved = normalized[statKey];
   }
-
-  if (resolved === null) {
-    resolved = await fetchAbacusValue('hit', statKey);
-  }
+  if (resolved === null) resolved = await fetchAbacusValue('hit', statKey);
   if (resolved !== null) notifyListeners(statKey, resolved);
   return resolved;
+}
+
+export async function submitReactionRecord(ms: number): Promise<number | null> {
+  if (!Number.isFinite(ms) || ms < 100 || ms > 60000) return null;
+  const cleanMs = Math.round(ms);
+  const sb = getSupabaseConfig();
+  if (!sb) return null;
+
+  const updated = await fetchJsonWithTimeout<number | null>(
+    `${sb.url}/rest/v1/rpc/update_reaction_fastest_ms`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: sb.key, Authorization: `Bearer ${sb.key}` },
+      body: JSON.stringify({ new_ms: cleanMs }),
+    }
+  );
+  if (typeof updated === 'number' && Number.isFinite(updated) && updated >= 100) {
+    notifyListeners('reaction_fastest_ms', updated);
+    return updated;
+  }
+  return null;
 }
 
 export const incrementGlobalStat = incrementStat;

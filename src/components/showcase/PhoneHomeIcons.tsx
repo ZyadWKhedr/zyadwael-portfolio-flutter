@@ -1,9 +1,10 @@
 import React from 'react';
-import { FileText } from 'lucide-react';
+import { FileText, Zap } from 'lucide-react';
+import ufuqIcon from '@/assets/ufuq-icon.png';
 import { getAssetUrl } from '@/lib/utils';
 
 const SQUIRCLE_BASE =
-  'w-14 h-14 sm:w-[58px] sm:h-[58px] rounded-[22%] overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.42)] ring-1 ring-white/15 group-hover:ring-white/30 transition-all';
+  'w-[54px] h-[54px] sm:w-[58px] sm:h-[58px] rounded-[22%] overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.38)] ring-1 ring-white/15 group-hover:ring-white/35 transition-all';
 
 export const CallItIcon: React.FC = () => (
   <div className={`${SQUIRCLE_BASE} bg-[#111214]`}>
@@ -17,12 +18,9 @@ export const TashkeelIcon: React.FC = () => (
   </div>
 );
 
-export const XoIcon: React.FC = () => (
-  <div className={`${SQUIRCLE_BASE} bg-gradient-to-br from-[#1C2C3B] via-[#13202C] to-[#0D161E] grid grid-cols-2 grid-rows-2 p-2 gap-1`} aria-hidden="true">
-    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">X</span>
-    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">O</span>
-    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">O</span>
-    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">X</span>
+export const UfuqIcon: React.FC = () => (
+  <div className={`${SQUIRCLE_BASE} bg-[#123D30]`}>
+    <img src={ufuqIcon} alt="" width={58} height={58} className="w-full h-full object-cover" draggable={false} aria-hidden="true" />
   </div>
 );
 
@@ -35,6 +33,21 @@ export const ChessIcon: React.FC = () => (
 export const AlexMetroIcon: React.FC = () => (
   <div className={`${SQUIRCLE_BASE} bg-[#081B29]`}>
     <img src={getAssetUrl('assets/images/projects/alex-metro/alex-metro-icon.jpg')} alt="" width={58} height={58} className="w-full h-full object-cover" draggable={false} aria-hidden="true" />
+  </div>
+);
+
+export const ReactionIcon: React.FC = () => (
+  <div className={`${SQUIRCLE_BASE} bg-gradient-to-b from-[#1E293B] to-[#0F172A] flex items-center justify-center`} aria-hidden="true">
+    <Zap className="w-6 h-6 text-[#22C55E] fill-[#22C55E]/20 stroke-[2.2]" />
+  </div>
+);
+
+export const XoIcon: React.FC = () => (
+  <div className={`${SQUIRCLE_BASE} bg-gradient-to-br from-[#1C2C3B] via-[#13202C] to-[#0D161E] grid grid-cols-2 grid-rows-2 p-2 gap-1`} aria-hidden="true">
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">X</span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">O</span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#2EC4B6]">O</span>
+    <span className="rounded-[5px] bg-white/[0.06] flex items-center justify-center font-display font-extrabold text-[15px] leading-none text-[#F26B4F]">X</span>
   </div>
 );
 
@@ -64,10 +77,7 @@ export const MemoryMatchIcon: React.FC = () => (
 );
 
 export const AirHockeyIcon: React.FC = () => (
-  <div
-    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1824] to-[#081018] flex flex-col items-center justify-between py-2 px-2`}
-    aria-hidden="true"
-  >
+  <div className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1824] to-[#081018] flex flex-col items-center justify-between py-2 px-2`} aria-hidden="true">
     <span className="w-full h-[1px] bg-white/15 absolute top-1/2 left-0" />
     <span className="w-3.5 h-3.5 rounded-full bg-[#EF5350] ring-1 ring-white/40 shadow-sm relative z-10" />
     <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.75)] relative z-10" />
@@ -76,10 +86,7 @@ export const AirHockeyIcon: React.FC = () => (
 );
 
 export const FlappyIcon: React.FC = () => (
-  <div
-    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1A2A] to-[#09121C] flex items-center justify-center`}
-    aria-hidden="true"
-  >
+  <div className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1A2A] to-[#09121C] flex items-center justify-center`} aria-hidden="true">
     <span className="absolute right-2 top-0 w-2.5 h-4 bg-[#2EC4B6]/85 rounded-b-sm" />
     <span className="absolute right-2 bottom-0 w-2.5 h-4 bg-[#2EC4B6]/85 rounded-t-sm" />
     <span className="relative -translate-x-1.5 w-4 h-4 rounded-full bg-[#F5B700] shadow-sm flex items-center justify-end pr-0.5">
@@ -89,26 +96,11 @@ export const FlappyIcon: React.FC = () => (
 );
 
 export const SnakeIcon: React.FC = () => (
-  <div
-    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E171D] to-[#080E12] flex items-center justify-center p-2.5`}
-    aria-hidden="true"
-  >
+  <div className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E171D] to-[#080E12] flex items-center justify-center p-2.5`} aria-hidden="true">
     <div className="relative w-full h-full">
       <span className="absolute left-0 bottom-1 w-6 h-2 rounded-full bg-emerald-500/85" />
       <span className="absolute left-4 bottom-1 w-2 h-5 rounded-full bg-emerald-400" />
       <span className="absolute right-1 top-1 w-2 h-2 rounded-full bg-rose-500" />
     </div>
-  </div>
-);
-
-export const StatsIcon: React.FC = () => (
-  <div
-    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#131D28] to-[#0B1117] flex items-end justify-center gap-1 p-3`}
-    aria-hidden="true"
-  >
-    <span className="w-1.5 h-3 rounded-t-sm bg-slate-400/75" />
-    <span className="w-1.5 h-6 rounded-t-sm bg-emerald-400" />
-    <span className="w-1.5 h-4.5 rounded-t-sm bg-sky-400/85" />
-    <span className="w-1.5 h-7 rounded-t-sm bg-amber-400/90" />
   </div>
 );

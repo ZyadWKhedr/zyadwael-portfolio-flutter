@@ -16,6 +16,8 @@ const AirHockeyDemo = lazy(() => import('@/components/showcase/AirHockeyDemo'));
 const FlappyDemo = lazy(() => import('@/components/showcase/FlappyDemo'));
 const SnakeDemo = lazy(() => import('@/components/showcase/SnakeDemo'));
 const GamesAnalyticsDemo = lazy(() => import('@/components/showcase/GamesAnalyticsDemo'));
+const UfuqDemo = lazy(() => import('@/components/showcase/UfuqDemo'));
+const ReactionTimeDemo = lazy(() => import('@/components/showcase/ReactionTimeDemo'));
 
 export const TryMyAppsSection: React.FC = () => {
   const { i18n } = useTranslation();
@@ -34,6 +36,7 @@ export const TryMyAppsSection: React.FC = () => {
     if (
       activeApp === null ||
       activeApp === 'call-it' ||
+      activeApp === 'reaction' ||
       activeApp === 'connect4' ||
       activeApp === 'match' ||
       activeApp === 'air-hockey' ||
@@ -43,7 +46,7 @@ export const TryMyAppsSection: React.FC = () => {
     ) {
       return 'light';
     }
-    if (activeApp === 'tashkeel') return 'dark';
+    if (activeApp === 'tashkeel' || activeApp === 'ufuq') return 'dark';
     if (activeApp === 'chess') return chessDarkMode ? 'light' : 'dark';
     return 'auto';
   })();
@@ -129,6 +132,8 @@ export const TryMyAppsSection: React.FC = () => {
                     {activeApp === 'stats' && (
                       <GamesAnalyticsDemo isRtl={isRtl} onBack={closeApp} onLaunchGame={setActiveApp} />
                     )}
+                    {activeApp === 'ufuq' && <UfuqDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'reaction' && <ReactionTimeDemo isRtl={isRtl} onBack={closeApp} />}
                   </Suspense>
                 </div>
               )}
