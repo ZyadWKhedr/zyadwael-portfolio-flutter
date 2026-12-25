@@ -59,6 +59,10 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
             {isRtl ? project.caseStudy.builtAr : project.caseStudy.builtEn}
           </p>
           <p className="text-ink-secondary leading-relaxed">
+            <strong className="text-ink">{isRtl ? 'التحديات والقرارات التقنية: ' : 'Technical challenges & decisions: '}</strong>
+            {isRtl ? project.caseStudy.challengesAr : project.caseStudy.challengesEn}
+          </p>
+          <p className="text-ink-secondary leading-relaxed">
             <strong className="text-ink">{isRtl ? 'النتيجة: ' : 'Outcome: '}</strong>
             {isRtl ? project.caseStudy.outcomeAr : project.caseStudy.outcomeEn}
           </p>

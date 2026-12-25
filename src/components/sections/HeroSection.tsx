@@ -22,22 +22,19 @@ export const HeroSection: React.FC = () => {
           {/* Left Column: Direct Copy & CTAs (7 cols) */}
           <div className="lg:col-span-7 flex flex-col items-start text-start max-w-reading">
             <p className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-3">
-              {t('hero.eyebrow', isRtl ? 'زياد وائل · مهندس برمجيات' : 'ZYAD WAEL · SOFTWARE ENGINEER')}
+              {isRtl ? 'مطوّر فلاتر · مهندس برمجيات' : 'FLUTTER DEVELOPER · SOFTWARE ENGINEER'}
             </p>
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold text-ink leading-[1.15] tracking-tight mb-5">
-              {t('hero.headline', isRtl ? 'أبني وأنشر تطبيقات الموبايل.' : 'I build and ship mobile apps.')}
+              {isRtl ? 'أبني وأنشر تطبيقات الموبايل.' : 'I build and ship mobile apps.'}
             </h1>
 
             {/* Supporting Paragraph */}
             <p className="text-base sm:text-lg text-ink-secondary leading-relaxed mb-8 max-w-xl">
-              {t(
-                'hero.bio',
-                isRtl
-                  ? 'مهندس برمجيات مقيم في الإسكندرية، مصر، متخصص في تطوير تطبيقات الموبايل باستخدام Flutter.'
-                  : 'Software engineer based in Alexandria, Egypt, specializing in mobile development with Flutter.'
-              )}
+              {isRtl
+                ? 'أبني تطبيقات الموبايل، وأدمج الذكاء الاصطناعي، وأحوّل الأفكار إلى منتجات موثوقة.'
+                : 'Build mobile applications, integrate AI, and turn ideas into reliable products.'}
             </p>
 
             {/* Primary & Secondary Action CTAs */}
@@ -46,7 +43,7 @@ export const HeroSection: React.FC = () => {
                 href="#work"
                 className="btn-tactile touch-target inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold rounded-lg bg-accent text-accent-fg hover:bg-accent-hover shadow-subtle"
               >
-                <span>{t('hero.ctaWork', isRtl ? 'استعرض أعمالي' : 'Explore selected work')}</span>
+                <span>{isRtl ? 'استعرض المشاريع' : 'View Projects'}</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
 
@@ -54,7 +51,7 @@ export const HeroSection: React.FC = () => {
                 href="#contact"
                 className="btn-tactile touch-target inline-flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold rounded-lg border border-border-strong bg-surface hover:bg-surface-hover text-ink"
               >
-                <span>{t('hero.ctaContact', isRtl ? 'تواصل معي' : "Let's talk")}</span>
+                <span>{isRtl ? 'لنعمل معاً' : "Let's Work Together"}</span>
                 <ArrowUpRight className="w-4 h-4 text-ink-muted" />
               </a>
             </div>

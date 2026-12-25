@@ -68,17 +68,27 @@ export const SkillsSection: React.FC = () => {
             {SKILL_GROUPS.map((group) => {
               const Icon = ICON_MAP[group.id] || Layers;
               const title = getGroupTitle(group.id, group.title);
+              const isCore = group.id === 'mobile-dev';
 
               return (
                 <div
                   key={group.id}
-                  className="pt-5 border-t border-border-subtle flex flex-col"
+                  className={`pt-5 flex flex-col ${
+                    isCore ? 'border-t-2 border-ink' : 'border-t border-border-subtle'
+                  }`}
                 >
-                  <div className="flex items-center gap-2 mb-3.5">
-                    <Icon className="w-4 h-4 text-ink-muted shrink-0" />
-                    <h3 className="font-display font-semibold text-sm sm:text-base text-ink">
-                      {title}
-                    </h3>
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <div className="flex items-center gap-2">
+                      <Icon className={`w-4 h-4 shrink-0 ${isCore ? 'text-ink' : 'text-ink-muted'}`} />
+                      <h3 className="font-display font-semibold text-sm sm:text-base text-ink">
+                        {title}
+                      </h3>
+                    </div>
+                    {isCore && (
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                        {isArabic ? 'أساسي' : 'Core'}
+                      </span>
+                    )}
                   </div>
 
                   <ul className="space-y-2">

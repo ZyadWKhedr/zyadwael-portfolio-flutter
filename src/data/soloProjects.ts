@@ -12,6 +12,8 @@ export interface FeaturedProjectItem {
     problemAr: string;
     builtEn: string;
     builtAr: string;
+    challengesEn: string;
+    challengesAr: string;
     outcomeEn: string;
     outcomeAr: string;
   };
@@ -28,12 +30,100 @@ export interface FeaturedProjectItem {
 
 export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
   {
-    id: 'ufuq',
+    id: 'tashkeel',
     number: '01',
+    title: 'Tashkeel',
+    arabicTitle: 'تَشْكِيل',
+    categoryEn: 'Arabic diacritization · On-device AI · iOS & iPadOS',
+    categoryAr: 'تشكيل النصوص العربية · ذكاء اصطناعي محلي · iOS و iPadOS',
+    descEn:
+      'An iOS app that adds Arabic diacritics (Harakat) to unvocalized text completely offline. Runs the pretrained Shakkala v3 model locally via ONNX Runtime so your text never leaves your device.',
+    descAr:
+      'تطبيق iOS لتشكيل النصوص العربية تلقائياً دون اتصال بالإنترنت. يعتمد على نموذج Shakkala v3 عبر ONNX Runtime محلياً على جهازك دون رفع أي نصوص إلى خوادم خارجية.',
+    caseStudy: {
+      problemEn:
+        'Writers, students, and educators needed accurate Arabic diacritization without sending private drafts to remote cloud APIs or requiring an internet connection.',
+      problemAr:
+        'احتاج الكتّاب والطلاب إلى تشكيل دقيق للنصوص العربية دون إرسال مسوداتهم الخاصة إلى خوادم سحابية خارجية أو الاعتماد على الإنترنت.',
+      builtEn:
+        'Integrated the pretrained Shakkala v3 ONNX model via ONNX Runtime on-device, with .txt file import/export, local history, and zero accounts.',
+      builtAr:
+        'دمجت نموذج Shakkala v3 ONNX محلياً عبر ONNX Runtime على الجهاز مع استيراد وتصدير ملفات .txt وسجل محفوظات محلي دون حسابات.',
+      challengesEn:
+        'Chose ONNX Runtime over a cloud API for zero latency and complete user privacy; handled Arabic character/diacritic sequence preprocessing in Dart and kept iOS memory overhead low during inference.',
+      challengesAr:
+        'اخترت ONNX Runtime بدلاً من واجهات السحابة لضمان خصوصية كاملة واستجابة فورية دون شبكة، مع معالجة تسلسلات الحروف والحركات العربية في Dart وتقليل استهلاك الذاكرة على iOS.',
+      outcomeEn:
+        'Published on the Apple App Store for iOS and iPadOS with 100% offline execution.',
+      outcomeAr:
+        'منشور على متجر App Store لنظامي iOS و iPadOS مع تشغيل محلي كامل دون إنترنت.',
+    },
+    technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
+    icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
+    screenshots: [
+      'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
+      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
+      productPage: '/tashkeel/',
+    },
+  },
+  {
+    id: 'grandmaster-chess',
+    number: '02',
+    title: 'Grandmaster Chess',
+    arabicTitle: 'شطرنج الجراند ماستر',
+    categoryEn: 'Chess & strategy · Multiplayer & AI · iOS & Android',
+    categoryAr: 'لعبة شطرنج واستراتيجية · لعب جماعي وذكاء اصطناعي · iOS و Android',
+    descEn:
+      'A cross-platform chess app featuring online multiplayer via Firebase Realtime Database, offline Hotspot/Wi-Fi local multiplayer, 12 adaptive AI opponents (200 to 2800 ELO), daily tactical puzzles, and 20 interactive opening studies.',
+    descAr:
+      'تطبيق شطرنج متكامل يدعم اللعب الجماعي عبر الإنترنت باستخدام Firebase Realtime Database، واللعب المحلي عبر Wi-Fi أو نقطة الاتصال، و12 مستوى للذكاء الاصطناعي (من 200 إلى 2800 ELO)، وألغازاً تكتيكية يومية، و20 دراسة تفاعلية للافتتاحيات.',
+    caseStudy: {
+      problemEn:
+        'Players wanted a distraction-free chess app that works equally well offline over local Hotspot/Wi-Fi, against scaled AI levels, and online without bloated ads.',
+      problemAr:
+        'احتاج اللاعبون إلى تطبيق شطرنج خالٍ من المشتتات يعمل بكفاءة دون إنترنت عبر نقطة الاتصال أو Wi-Fi، وأمام مستويات ذكاء اصطناعي متدرجة، وعبر الإنترنت.',
+      builtEn:
+        'Engineered full chess rules, 12 adaptive AI tiers (200–2800 ELO), Firebase Realtime DB online matchmaking, mDNS/QR local multiplayer, daily puzzles, and 14 languages with RTL.',
+      builtAr:
+        'بنيت محرك القواعد الكامل، و12 مستوى للذكاء الاصطناعي (200–2800 ELO)، واللعب عبر Firebase، واللعب المحلي عبر QR و mDNS، والألغاز اليومية، ودعم 14 لغة مع العربية.',
+      challengesEn:
+        'Synchronized low-latency move state across both Firebase Realtime Database and offline peer-to-peer Wi-Fi/Hotspot sockets while keeping AI search responsive on mobile CPUs.',
+      challengesAr:
+        'مزامنة حالة النقلات لحظياً سواء عبر Firebase Realtime Database أو عبر اتصالات الشبكة المحلية دون إنترنت، مع الحفاظ على سرعة استجابة محرك الشطرنج على معالجات الهواتف.',
+      outcomeEn:
+        'Published on both the Apple App Store and Google Play.',
+      outcomeAr:
+        'منشور على متجري App Store و Google Play.',
+    },
+    technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
+    icon: 'assets/images/projects/chess/chess-play-icon.webp',
+    screenshots: [
+      'assets/images/projects/chess/chess-play-2.webp',
+      'assets/images/projects/chess/chess-play-3.webp',
+      'assets/images/projects/chess/chess-play-4.webp',
+      'assets/images/projects/chess/chess-play-5.webp',
+      'assets/images/projects/chess/chess-play-6.webp',
+      'assets/images/projects/chess/chess-play-7.webp',
+      'assets/images/projects/chess/chess-play-1.webp',
+      'assets/images/projects/chess/chess-play-8.webp',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
+    },
+  },
+  {
+    id: 'ufuq',
+    number: '03',
     title: 'Ufuq',
     arabicTitle: 'أُفُق',
-    categoryEn: 'Islamic companion · iOS & Android',
-    categoryAr: 'رفيق المسلم اليومي · iOS و Android',
+    categoryEn: 'Islamic companion · Offline-first · iOS & Android',
+    categoryAr: 'رفيق المسلم اليومي · عمل دون إنترنت · iOS و Android',
     descEn:
       'An Arabic-first Islamic companion featuring offline Uthmani Quran reading, GPS solar prayer times, Hijri calendar, daily Athkar with tactile Subha, home screen widgets, and live Cairo Quran Radio.',
     descAr:
@@ -47,6 +137,10 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
         'Designed and built an offline Uthmani Quran reader in SQLite, astronomical GPS prayer calculations, home screen widgets, tactile Subha, and 24/7 Cairo Radio streaming.',
       builtAr:
         'صممت وبنيت قارئ مصحف بالرسم العثماني دون إنترنت عبر SQLite، وحسابات مواقيت الصلاة الفلكية، وودجات الشاشة، ومسبحة لمسية، وبث إذاعة القاهرة.',
+      challengesEn:
+        'Structured indexed SQLite queries for instant 604-page Uthmani Mushaf navigation, synchronized native iOS/Android home screen widgets, and kept background audio streaming stable.',
+      challengesAr:
+        'هيكلة استعلامات SQLite مفهرسة للتنقل الفوري بين ٦٠٤ صفحات بالرسم العثماني، ومزامنة ودجات الشاشة الرئيسية على iOS وAndroid، وضمان استقرار البث الصوتي في الخلفية.',
       outcomeEn:
         'Published on both the Apple App Store and Google Play.',
       outcomeAr:
@@ -73,86 +167,6 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
     },
   },
   {
-    id: 'tashkeel',
-    number: '02',
-    title: 'Tashkeel',
-    arabicTitle: 'تَشْكِيل',
-    categoryEn: 'Arabic diacritization · iOS & iPadOS',
-    categoryAr: 'تشكيل النصوص العربية · iOS و iPadOS',
-    descEn:
-      'An iOS app that adds Arabic diacritics (Harakat) to unvocalized text completely offline. Runs the pretrained Shakkala v3 model locally via ONNX Runtime so your text never leaves your device.',
-    descAr:
-      'تطبيق iOS لتشكيل النصوص العربية تلقائياً دون اتصال بالإنترنت. يعتمد على نموذج Shakkala v3 عبر ONNX Runtime محلياً على جهازك دون رفع أي نصوص إلى خوادم خارجية.',
-    caseStudy: {
-      problemEn:
-        'Writers, students, and educators needed accurate Arabic diacritization without sending private drafts to remote cloud servers.',
-      problemAr:
-        'احتاج الكتّاب والطلاب إلى تشكيل دقيق للنصوص العربية دون إرسال مسوداتهم الخاصة إلى خوادم سحابية خارجية.',
-      builtEn:
-        'Integrated the pretrained Shakkala v3 ONNX model via ONNX Runtime on-device with .txt file import/export, local history, and zero accounts.',
-      builtAr:
-        'دمجت نموذج Shakkala v3 ONNX محلياً عبر ONNX Runtime على الجهاز مع استيراد وتصدير ملفات .txt وسجل محفوظات محلي دون حسابات.',
-      outcomeEn:
-        'Published on the Apple App Store for iOS and iPadOS with offline execution.',
-      outcomeAr:
-        'منشور على متجر App Store لنظامي iOS و iPadOS مع تشغيل محلي دون إنترنت.',
-    },
-    technologies: ['Flutter', 'Dart', 'ONNX Runtime', 'Shakkala v3', 'iOS'],
-    icon: 'assets/images/projects/tashkeel/tashkeel-icon.webp',
-    screenshots: [
-      'assets/images/projects/tashkeel/tashkeel-screen-result.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-history.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-settings.webp',
-      'assets/images/projects/tashkeel/tashkeel-screen-editor.webp',
-    ],
-    links: {
-      appStore: 'https://apps.apple.com/us/app/tashkeel-%D8%AA-%D8%B4-%D9%83-%D9%8A%D9%84/id6827159466',
-      productPage: '/tashkeel/',
-    },
-  },
-  {
-    id: 'grandmaster-chess',
-    number: '03',
-    title: 'Grandmaster Chess',
-    arabicTitle: 'شطرنج الجراند ماستر',
-    categoryEn: 'Chess & strategy · iOS & Android',
-    categoryAr: 'لعبة شطرنج واستراتيجية · iOS و Android',
-    descEn:
-      'A cross-platform chess app featuring online multiplayer via Firebase Realtime Database, offline Hotspot/Wi-Fi local multiplayer, 12 adaptive AI opponents (200 to 2800 ELO), daily tactical puzzles, and 20 interactive opening studies.',
-    descAr:
-      'تطبيق شطرنج متكامل يدعم اللعب الجماعي عبر الإنترنت باستخدام Firebase Realtime Database، واللعب المحلي عبر Wi-Fi أو نقطة الاتصال، و12 مستوى للذكاء الاصطناعي (من 200 إلى 2800 ELO)، وألغازاً تكتيكية يومية، و20 دراسة تفاعلية للافتتاحيات.',
-    caseStudy: {
-      problemEn:
-        'Players wanted a distraction-free chess app that works equally well offline over local Hotspot/Wi-Fi, against scaled AI levels, and online without bloated ads.',
-      problemAr:
-        'احتاج اللاعبون إلى تطبيق شطرنج خالٍ من المشتتات يعمل بكفاءة دون إنترنت عبر نقطة الاتصال أو Wi-Fi، وأمام مستويات ذكاء اصطناعي متدرجة، وعبر الإنترنت.',
-      builtEn:
-        'Engineered full chess rules, 12 adaptive AI tiers (200–2800 ELO), Firebase Realtime DB online matchmaking, mDNS/QR local multiplayer, daily puzzles, and 14 languages with RTL.',
-      builtAr:
-        'بنيت محرك القواعد الكامل، و12 مستوى للذكاء الاصطناعي (200–2800 ELO)، واللعب عبر Firebase، واللعب المحلي عبر QR و mDNS، والألغاز اليومية، ودعم 14 لغة مع العربية.',
-      outcomeEn:
-        'Published on both the Apple App Store and Google Play.',
-      outcomeAr:
-        'منشور على متجري App Store و Google Play.',
-    },
-    technologies: ['Flutter', 'Dart', 'Firebase Realtime DB', 'Hotspot / mDNS', 'Chess AI', 'SVG'],
-    icon: 'assets/images/projects/chess/chess-play-icon.webp',
-    screenshots: [
-      'assets/images/projects/chess/chess-play-2.webp',
-      'assets/images/projects/chess/chess-play-3.webp',
-      'assets/images/projects/chess/chess-play-4.webp',
-      'assets/images/projects/chess/chess-play-5.webp',
-      'assets/images/projects/chess/chess-play-6.webp',
-      'assets/images/projects/chess/chess-play-7.webp',
-      'assets/images/projects/chess/chess-play-1.webp',
-      'assets/images/projects/chess/chess-play-8.webp',
-    ],
-    links: {
-      appStore: 'https://apps.apple.com/us/app/grandmaster-chess/id6774163012',
-      playStore: 'https://play.google.com/store/apps/details?id=com.zyadkhidr.grandmaster_chess',
-    },
-  },
-  {
     id: 'alex-metro',
     number: '04',
     title: 'Alex Metro',
@@ -172,6 +186,10 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
         'Engineered dual interactive schematic and OpenStreetMap street views, offline station-to-station route planning, static JSON config for future fare updates, bilingual English/Arabic RTL support, and light/dark themes.',
       builtAr:
         'طوّرت عرضين تفاعليين للمخطط التخطيطي وخريطة الشوارع عبر OpenStreetMap، وحساب المسار بين المحطات دون إنترنت، وإعدادات JSON ثابتة لتحديثات الأسعار المستقبلية، مع دعم العربية والإنجليزية والوضعين الفاتح والداكن.',
+      challengesEn:
+        'Combined a custom interactive schematic diagram with OpenStreetMap street tiles and built a deterministic offline graph/route calculator with clean RTL/LTR parity.',
+      challengesAr:
+        'دمج مخطط تفاعلي مخصص للمحطات مع خرائط الشوارع OpenStreetMap، وبناء حساب مسارات يعمل دون إنترنت مع تناسق كامل بين العربية والإنجليزية.',
       outcomeEn:
         'Accepted and live on the Apple App Store (com.alexmetro.app); Google Play release coming soon.',
       outcomeAr:
@@ -211,6 +229,10 @@ export const FEATURED_PROJECTS_LIST: FeaturedProjectItem[] = [
         'Engineered realistic 3D coin physics with haptics, cryptographically secure randomness (CSPRNG), Best-of-N modes, iOS home screen widgets, custom coin image uploads unlocked via rewarded ads, and multi-language localization.',
       builtAr:
         'طوّرت فيزياء ثلاثية الأبعاد واقعية للعملة مع استجابة لمسية، وعشوائية آمنة تشفيرياً (CSPRNG)، وأنماط جولات متعددة، وودجات iOS للشاشة الرئيسية، وإمكانية رفع صور عملات مخصصة، مع دعم متعدد اللغات.',
+      challengesEn:
+        'Paired 3D rotation physics and haptic timing with Random.secure() (CSPRNG) so every toss feels physical while remaining cryptographically unbiased.',
+      challengesAr:
+        'مزامنة فيزياء الدوران ثلاثي الأبعاد والنبضات اللمسية مع العشوائية الآمنة تشفيرياً Random.secure() لتبدو كل رمية طبيعية دون أي تحيز.',
       outcomeEn:
         'Approved and live on the Apple App Store (com.ziad.toss) with zero authentication required.',
       outcomeAr:

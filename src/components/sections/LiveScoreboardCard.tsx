@@ -85,6 +85,10 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
   const matchClears = stats?.memory_match_clears ?? 0;
   const totalSessions = totalVsZed + totalFlips + matchClears;
 
+  if (!loaded || !stats) {
+    return null;
+  }
+
   return (
     <div className="rounded-2xl border border-border bg-surface/80 p-4 sm:p-5 space-y-4 text-start shadow-subtle">
       {/* Dashboard Header */}
@@ -106,7 +110,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
             {isRtl ? 'إجمالي اللعب' : 'Total Plays'}
           </div>
           <div className="text-base sm:text-lg font-display font-bold text-ink tabular-nums mt-0.5">
-            {loaded ? fmt(totalSessions) : '—'}
+            {fmt(totalSessions)}
           </div>
         </div>
 
@@ -115,7 +119,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
             {isRtl ? 'نسبة الفوز' : 'Win Rate'}
           </div>
           <div className="text-base sm:text-lg font-display font-bold text-emerald-500 tabular-nums mt-0.5">
-            {!loaded ? '—' : overallWinRate === null ? '—' : `${overallWinRate}%`}
+            {`${overallWinRate ?? 0}%`}
           </div>
         </div>
 
@@ -124,7 +128,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
             {isRtl ? 'الزوار / زيد' : 'W / L Split'}
           </div>
           <div className="text-base sm:text-lg font-display font-bold text-ink tabular-nums mt-0.5" dir="ltr">
-            {loaded ? `${fmt(totalWins)}:${fmt(totalLosses)}` : '—'}
+            {`${fmt(totalWins)}:${fmt(totalLosses)}`}
           </div>
         </div>
       </div>
@@ -169,9 +173,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
                   </span>
 
                   <span className="text-[11px] font-mono tabular-nums text-ink-secondary">
-                    {!loaded ? (
-                      '—'
-                    ) : total === 0 ? (
+                    {total === 0 ? (
                       <span className="text-ink-muted">
                         {isRtl ? 'لا توجد مباريات' : 'No matches yet'}
                       </span>
@@ -217,7 +219,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
           <div className="flex items-center justify-between text-ink-secondary">
             <span className="font-semibold text-ink">{isRtl ? 'توزيع القرعة' : 'Coin Split'}</span>
             <span className="tabular-nums text-[10.5px]">
-              {loaded ? `${headsPct}% / ${100 - headsPct}%` : '—'}
+              {`${headsPct}% / ${100 - headsPct}%`}
             </span>
           </div>
           <div className="h-1.5 w-full rounded-full bg-border-subtle overflow-hidden flex" dir="ltr">
@@ -250,7 +252,7 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
             </div>
           </div>
           <span className="text-base font-display font-bold text-ink tabular-nums">
-            {loaded ? fmt(matchClears) : '—'}
+            {fmt(matchClears)}
           </span>
         </button>
       </div>
