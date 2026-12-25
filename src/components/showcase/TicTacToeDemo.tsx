@@ -81,7 +81,7 @@ export const TicTacToeDemo: React.FC<TicTacToeDemoProps> = ({
           <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="auto" />
           <div className="min-w-0 text-start">
             <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted truncate">
-              {isRtl ? 'إكس أو · مستوى صعب' : 'X / O · HARD AI'}
+              {isRtl ? 'إكس أو' : 'X / O'}
             </div>
             <div className="text-sm font-display font-bold text-ink leading-tight">
               {statusText}

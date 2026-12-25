@@ -39,6 +39,7 @@ export const HeroSection: React.FC = () => {
   const homeIndicatorTone: 'light' | 'dark' | 'auto' = (() => {
     if (
       activeApp === null ||
+      activeApp === 'call-it' ||
       activeApp === 'connect4' ||
       activeApp === 'match' ||
       activeApp === 'air-hockey' ||

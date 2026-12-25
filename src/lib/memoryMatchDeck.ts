@@ -1,4 +1,3 @@
-import egpHeads from '@/assets/egp-heads.webp';
 import { getAssetUrl } from '@/lib/utils';
 
 export interface MatchAppCard {
@@ -17,7 +16,7 @@ export const MATCH_PAIR_COUNT = 8;
 
 const APP_PAIRS: MatchAppCard[] = [
   { pairId: 'chess', label: 'Grandmaster Chess', src: getAssetUrl('assets/images/projects/chess/chess-play-icon.webp'), bg: 'bg-[#F5F4EE]' },
-  { pairId: 'call-it', label: 'Call It', src: egpHeads, bg: 'bg-[#23272D]' },
+  { pairId: 'call-it', label: 'Call It', src: getAssetUrl('assets/images/projects/call-it/call-it-icon.jpg'), bg: 'bg-[#111214]', cover: true },
   { pairId: 'tashkeel', label: 'Tashkeel', src: getAssetUrl('assets/images/projects/tashkeel/tashkeel-icon.webp'), bg: 'bg-[#0D6E64]', cover: true },
   { pairId: 'ufuq', label: 'Ufuq', src: getAssetUrl('assets/images/projects/ufuq/ufuq-icon.png'), bg: 'bg-[#0E3F31]', cover: true },
   { pairId: 'alex-metro', label: 'Alex Metro', src: getAssetUrl('assets/images/projects/alex-metro/alex-metro-icon.jpg'), bg: 'bg-[#081B29]', cover: true },

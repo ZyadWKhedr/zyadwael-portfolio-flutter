@@ -1,14 +1,13 @@
 import React from 'react';
 import { FileText } from 'lucide-react';
-import egpHeads from '@/assets/egp-heads.webp';
 import { getAssetUrl } from '@/lib/utils';
 
 const SQUIRCLE_BASE =
   'w-14 h-14 sm:w-[58px] sm:h-[58px] rounded-[22%] overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.42)] ring-1 ring-white/15 group-hover:ring-white/30 transition-all';
 
 export const CallItIcon: React.FC = () => (
-  <div className={`${SQUIRCLE_BASE} bg-gradient-to-b from-[#2C3138] to-[#14171B] flex items-center justify-center p-1.5`}>
-    <img src={egpHeads} alt="" width={56} height={56} className="w-full h-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]" draggable={false} aria-hidden="true" />
+  <div className={`${SQUIRCLE_BASE} bg-[#111214]`}>
+    <img src={getAssetUrl('assets/images/projects/call-it/call-it-icon.jpg')} alt="" width={58} height={58} className="w-full h-full object-cover" draggable={false} aria-hidden="true" />
   </div>
 );
 
