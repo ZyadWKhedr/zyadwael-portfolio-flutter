@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import UfuqLanding from "./pages/UfuqLanding";
 import TashkeelLanding from "./pages/TashkeelLanding";
+import ProjectDetailPage from "./pages/ProjectDetailPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,8 @@ const App = () => (
           <Route path="/ufuq/" element={<UfuqLanding />} />
           <Route path="/tashkeel" element={<TashkeelLanding />} />
           <Route path="/tashkeel/" element={<TashkeelLanding />} />
+          <Route path="/work/:id" element={<ProjectDetailPage />} />
+          <Route path="/work/:id/" element={<ProjectDetailPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

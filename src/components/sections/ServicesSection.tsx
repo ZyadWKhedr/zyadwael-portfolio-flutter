@@ -44,6 +44,37 @@ const SERVICES: ServiceItem[] = [
   },
 ];
 
+const PROCESS_STEPS = [
+  {
+    step: '01',
+    titleEn: 'Understand',
+    titleAr: 'الفهم',
+    descEn: 'Discuss the problem, requirements, and goals.',
+    descAr: 'مناقشة المشكلة والمتطلبات والأهداف بوضوح.',
+  },
+  {
+    step: '02',
+    titleEn: 'Plan',
+    titleAr: 'التخطيط',
+    descEn: 'Define features, architecture, and implementation.',
+    descAr: 'تحديد المزايا والمعمارية وخطة التنفيذ.',
+  },
+  {
+    step: '03',
+    titleEn: 'Build',
+    titleAr: 'البناء',
+    descEn: 'Develop, test, and iterate.',
+    descAr: 'التطوير والاختبار والتحسين المستمر.',
+  },
+  {
+    step: '04',
+    titleEn: 'Deliver',
+    titleAr: 'التسليم',
+    descEn: 'Deploy, publish, and provide support.',
+    descAr: 'النشر على المتاجر وتقديم الدعم بعد الإطلاق.',
+  },
+];
+
 export const ServicesSection: React.FC = () => {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'ar';
@@ -51,31 +82,53 @@ export const ServicesSection: React.FC = () => {
   return (
     <section id="services" className="scroll-mt-20 py-14 md:py-20 border-b border-border-subtle">
       <div className="container max-w-site mx-auto px-5 sm:px-7 lg:px-10">
-        <RevealSection className="text-start">
-          {/* Header */}
-          <div className="max-w-reading mb-12 md:mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold font-display text-ink mb-3 tracking-tight">
-              {isRtl ? 'كيف يمكنني مساعدتك' : 'How I can help you'}
-            </h2>
-            <p className="type-body text-ink-secondary leading-relaxed">
-              {isRtl
-                ? 'هندسة تطبيقات فلاتر عملية لمنتجك أو إصدارك القادم.'
-                : 'Practical Flutter engineering for your product or next release.'}
-            </p>
+        <RevealSection className="text-start space-y-14">
+          <div>
+            {/* Header */}
+            <div className="max-w-reading mb-12 md:mb-14">
+              <h2 className="text-3xl sm:text-4xl font-bold font-display text-ink mb-3 tracking-tight">
+                {isRtl ? 'كيف يمكنني مساعدتك' : 'How I can help you'}
+              </h2>
+              <p className="type-body text-ink-secondary leading-relaxed">
+                {isRtl
+                  ? 'هندسة تطبيقات فلاتر عملية لمنتجك أو إصدارك القادم.'
+                  : 'Practical Flutter engineering for your product or next release.'}
+              </p>
+            </div>
+
+            {/* 2x2 Borderless Editorial Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 md:gap-y-12">
+              {SERVICES.map((service) => (
+                <div key={service.titleEn} className="pt-6 border-t border-border-subtle">
+                  <h3 className="font-display font-semibold text-lg sm:text-xl text-ink underline underline-offset-[6px] decoration-border-strong">
+                    {isRtl ? service.titleAr : service.titleEn}
+                  </h3>
+                  <p className="mt-3.5 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+                    {isRtl ? service.descAr : service.descEn}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* 2x2 Borderless Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-10 md:gap-y-12">
-            {SERVICES.map((service) => (
-              <div key={service.titleEn} className="pt-6 border-t border-border-subtle">
-                <h3 className="font-display font-semibold text-lg sm:text-xl text-ink underline underline-offset-[6px] decoration-border-strong">
-                  {isRtl ? service.titleAr : service.titleEn}
-                </h3>
-                <p className="mt-3.5 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
-                  {isRtl ? service.descAr : service.descEn}
-                </p>
-              </div>
-            ))}
+          {/* 4-Step Development Process */}
+          <div className="pt-10 border-t border-border-subtle">
+            <div className="type-overline text-ink-muted font-mono mb-6">
+              {isRtl ? 'آلية العمل' : 'DEVELOPMENT PROCESS'}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+              {PROCESS_STEPS.map((item) => (
+                <div key={item.step} className="space-y-1.5">
+                  <div className="text-xs font-mono text-ink-muted">{item.step}</div>
+                  <h3 className="font-display font-semibold text-base text-ink">
+                    {isRtl ? item.titleAr : item.titleEn}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                    {isRtl ? item.descAr : item.descEn}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </RevealSection>
       </div>

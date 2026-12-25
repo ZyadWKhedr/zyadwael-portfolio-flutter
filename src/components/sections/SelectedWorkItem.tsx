@@ -118,6 +118,13 @@ export const SelectedWorkItem: React.FC<SelectedWorkItemProps> = ({
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             )}
+            <Link
+              to={`/work/${project.id}`}
+              className="btn-tactile touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-border-subtle bg-elevated text-ink-secondary hover:text-ink hover:border-border-strong transition-all"
+            >
+              <span>{isRtl ? 'دراسة الحالة' : 'Case Study'}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         )}
       </div>
