@@ -18,6 +18,7 @@ const AI_GAMES: Array<{
 }> = [
   { id: 'chess', titleEn: 'Grandmaster Chess', titleAr: 'شطرنج الجراند ماستر', winsKey: 'chess_user_wins', lossesKey: 'chess_user_losses' },
   { id: 'connect4', titleEn: 'Connect 4', titleAr: 'كونكت ٤', winsKey: 'connect4_user_wins', lossesKey: 'connect4_user_losses' },
+  { id: 'air-hockey', titleEn: 'Air Hockey', titleAr: 'هوكي الهواء', winsKey: 'airhockey_user_wins', lossesKey: 'airhockey_user_losses' },
   { id: 'xo', titleEn: 'X / O', titleAr: 'إكس أو', winsKey: 'xo_user_wins', lossesKey: 'xo_user_losses' },
 ];
 
@@ -51,6 +52,8 @@ export const LiveScoreboardCard: React.FC<LiveScoreboardCardProps> = ({
           connect4_user_wins: 0,
           connect4_user_losses: 0,
           memory_match_clears: 0,
+          airhockey_user_wins: 0,
+          airhockey_user_losses: 0,
         };
         return {
           ...base,

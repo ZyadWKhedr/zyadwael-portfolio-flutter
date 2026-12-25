@@ -2,6 +2,7 @@ import React from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { AlexandriaWidget } from './AlexandriaWidget';
 import {
+  AirHockeyIcon,
   AlexMetroIcon,
   CallItIcon,
   ChessIcon,
@@ -20,7 +21,8 @@ export type MiniAppId =
   | 'alex-metro'
   | 'cv'
   | 'connect4'
-  | 'match';
+  | 'match'
+  | 'air-hockey';
 
 interface PhoneHomeScreenProps {
   isRtl: boolean;
@@ -37,6 +39,7 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
     { id: 'cv', labelEn: 'CV', labelAr: 'السيرة', icon: <CvIcon /> },
     { id: 'connect4', labelEn: 'Connect 4', labelAr: 'أربعة تربح', icon: <Connect4Icon /> },
     { id: 'match', labelEn: 'Match', labelAr: 'تطابق', icon: <MemoryMatchIcon /> },
+    { id: 'air-hockey', labelEn: 'Air Hockey', labelAr: 'هوكي', icon: <AirHockeyIcon /> },
   ];
 
   const scrollToContact = () => {

@@ -63,3 +63,15 @@ export const MemoryMatchIcon: React.FC = () => (
     </span>
   </div>
 );
+
+export const AirHockeyIcon: React.FC = () => (
+  <div
+    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1824] to-[#081018] flex flex-col items-center justify-between py-2 px-2`}
+    aria-hidden="true"
+  >
+    <span className="w-full h-[1px] bg-white/15 absolute top-1/2 left-0" />
+    <span className="w-3.5 h-3.5 rounded-full bg-[#EF5350] ring-1 ring-white/40 shadow-sm relative z-10" />
+    <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_6px_rgba(255,255,255,0.75)] relative z-10" />
+    <span className="w-3.5 h-3.5 rounded-full bg-[#2EC4B6] ring-1 ring-white/40 shadow-sm relative z-10" />
+  </div>
+);

@@ -14,6 +14,7 @@ const AlexMetroDemo = lazy(() => import('@/components/showcase/AlexMetroDemo'));
 const CvAppDemo = lazy(() => import('@/components/showcase/CvAppDemo'));
 const Connect4Demo = lazy(() => import('@/components/showcase/Connect4Demo'));
 const MemoryMatchDemo = lazy(() => import('@/components/showcase/MemoryMatchDemo'));
+const AirHockeyDemo = lazy(() => import('@/components/showcase/AirHockeyDemo'));
 
 export const TryMyAppsSection: React.FC = () => {
   const { i18n } = useTranslation();
@@ -29,7 +30,7 @@ export const TryMyAppsSection: React.FC = () => {
   const closeApp = () => setActiveApp(null);
 
   const homeIndicatorTone: 'light' | 'dark' | 'auto' = (() => {
-    if (activeApp === null || activeApp === 'connect4' || activeApp === 'match') return 'light';
+    if (activeApp === null || activeApp === 'connect4' || activeApp === 'match' || activeApp === 'air-hockey') return 'light';
     if (activeApp === 'tashkeel') return 'dark';
     if (activeApp === 'chess') return chessDarkMode ? 'light' : 'dark';
     return 'auto';
@@ -117,6 +118,7 @@ export const TryMyAppsSection: React.FC = () => {
                     {activeApp === 'cv' && <CvAppDemo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'connect4' && <Connect4Demo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'match' && <MemoryMatchDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'air-hockey' && <AirHockeyDemo isRtl={isRtl} onBack={closeApp} />}
                   </Suspense>
                 </div>
               )}
