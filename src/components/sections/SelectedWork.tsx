@@ -4,6 +4,7 @@ import { FEATURED_PROJECTS_LIST } from '@/data/soloProjects';
 import { RevealSection } from '@/components/ui/RevealSection';
 import { SelectedWorkItem } from './SelectedWorkItem';
 import { TeamWorkSection } from './TeamWorkSection';
+import { OpenSourceBlock } from './OpenSourceBlock';
 
 export const SelectedWork: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -40,6 +41,9 @@ export const SelectedWork: React.FC = () => {
 
         {/* Section 2: Client Work */}
         <TeamWorkSection isRtl={isRtl} />
+
+        {/* Section 3: Open Source Packages & CLI Tools */}
+        <OpenSourceBlock isRtl={isRtl} />
       </div>
     </section>
   );

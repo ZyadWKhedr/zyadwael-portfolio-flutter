@@ -6,7 +6,7 @@ import { MobileNavDrawer } from './MobileNavDrawer';
 import { LanguageDropdown } from './LanguageDropdown';
 
 const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMgi/view?usp=drive_link';
-const SECTION_IDS = ['hero', 'work', 'projects', 'writing', 'about', 'skills', 'contact'];
+const SECTION_IDS = ['hero', 'about', 'skills', 'work', 'services', 'writing', 'contact'];
 
 export const Navigation: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -71,12 +71,13 @@ export const Navigation: React.FC = () => {
   }, []);
 
   const currentLangCode = (i18n.language as SupportedLanguage) || 'en';
+  const isRtl = i18n.language === 'ar';
   const navItems = [
-    { label: t('nav.work', 'Work'), href: '#work' },
-    { label: t('nav.projects', 'Projects'), href: '#projects' },
-    { label: t('nav.writing', 'Writing'), href: '#writing' },
     { label: t('nav.about', 'About'), href: '#about' },
     { label: t('nav.skills', 'Skills'), href: '#skills' },
+    { label: t('nav.work', 'Work'), href: '#work' },
+    { label: isRtl ? 'الخدمات' : 'Services', href: '#services' },
+    { label: t('nav.writing', 'Writing'), href: '#writing' },
     { label: t('nav.contact', 'Contact'), href: '#contact' },
   ];
 
