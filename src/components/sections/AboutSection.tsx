@@ -44,7 +44,7 @@ export const AboutSection: React.FC = () => {
                 <span>{t('about.educationTitle', 'Education')}</span>
               </div>
               <div className="text-sm font-semibold text-ink">
-                {t('about.educationDegree', 'Data Science Student')}
+                {t('about.educationDegree', 'Faculty of Computers and Data Science, Alexandria University')}
               </div>
               <div className="text-xs text-ink-secondary leading-relaxed">
                 {t('about.educationDesc', 'Focusing on statistical modeling, algorithms, and practical machine learning applications.')}
