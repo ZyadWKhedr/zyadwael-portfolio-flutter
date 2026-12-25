@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   BookOpen,
   Clock,
@@ -168,8 +169,39 @@ export const UfuqLanding: React.FC = () => {
   const [activeImageModal, setActiveImageModal] = useState<{ src: string; caption: string } | null>(null);
   const [showPlayModal, setShowPlayModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
+  const [tasbeehCount, setTasbeehCount] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   const isRtl = lang === 'ar';
+
+  const revealProps = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.15 as const },
+          transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
+
+  const allModalSlides = [
+    {
+      src: getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp'),
+      caption: isRtl ? 'الشاشة الرئيسية لتطبيق أُفُق' : 'Ufuq App Home Screen',
+    },
+    ...FEATURES.map((f) => ({
+      src: f.image,
+      caption: isRtl ? f.titleAr : f.titleEn,
+    })),
+  ];
+
+  const cycleModalImage = (dir: -1 | 1) => {
+    if (!activeImageModal) return;
+    const idx = allModalSlides.findIndex((s) => s.src === activeImageModal.src);
+    const current = idx === -1 ? 0 : idx;
+    const next = (current + dir + allModalSlides.length) % allModalSlides.length;
+    setActiveImageModal(allModalSlides[next]);
+  };
 
   // Scroll listener for sticky navigation
   useEffect(() => {
@@ -446,44 +478,46 @@ export const UfuqLanding: React.FC = () => {
               </div>
             </div>
 
-            {/* Right/End Column: Realistic Smartphone Showcase (5 cols) */}
-            <div className="lg:col-span-5 flex justify-center">
+            {/* Right/End Column: Clean App Store Screenshot (5 cols) */}
+            <motion.div
+              className="lg:col-span-5 flex justify-center"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="relative w-full max-w-[320px] sm:max-w-[340px]">
-                {/* Phone Chassis Frame */}
-                <div className="relative rounded-[46px] p-3 bg-[#164A3A]/10 border-4 border-[#164A3A]/20 shadow-2xl shadow-[#164A3A]/15 backdrop-blur-sm">
-                  <div className="relative aspect-[9/19] rounded-[36px] overflow-hidden bg-white shadow-inner border border-[#E9E5D9]">
-                    <img
-                      src={getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp')}
-                      alt="Ufuq App Home Screen"
-                      width="340"
-                      height="718"
-                      className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
-                      onClick={() =>
-                        setActiveImageModal({
-                          src: getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp'),
-                          caption: isRtl ? 'الشاشة الرئيسية لتطبيق أُفُق' : 'Ufuq App Home Screen',
-                        })
-                      }
-                    />
+                <div className="relative rounded-2xl overflow-hidden bg-white shadow-2xl border border-[#E9E5D9] group">
+                  <img
+                    src={getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp')}
+                    alt="Ufuq App Home Screen"
+                    width="340"
+                    height="718"
+                    className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+                    onClick={() =>
+                      setActiveImageModal({
+                        src: getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp'),
+                        caption: isRtl ? 'الشاشة الرئيسية لتطبيق أُفُق' : 'Ufuq App Home Screen',
+                      })
+                    }
+                  />
 
-                    {/* Subtle Click To Enlarge Indicator */}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveImageModal({
-                          src: getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp'),
-                          caption: isRtl ? 'الشاشة الرئيسية لتطبيق أُفُق' : 'Ufuq App Home Screen',
-                        })
-                      }
-                      className="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
-                      aria-label="Enlarge Screenshot"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  {/* Subtle Click To Enlarge Indicator */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImageModal({
+                        src: getAssetUrl('assets/images/projects/ufuq/ufuq-screen-home.webp'),
+                        caption: isRtl ? 'الشاشة الرئيسية لتطبيق أُفُق' : 'Ufuq App Home Screen',
+                      })
+                    }
+                    className="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
+                    aria-label="Enlarge Screenshot"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -535,8 +569,9 @@ export const UfuqLanding: React.FC = () => {
               const isEven = idx % 2 === 0;
 
               return (
-                <div
+                <motion.div
                   key={feat.id}
+                  {...revealProps(0.05)}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center"
                 >
                   {/* Text Column (5-6 cols) */}
@@ -579,40 +614,42 @@ export const UfuqLanding: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Screenshot Device Column (6 cols) */}
+                  {/* Clean App Store Screenshot Column (6 cols) */}
                   <div
                     className={`lg:col-span-6 flex justify-center ${
                       isEven ? 'order-2' : 'order-2 lg:order-1'
                     }`}
                   >
-                    <div className="relative w-full max-w-[280px] sm:max-w-[300px]">
-                      <div className="relative rounded-[40px] p-2.5 bg-white border-2 border-[#E9E5D9] shadow-xl hover:shadow-2xl transition-all duration-300 group">
-                        <div className="aspect-[9/19] rounded-[30px] overflow-hidden bg-[#F3EFE4] relative">
-                          <img
-                            src={feat.image}
-                            alt={isRtl ? feat.titleAr : feat.titleEn}
-                            width="300"
-                            height="633"
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
-                            onClick={() =>
-                              setActiveImageModal({
-                                src: feat.image,
-                                caption: isRtl ? feat.titleAr : feat.titleEn,
-                              })
-                            }
-                          />
+                    <motion.div
+                      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                      transition={{ duration: 0.25 }}
+                      className="relative w-full max-w-[280px] sm:max-w-[300px]"
+                    >
+                      <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E9E5D9] shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                        <img
+                          src={feat.image}
+                          alt={isRtl ? feat.titleAr : feat.titleEn}
+                          width="300"
+                          height="633"
+                          loading="lazy"
+                          className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+                          onClick={() =>
+                            setActiveImageModal({
+                              src: feat.image,
+                              caption: isRtl ? feat.titleAr : feat.titleEn,
+                            })
+                          }
+                        />
 
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none flex items-center justify-center">
-                            <span className="p-2.5 rounded-full bg-white/90 text-[#164A3A] shadow opacity-0 group-hover:opacity-100 transition-opacity">
-                              <Maximize2 className="w-4 h-4" />
-                            </span>
-                          </div>
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none flex items-center justify-center">
+                          <span className="p-2.5 rounded-full bg-white/90 text-[#164A3A] shadow opacity-0 group-hover:opacity-100 transition-opacity">
+                            <Maximize2 className="w-4 h-4" />
+                          </span>
                         </div>
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -705,13 +742,15 @@ export const UfuqLanding: React.FC = () => {
             </p>
           </div>
 
-          {/* 5 Feature Cards Grid */}
+          {/* 5 Feature Cards Grid + Interactive Tasbeeh Preview */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-start">
             {EXTRA_FEATURES.map((item, i) => {
               const IconComp = item.icon;
               return (
-                <div
+                <motion.div
                   key={i}
+                  {...revealProps(i * 0.05)}
+                  whileHover={shouldReduceMotion ? undefined : { y: -3 }}
                   className="p-6 rounded-2xl bg-white border border-[#E9E5D9] hover:border-[#B5A36A] hover:shadow-md transition-all group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-[#F8F6EF] text-[#164A3A] group-hover:text-[#B5A36A] flex items-center justify-center mb-4 transition-colors">
@@ -723,9 +762,55 @@ export const UfuqLanding: React.FC = () => {
                   <p className="text-sm text-[#77796F] leading-relaxed">
                     {isRtl ? item.descAr : item.descEn}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
+
+            {/* Interactive Tasbeeh Counter Preview Card */}
+            <motion.div
+              {...revealProps(0.25)}
+              className="p-6 rounded-2xl bg-[#164A3A] text-white border border-[#164A3A] shadow-md flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#B5A36A]">
+                    {isRtl ? 'جرّب السبحة التفاعلية' : 'Interactive Tasbeeh'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setTasbeehCount(0)}
+                    className="text-[11px] text-white/70 hover:text-white underline transition-colors"
+                  >
+                    {isRtl ? 'تصفير' : 'Reset'}
+                  </button>
+                </div>
+                <div className="text-3xl font-bold font-mono tabular-nums mb-1">
+                  {tasbeehCount}
+                  <span className="text-sm font-normal text-white/60 ms-1.5">/ 33</span>
+                </div>
+                <p className="text-xs text-white/75">
+                  {tasbeehCount === 0
+                    ? isRtl
+                      ? 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'
+                      : 'SubhanAllahi wa bihamdihi'
+                    : tasbeehCount % 33 === 0
+                      ? isRtl
+                        ? 'أتممت دورة ٣٣ تسبيحة'
+                        : 'Completed 33-count cycle'
+                      : isRtl
+                        ? 'اضغط للتسبيح'
+                        : 'Tap to increment'}
+                </p>
+              </div>
+              <motion.button
+                type="button"
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                onClick={() => setTasbeehCount((c) => c + 1)}
+                className="mt-4 w-full py-2.5 rounded-xl bg-[#B5A36A] text-[#164A3A] font-bold text-xs hover:bg-[#c6b57c] transition-colors"
+              >
+                {isRtl ? 'تسبيح +١' : 'Count +1'}
+              </motion.button>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -866,40 +951,67 @@ export const UfuqLanding: React.FC = () => {
       {/* ========================================================================= */}
       {/* LIGHTBOX MODAL: FULL-RESOLUTION SCREENSHOT */}
       {/* ========================================================================= */}
-      {activeImageModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setActiveImageModal(null)}
-        >
-          <div
-            className="relative max-w-sm sm:max-w-md max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl p-2 border border-white/20"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {activeImageModal && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={() => setActiveImageModal(null)}
           >
-            <button
-              type="button"
-              onClick={() => setActiveImageModal(null)}
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-black transition-colors"
-              aria-label="Close image modal"
+            <motion.div
+              initial={shouldReduceMotion ? false : { scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={shouldReduceMotion ? undefined : { scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="relative max-w-sm sm:max-w-md max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl p-2 border border-white/20"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="w-5 h-5" />
-            </button>
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-black transition-colors"
+                aria-label="Close image modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-            <div className="rounded-2xl overflow-hidden bg-black max-h-[80vh]">
-              <img
-                src={activeImageModal.src}
-                alt={activeImageModal.caption}
-                className="w-full h-auto max-h-[80vh] object-contain mx-auto"
-              />
-            </div>
+              <button
+                type="button"
+                onClick={() => cycleModalImage(-1)}
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black transition-colors"
+                aria-label="Previous screenshot"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
 
-            <div className="p-3 text-center text-xs font-semibold text-[#164A3A]">
-              {activeImageModal.caption}
-            </div>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                onClick={() => cycleModalImage(1)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black transition-colors"
+                aria-label="Next screenshot"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <div className="rounded-2xl overflow-hidden bg-black max-h-[80vh]">
+                <img
+                  src={activeImageModal.src}
+                  alt={activeImageModal.caption}
+                  className="w-full h-auto max-h-[80vh] object-contain mx-auto"
+                />
+              </div>
+
+              <div className="p-3 text-center text-xs font-semibold text-[#164A3A]">
+                {activeImageModal.caption}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ========================================================================= */}
       {/* GOOGLE PLAY STATUS MODAL */}

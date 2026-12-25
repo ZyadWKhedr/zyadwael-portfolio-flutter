@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Apple,
   ShieldCheck,
@@ -18,6 +19,8 @@ import {
   ExternalLink,
   Lock,
   Zap,
+  Maximize2,
+  X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getAssetUrl } from '@/lib/utils';
@@ -178,8 +181,20 @@ export const TashkeelLanding: React.FC = () => {
   const [isVocalizedView, setIsVocalizedView] = useState(true);
   const [copiedText, setCopiedText] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [activeImageModal, setActiveImageModal] = useState<{ src: string; caption: string } | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const isRtl = lang === 'ar';
+
+  const revealProps = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.15 as const },
+          transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] as const },
+        };
 
   const toggleLanguage = () => {
     const next = lang === 'ar' ? 'en' : 'ar';
@@ -356,41 +371,54 @@ export const TashkeelLanding: React.FC = () => {
             </div>
 
             {/* Visual Device Column (5 cols) */}
-            <div className="lg:col-span-5 flex justify-center">
+            <motion.div
+              className="lg:col-span-5 flex justify-center"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
-                {/* Subtle Ambient Glow */}
-                <div className="absolute -inset-4 bg-gradient-to-tr from-[#1E5E3A]/10 to-stone-200/40 rounded-[50px] blur-xl opacity-70" />
-
-                {/* iPhone Chassis Frame */}
-                <div className="relative rounded-[44px] p-2.5 bg-white border-2 border-[#D6D3CB] shadow-2xl">
-                  {/* Dynamic Island Notch */}
-                  <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-20 flex items-center justify-end px-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-stone-900 border border-stone-800" />
-                  </div>
-
-                  {/* Inner Screen Display */}
-                  <div className="relative aspect-[524/1136] rounded-[34px] overflow-hidden bg-stone-950 border border-stone-800">
-                    <img
-                      src={getAssetUrl('assets/images/projects/tashkeel/tashkeel-screen-result.webp')}
-                      alt="Tashkeel App Diacritization Result"
-                      width={320}
-                      height={693}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
+                <div className="relative rounded-2xl overflow-hidden bg-white border border-[#E7E5E0] shadow-2xl group">
+                  <img
+                    src={getAssetUrl('assets/images/projects/tashkeel/tashkeel-screen-result.webp')}
+                    alt="Tashkeel App Diacritization Result"
+                    width={320}
+                    height={693}
+                    className="w-full h-auto block cursor-pointer group-hover:scale-[1.02] transition-transform duration-300"
+                    onClick={() =>
+                      setActiveImageModal({
+                        src: getAssetUrl('assets/images/projects/tashkeel/tashkeel-screen-result.webp'),
+                        caption: isRtl ? 'النتيجة المشكولة في تطبيق تَشْكِيل' : 'Tashkeel App Diacritization Result',
+                      })
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveImageModal({
+                        src: getAssetUrl('assets/images/projects/tashkeel/tashkeel-screen-result.webp'),
+                        caption: isRtl ? 'النتيجة المشكولة في تطبيق تَشْكِيل' : 'Tashkeel App Diacritization Result',
+                      })
+                    }
+                    className="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
+                    aria-label="Enlarge Screenshot"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
 
                 {/* Floating On-Device Badge */}
-                <div
+                <motion.div
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                   className={`absolute -bottom-4 ${
                     isRtl ? '-left-3' : '-right-3'
                   } bg-white border border-[#E7E5E0] shadow-lg rounded-xl px-3.5 py-2 flex items-center gap-2 text-xs font-mono`}
                 >
                   <Cpu className="w-4 h-4 text-[#1E5E3A]" />
                   <span className="font-semibold text-[#1C1D1B]">ONNX On-Device</span>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -483,15 +511,22 @@ export const TashkeelLanding: React.FC = () => {
             </div>
 
             {/* Display Passage Area */}
-            <div className="min-h-[140px] flex items-center justify-center p-6 bg-white rounded-xl border border-[#E7E5E0] shadow-inner">
-              <p
-                dir="rtl"
-                className={`text-xl sm:text-2xl md:text-3xl font-serif text-center leading-[2] sm:leading-[2.2] transition-all duration-300 ${
-                  isVocalizedView ? 'text-[#1E5E3A]' : 'text-[#57534E]'
-                }`}
-              >
-                {isVocalizedView ? currentExample.diacritized : currentExample.raw}
-              </p>
+            <div className="min-h-[140px] flex items-center justify-center p-6 bg-white rounded-xl border border-[#E7E5E0] shadow-inner overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={`${selectedExampleIndex}-${isVocalizedView ? 'voc' : 'raw'}`}
+                  dir="rtl"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className={`text-xl sm:text-2xl md:text-3xl font-serif text-center leading-[2] sm:leading-[2.2] ${
+                    isVocalizedView ? 'text-[#1E5E3A]' : 'text-[#57534E]'
+                  }`}
+                >
+                  {isVocalizedView ? currentExample.diacritized : currentExample.raw}
+                </motion.p>
+              </AnimatePresence>
             </div>
 
             {/* Sub-Card Technical Footnote */}
@@ -524,7 +559,11 @@ export const TashkeelLanding: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Step 1 */}
-            <div className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs">
+            <motion.div
+              {...revealProps(0)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm font-bold text-[#1E5E3A] px-2.5 py-1 rounded-md bg-[#EBF4EF]">
                   01
@@ -539,10 +578,14 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'اكتب النص مباشرة في المحرر، الصقه من الحافظة، أو استورد ملف نصي (.txt) كامل بكل سهولة.'
                   : 'Type directly into the clean editor, paste from your clipboard, or import a complete .txt document.'}
               </p>
-            </div>
+            </motion.div>
 
             {/* Step 2 */}
-            <div className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs">
+            <motion.div
+              {...revealProps(0.08)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm font-bold text-[#1E5E3A] px-2.5 py-1 rounded-md bg-[#EBF4EF]">
                   02
@@ -557,10 +600,14 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'يقوم نموذج Shakkala v3 عبر محرك ONNX بتحليل سياق الجمل نحويّاً وإعرابياً في أجزاء من الثانية محلياً.'
                   : 'Shakkala v3 model runs via ONNX runtime to analyze context, syntax, and grammar locally in milliseconds.'}
               </p>
-            </div>
+            </motion.div>
 
             {/* Step 3 */}
-            <div className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs">
+            <motion.div
+              {...revealProps(0.16)}
+              whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+              className="p-8 rounded-2xl bg-white border border-[#E7E5E0] space-y-4 hover:border-[#D6D3CB] transition-all shadow-xs"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-sm font-bold text-[#1E5E3A] px-2.5 py-1 rounded-md bg-[#EBF4EF]">
                   03
@@ -575,7 +622,7 @@ export const TashkeelLanding: React.FC = () => {
                   ? 'احصل على النص مع الحركات كاملة، انسخه بنقرة واحدة، أو احفظه وشاركه مباشرة عبر تطبيقاتك.'
                   : 'Obtain the fully vocalized passage with pristine diacritics, copy with a tap, or share to other apps.'}
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -727,25 +774,46 @@ export const TashkeelLanding: React.FC = () => {
               </div>
             </div>
 
-            {/* Realistic iPhone Showcase (5 cols) */}
+            {/* Clean App Store Screenshot (5 cols) */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[260px] sm:max-w-[280px]">
-                <div className="relative rounded-[40px] p-2 bg-white border-2 border-[#D6D3CB] shadow-xl">
-                  {/* Notch */}
-                  <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-20 flex items-center justify-end px-2">
-                    <div className="w-2 h-2 rounded-full bg-stone-900" />
-                  </div>
-
-                  <div className="relative aspect-[524/1136] rounded-[32px] overflow-hidden bg-stone-950 border border-stone-800">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeSlide.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.97, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative rounded-2xl overflow-hidden bg-white border border-[#E7E5E0] shadow-xl group"
+                  >
                     <img
                       src={getAssetUrl(activeSlide.image)}
                       alt={isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn}
                       width={280}
                       height={606}
-                      className="w-full h-full object-cover object-top transition-opacity duration-300"
+                      className="w-full h-auto block cursor-pointer group-hover:scale-[1.02] transition-transform duration-300"
+                      onClick={() =>
+                        setActiveImageModal({
+                          src: getAssetUrl(activeSlide.image),
+                          caption: isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn,
+                        })
+                      }
                     />
-                  </div>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveImageModal({
+                          src: getAssetUrl(activeSlide.image),
+                          caption: isRtl ? activeSlide.tabTitleAr : activeSlide.tabTitleEn,
+                        })
+                      }
+                      className="absolute bottom-3 right-3 p-2 rounded-full bg-black/60 text-white backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity"
+                      aria-label="Enlarge Screenshot"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </button>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
@@ -787,11 +855,21 @@ export const TashkeelLanding: React.FC = () => {
                     />
                   </button>
 
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-0 text-sm text-[#57534E] leading-relaxed border-t border-[#F3F2EE] mt-2 pt-4">
-                      {isRtl ? faq.answerAr : faq.answerEn}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-6 pt-4 text-sm text-[#57534E] leading-relaxed border-t border-[#F3F2EE]">
+                          {isRtl ? faq.answerAr : faq.answerEn}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -889,6 +967,46 @@ export const TashkeelLanding: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {activeImageModal && (
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            onClick={() => setActiveImageModal(null)}
+          >
+            <motion.div
+              initial={shouldReduceMotion ? false : { scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={shouldReduceMotion ? undefined : { scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="relative max-w-sm sm:max-w-md max-h-[90vh] bg-white rounded-3xl overflow-hidden shadow-2xl p-2 border border-white/20"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setActiveImageModal(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/70 text-white hover:bg-black transition-colors"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="rounded-2xl overflow-hidden bg-stone-950 max-h-[80vh]">
+                <img
+                  src={activeImageModal.src}
+                  alt={activeImageModal.caption}
+                  className="w-full h-auto max-h-[80vh] object-contain"
+                />
+              </div>
+              <div className="p-3 text-center text-sm font-medium text-[#1C1D1B]">
+                {activeImageModal.caption}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
