@@ -8,7 +8,9 @@ import {
   ChessIcon,
   Connect4Icon,
   CvIcon,
+  FlappyIcon,
   MemoryMatchIcon,
+  SnakeIcon,
   TashkeelIcon,
   XoIcon,
 } from './PhoneHomeIcons';
@@ -22,7 +24,9 @@ export type MiniAppId =
   | 'cv'
   | 'connect4'
   | 'match'
-  | 'air-hockey';
+  | 'air-hockey'
+  | 'flappy'
+  | 'snake';
 
 interface PhoneHomeScreenProps {
   isRtl: boolean;
@@ -40,6 +44,8 @@ export const PhoneHomeScreen: React.FC<PhoneHomeScreenProps> = ({ isRtl, onOpenA
     { id: 'connect4', labelEn: 'Connect 4', labelAr: 'أربعة تربح', icon: <Connect4Icon /> },
     { id: 'match', labelEn: 'Match', labelAr: 'تطابق', icon: <MemoryMatchIcon /> },
     { id: 'air-hockey', labelEn: 'Air Hockey', labelAr: 'هوكي', icon: <AirHockeyIcon /> },
+    { id: 'flappy', labelEn: 'Hopper', labelAr: 'قفز', icon: <FlappyIcon /> },
+    { id: 'snake', labelEn: 'Snake', labelAr: 'الثعبان', icon: <SnakeIcon /> },
   ];
 
   const scrollToContact = () => {

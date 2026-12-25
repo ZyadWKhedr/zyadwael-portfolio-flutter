@@ -16,6 +16,8 @@ const CvAppDemo = lazy(() => import('@/components/showcase/CvAppDemo'));
 const Connect4Demo = lazy(() => import('@/components/showcase/Connect4Demo'));
 const MemoryMatchDemo = lazy(() => import('@/components/showcase/MemoryMatchDemo'));
 const AirHockeyDemo = lazy(() => import('@/components/showcase/AirHockeyDemo'));
+const FlappyDemo = lazy(() => import('@/components/showcase/FlappyDemo'));
+const SnakeDemo = lazy(() => import('@/components/showcase/SnakeDemo'));
 
 const CV_URL = 'https://drive.google.com/file/d/1ICEIF6wW4eFgZpv2FzKn0ev8zo6XWMgi/view?usp=drive_link';
 const GITHUB_URL = 'https://github.com/ZyadWKhedr';
@@ -35,7 +37,16 @@ export const HeroSection: React.FC = () => {
   };
 
   const homeIndicatorTone: 'light' | 'dark' | 'auto' = (() => {
-    if (activeApp === null || activeApp === 'connect4' || activeApp === 'match' || activeApp === 'air-hockey') return 'light';
+    if (
+      activeApp === null ||
+      activeApp === 'connect4' ||
+      activeApp === 'match' ||
+      activeApp === 'air-hockey' ||
+      activeApp === 'flappy' ||
+      activeApp === 'snake'
+    ) {
+      return 'light';
+    }
     if (activeApp === 'tashkeel') return 'dark';
     if (activeApp === 'chess') return chessDarkMode ? 'light' : 'dark';
     return 'auto';
@@ -203,6 +214,8 @@ export const HeroSection: React.FC = () => {
                     {activeApp === 'connect4' && <Connect4Demo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'match' && <MemoryMatchDemo isRtl={isRtl} onBack={closeApp} />}
                     {activeApp === 'air-hockey' && <AirHockeyDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'flappy' && <FlappyDemo isRtl={isRtl} onBack={closeApp} />}
+                    {activeApp === 'snake' && <SnakeDemo isRtl={isRtl} onBack={closeApp} />}
                   </Suspense>
                 </div>
               )}

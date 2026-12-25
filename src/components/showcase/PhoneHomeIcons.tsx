@@ -75,3 +75,29 @@ export const AirHockeyIcon: React.FC = () => (
     <span className="w-3.5 h-3.5 rounded-full bg-[#2EC4B6] ring-1 ring-white/40 shadow-sm relative z-10" />
   </div>
 );
+
+export const FlappyIcon: React.FC = () => (
+  <div
+    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E1A2A] to-[#09121C] flex items-center justify-center`}
+    aria-hidden="true"
+  >
+    <span className="absolute right-2 top-0 w-2.5 h-4 bg-[#2EC4B6]/85 rounded-b-sm" />
+    <span className="absolute right-2 bottom-0 w-2.5 h-4 bg-[#2EC4B6]/85 rounded-t-sm" />
+    <span className="relative -translate-x-1.5 w-4 h-4 rounded-full bg-[#F5B700] shadow-sm flex items-center justify-end pr-0.5">
+      <span className="w-1 h-1 rounded-full bg-[#09121C]" />
+    </span>
+  </div>
+);
+
+export const SnakeIcon: React.FC = () => (
+  <div
+    className={`${SQUIRCLE_BASE} relative bg-gradient-to-b from-[#0E171D] to-[#080E12] flex items-center justify-center p-2.5`}
+    aria-hidden="true"
+  >
+    <div className="relative w-full h-full">
+      <span className="absolute left-0 bottom-1 w-6 h-2 rounded-full bg-emerald-500/85" />
+      <span className="absolute left-4 bottom-1 w-2 h-5 rounded-full bg-emerald-400" />
+      <span className="absolute right-1 top-1 w-2 h-2 rounded-full bg-rose-500" />
+    </div>
+  </div>
+);
