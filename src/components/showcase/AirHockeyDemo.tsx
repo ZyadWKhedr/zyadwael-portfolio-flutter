@@ -381,7 +381,7 @@ export const AirHockeyDemo: React.FC<AirHockeyDemoProps> = ({ isRtl, onBack }) =
     <div className="flex-1 flex flex-col bg-[#0B1218] text-white px-3.5 pt-2 pb-5 min-h-0 relative select-none">
       {/* Top Bar */}
       <div className="flex items-center justify-between gap-2 pb-2 shrink-0">
-        <MiniAppBackButton isRtl={isRtl} onBack={onBack} tone="light" />
+        <MiniAppBackButton onClick={onBack} isRtl={isRtl} variant="dark" />
         <div className="text-center">
           <div className="text-[11px] font-display font-bold text-white leading-tight">
             {isRtl ? 'هوكي الهواء' : 'Air Hockey'}
